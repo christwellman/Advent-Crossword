@@ -10,6 +10,7 @@
 #   - Use a straight fill-in-the-blank at most once or twice a day, for the easiest entry point
 #   - Always cite the verse so stuck solvers know where to look
 # List 8–12 candidate words; the build fits 6–10 of them. key_word must be one of them.
+# Add must = true to a word that has to appear (the key word always does).
 # Sundays default to an 11x11 grid, other days 9x9 (override with size = N).
 # Each day also needs a [day.quote] (after its words list): a short early-church quote from a
 #   public-domain translation, e.g. Schaff's Ante-Nicene / Nicene and Post-Nicene Fathers on ccel.org.
@@ -163,3 +164,235 @@ author = "Athanasius"
 work = "On the Incarnation 8"
 source = "Nicene and Post-Nicene Fathers, Series 2, Vol. 4"
 url = "https://www.ccel.org/ccel/schaff/npnf204.vii.ii.viii.html"
+
+[[day]]
+date = 2026-11-30
+theme = "hope"
+reference = "Genesis 12:1–3"
+translation = "WEB"
+key_word = "BLESSING"
+question = """
+Abram had to leave before he knew where he was going. What might God be asking you to let go of \
+this Advent? The promise ends with "all the families of the earth." Who could you be a blessing \
+to this week?"""
+passage = """
+1 Now Yahweh said to Abram, “Leave your country, and your relatives, and your father’s house, and go to the land that I will show you.
+2 I will make of you a great nation. I will bless you and make your name great. You will be a blessing.
+3 I will bless those who bless you, and I will curse him who treats you with contempt. All the families of the earth will be blessed through you.”"""
+words = [
+  { answer = "BLESSING", kind = "verse", clue = "Not only something Abram receives: what he himself will be (v. 2)" },
+  { answer = "ABRAM", kind = "verse", clue = "The man Yahweh speaks to in v. 1, before his name was lengthened" },
+  { answer = "LEAVE", kind = "verse", clue = "The first command of v. 1, given before any promise" },
+  { answer = "LAND", kind = "verse", clue = "Abram's destination, not yet shown to him (v. 1)" },
+  { answer = "NATION", kind = "verse", clue = "What childless Abram will become (v. 2)" },
+  { answer = "NAME", kind = "verse", clue = "Yahweh, not Abram, will make this great (v. 2)" },
+  { answer = "FAMILIES", kind = "verse", clue = "All of these on earth will be blessed through Abram (v. 3)" },
+  { answer = "EARTH", kind = "verse", clue = "How far the promise reaches by the end of v. 3" },
+  { answer = "CURSE", kind = "verse", clue = "What Yahweh will do to whoever treats Abram with contempt (v. 3)" },
+  { answer = "RELATIVES", kind = "verse", clue = "The second of three things Abram must leave behind (v. 1)" },
+  { answer = "FATHER", kind = "verse", clue = "Whose house Abram must leave, last in the list of v. 1" },
+  { answer = "TRUST", kind = "reflection", clue = "What heading for a land 'that I will show you' required of Abram" },
+]
+[day.quote]
+text = """
+…the other far more excellent, not about the carnal but the spiritual seed, through which he is \
+the father, not of the one Israelite nation, but of all nations who follow the footprints of his \
+faith, which was first promised in these words, “And in thee shall all tribes of the earth be blessed.”"""
+author = "Augustine"
+work = "City of God XVI.16"
+source = "Nicene and Post-Nicene Fathers, Series 1, Vol. 2"
+url = "https://www.ccel.org/ccel/schaff/npnf102.iv.XVI.16.html"
+
+[[day]]
+date = 2026-12-01
+theme = "hope"
+reference = "Isaiah 11:1–5"
+translation = "WEB"
+key_word = "SHOOT"
+question = """
+Isaiah pictures a stump: a family tree that looked finished. Where does something in your life look \
+cut down, and what would new growth there look like? Verse 3 says he won't judge by what his eyes \
+see. Where are you tempted to judge by appearances?"""
+passage = """
+1 A shoot will come out of the stock of Jesse, and a branch out of his roots will bear fruit.
+2 Yahweh’s Spirit will rest on him: the spirit of wisdom and understanding, the spirit of counsel and might, the spirit of knowledge and of the fear of Yahweh.
+3 His delight will be in the fear of Yahweh. He will not judge by the sight of his eyes, neither decide by the hearing of his ears;
+4 but he will judge the poor with righteousness, and decide with equity for the humble of the earth. He will strike the earth with the rod of his mouth; and with the breath of his lips he will kill the wicked.
+5 Righteousness will be the belt around his waist, and faithfulness the belt around his waist."""
+words = [
+  { answer = "SHOOT", kind = "verse", clue = "New growth from what looks like a dead stump: the opening image of v. 1" },
+  { answer = "JESSE", kind = "verse", clue = "David's father, whose cut-down stock still sprouts (v. 1)" },
+  { answer = "BRANCH", kind = "verse", clue = "It grows out of the roots and bears fruit (v. 1)" },
+  { answer = "FRUIT", kind = "verse", clue = "What the branch will bear (v. 1)" },
+  { answer = "SPIRIT", kind = "verse", clue = "Named four times in v. 2, resting on him" },
+  { answer = "WISDOM", kind = "verse", clue = "Paired with understanding, the first gift named in v. 2" },
+  { answer = "MIGHT", kind = "verse", clue = "Paired with counsel in v. 2" },
+  { answer = "KNOWLEDGE", kind = "verse", clue = "Joined to the fear of Yahweh in the last pair of v. 2" },
+  { answer = "POOR", kind = "verse", clue = "Whom he will judge with righteousness (v. 4)" },
+  { answer = "EQUITY", kind = "verse", clue = "How he will decide for the humble of the earth (v. 4)" },
+  { answer = "EYES", kind = "verse", clue = "He won't judge by what these see (v. 3)" },
+  { answer = "BELT", kind = "verse", clue = "What both righteousness and faithfulness become around his waist (v. 5)" },
+]
+[day.quote]
+text = """
+“A star shall rise out of Jacob, and a flower shall spring from the root of Jesse; and His arm \
+shall the nations trust.” And a star of light has arisen, and a flower has sprung from the root \
+of Jesse—this Christ."""
+author = "Justin Martyr"
+work = "First Apology 32"
+source = "Ante-Nicene Fathers, Vol. 1"
+url = "https://www.ccel.org/ccel/schaff/anf01.viii.ii.xxxii.html"
+
+[[day]]
+date = 2026-12-02
+theme = "hope"
+reference = "Isaiah 7:10–14"
+translation = "WEB"
+key_word = "IMMANUEL"
+question = """
+Ahaz refused to ask God for anything and made it sound like piety. Is there something you've \
+quietly stopped asking God for? What changes if God is truly "with us" in it?"""
+passage = """
+10 Yahweh spoke again to Ahaz, saying,
+11 “Ask a sign of Yahweh your God; ask it either in the depth, or in the height above.”
+12 But Ahaz said, “I won’t ask. I won’t tempt Yahweh.”
+13 He said, “Listen now, house of David. Is it not enough for you to try the patience of men, that you will try the patience of my God also?
+14 Therefore the Lord himself will give you a sign. Behold, the virgin will conceive, and bear a son, and shall call his name Immanuel."""
+words = [
+  { answer = "IMMANUEL", kind = "verse", clue = "The name given in v. 14. It means God with us" },
+  { answer = "AHAZ", kind = "verse", clue = "The king who refused to ask (v. 12)" },
+  { answer = "SIGN", kind = "verse", clue = "Ahaz won't ask for one, so the Lord gives one anyway (vv. 11, 14)" },
+  { answer = "DEPTH", kind = "verse", clue = "One limit of what Ahaz could ask for; the other is the height above (v. 11)" },
+  { answer = "HEIGHT", kind = "verse", clue = "Above, as far up as Ahaz's sign could reach (v. 11)" },
+  { answer = "TEMPT", kind = "verse", clue = "Ahaz's pious-sounding excuse: I won't ___ Yahweh (v. 12)" },
+  { answer = "DAVID", kind = "verse", clue = "The royal house Isaiah tells to listen (v. 13)" },
+  { answer = "PATIENCE", kind = "verse", clue = "Ahaz tries it, first of men, then of God (v. 13)" },
+  { answer = "VIRGIN", kind = "verse", clue = "Who will conceive and bear a son (v. 14)" },
+  { answer = "LISTEN", kind = "verse", clue = "Isaiah's command to the house of David (v. 13)" },
+  { answer = "GIVE", kind = "verse", clue = "The Lord himself will ___ you a sign (v. 14)" },
+  { answer = "ASK", kind = "verse", clue = "The very thing God invites in v. 11 and Ahaz refuses in v. 12" },
+]
+[day.quote]
+text = """
+And hear again how Isaiah in express words foretold that He should be born of a virgin; for he \
+spoke thus: “Behold, a virgin shall conceive, and bring forth a son, and they shall say for His \
+name, ‘God with us.’ ”"""
+author = "Justin Martyr"
+work = "First Apology 33"
+source = "Ante-Nicene Fathers, Vol. 1"
+url = "https://www.ccel.org/ccel/schaff/anf01.viii.ii.xxxiii.html"
+
+[[day]]
+date = 2026-12-03
+theme = "hope"
+reference = "Jeremiah 33:14–16"
+translation = "WEB"
+key_word = "PROMISE"
+question = """
+Jeremiah received this while shut up in the court of the guard as Babylon besieged Jerusalem. What \
+does it look like to trust a promise when circumstances say the opposite? Verse 16 names the city \
+"Yahweh our righteousness." What would it mean to be named by what God gives rather than by what \
+you've done?"""
+passage = """
+14 “Behold, the days come,” says Yahweh, “that I will perform that good word which I have spoken concerning the house of Israel and concerning the house of Judah.
+15 “In those days and at that time, I will cause a Branch of righteousness to grow up to David. He will execute justice and righteousness in the land.
+16 In those days Judah will be saved, and Jerusalem will dwell safely. This is the name by which she will be called: Yahweh our righteousness.”"""
+words = [
+  { answer = "PROMISE", kind = "reflection", clue = "\"That good word\" Yahweh vows to perform (v. 14), in one word" },
+  { answer = "DAYS", kind = "verse", clue = "They are coming, says Yahweh (v. 14)" },
+  { answer = "PERFORM", kind = "verse", clue = "What Yahweh will do with the good word he has spoken (v. 14)" },
+  { answer = "WORD", kind = "verse", clue = "The good thing Yahweh has already spoken (v. 14)" },
+  { answer = "JUDAH", kind = "verse", clue = "Named in v. 14 as a house, and saved in v. 16" },
+  { answer = "ISRAEL", kind = "verse", clue = "The other house named in v. 14" },
+  { answer = "BRANCH", kind = "verse", clue = "Grows up to David (v. 15). Compare Tuesday's reading from Isaiah 11" },
+  { answer = "JUSTICE", kind = "verse", clue = "Executed in the land along with righteousness (v. 15)" },
+  { answer = "SAVED", kind = "verse", clue = "What happens to Judah in those days (v. 16)" },
+  { answer = "JERUSALEM", kind = "verse", clue = "The city that will dwell safely, and gets a new name (v. 16)" },
+  { answer = "SAFELY", kind = "verse", clue = "How Jerusalem will dwell (v. 16)" },
+  { answer = "DAVID", kind = "verse", clue = "The Branch grows up to him (v. 15)" },
+]
+[day.quote]
+text = """
+We preach not one advent only of Christ, but a second also, far more glorious than the former. For \
+the former gave a view of His patience; but the latter brings with it the crown of a divine kingdom."""
+author = "Cyril of Jerusalem"
+work = "Catechetical Lecture 15.1"
+source = "Nicene and Post-Nicene Fathers, Series 2, Vol. 7"
+url = "https://www.ccel.org/ccel/schaff/npnf207.ii.xix.html"
+
+[[day]]
+date = 2026-12-04
+theme = "hope"
+reference = "Micah 5:2–5"
+translation = "WEB"
+key_word = "SMALL"
+question = """
+God chose a small town for a great ruler. Where do you discount yourself or others for being small? \
+Verse 5 says "He will be our peace": a person, not a circumstance. How is that different from \
+hoping things calm down?"""
+passage = """
+2 But you, Bethlehem Ephrathah, being small among the clans of Judah, out of you one will come out to me who is to be ruler in Israel; whose goings out are from of old, from ancient times.
+3 Therefore he will abandon them until the time that she who is in labor gives birth. Then the rest of his brothers will return to the children of Israel.
+4 He shall stand, and shall shepherd in the strength of Yahweh, in the majesty of the name of Yahweh his God. They will live, for then he will be great to the ends of the earth.
+5 He will be our peace when Assyria invades our land and when he marches through our fortresses, then we will raise against him seven shepherds, and eight leaders of men."""
+words = [
+  { answer = "SMALL", kind = "verse", clue = "How Bethlehem ranks among Judah's clans, and the kind of place God starts from (v. 2)" },
+  { answer = "BETHLEHEM", must = true, kind = "verse", clue = "The town addressed directly in v. 2" },
+  { answer = "EPHRATHAH", kind = "verse", clue = "Bethlehem's second name in v. 2" },
+  { answer = "CLANS", kind = "verse", clue = "Bethlehem is small among these of Judah (v. 2)" },
+  { answer = "RULER", kind = "verse", clue = "What the one from Bethlehem is to be in Israel (v. 2)" },
+  { answer = "ANCIENT", kind = "verse", clue = "His goings out are from of old, from ___ times (v. 2)" },
+  { answer = "LABOR", kind = "verse", clue = "The waiting ends when she who is in this gives birth (v. 3)" },
+  { answer = "BROTHERS", kind = "verse", clue = "The rest of these will return to the children of Israel (v. 3)" },
+  { answer = "SHEPHERD", kind = "verse", clue = "How he will lead, in the strength of Yahweh (v. 4)" },
+  { answer = "MAJESTY", kind = "verse", clue = "Of the name of Yahweh his God (v. 4)" },
+  { answer = "PEACE", kind = "verse", clue = "What he himself will be, not just what he brings (v. 5)" },
+  { answer = "SEVEN", kind = "verse", clue = "The number of shepherds raised against the invader (v. 5)" },
+]
+[day.quote]
+text = """
+And hear what part of earth He was to be born in, as another prophet, Micah, foretold. … Now there \
+is a village in the land of the Jews, thirty-five stadia from Jerusalem, in which Jesus Christ was \
+born, as you can ascertain also from the registers of the taxing made under Cyrenius, your first \
+procurator in Judæa."""
+author = "Justin Martyr"
+work = "First Apology 34"
+source = "Ante-Nicene Fathers, Vol. 1"
+url = "https://www.ccel.org/ccel/schaff/anf01.viii.ii.xxxiv.html"
+
+[[day]]
+date = 2026-12-05
+theme = "hope"
+reference = "Isaiah 40:28–31"
+translation = "WEB"
+key_word = "WAIT"
+question = """
+Verse 31 moves from flying to running to walking. Why might Isaiah end with walking? Where are you \
+tired right now, and what would waiting for God, not just waiting, look like there?"""
+passage = """
+28 Haven’t you known? Haven’t you heard? The everlasting God, Yahweh, the Creator of the ends of the earth, doesn’t faint. He isn’t weary. His understanding is unsearchable.
+29 He gives power to the weak. He increases the strength of him who has no might.
+30 Even the youths faint and get weary, and the young men utterly fall;
+31 but those who wait for Yahweh will renew their strength. They will mount up with wings like eagles. They will run, and not be weary. They will walk, and not faint."""
+words = [
+  { answer = "WAIT", kind = "verse", clue = "What those whose strength is renewed do (v. 31), and much of Advent" },
+  { answer = "CREATOR", kind = "verse", clue = "Of the ends of the earth, and never tired (v. 28)" },
+  { answer = "FAINT", kind = "verse", clue = "What God never does, yet youths do (vv. 28, 30)" },
+  { answer = "WEARY", kind = "verse", clue = "Not God (v. 28), and not the runners of v. 31" },
+  { answer = "POWER", kind = "verse", clue = "What he gives to the weak (v. 29)" },
+  { answer = "WEAK", kind = "verse", clue = "Those who receive power (v. 29)" },
+  { answer = "STRENGTH", kind = "verse", clue = "Increased in v. 29 and renewed in v. 31" },
+  { answer = "YOUTHS", kind = "verse", clue = "Even these faint and get weary (v. 30)" },
+  { answer = "RENEW", kind = "verse", clue = "What waiting does to strength (v. 31)" },
+  { answer = "EAGLES", kind = "verse", clue = "The wings they mount up with are like these (v. 31)" },
+  { answer = "WALK", kind = "verse", clue = "The slowest pace in v. 31, and still without fainting" },
+  { answer = "HEARD", kind = "verse", clue = "Haven't you known? Haven't you ___? (v. 28)" },
+]
+[day.quote]
+text = """
+Thou movest us to delight in praising Thee; for Thou hast formed us for Thyself, and our hearts \
+are restless till they find rest in Thee."""
+author = "Augustine"
+work = "Confessions I.1"
+source = "Nicene and Post-Nicene Fathers, Series 1, Vol. 1"
+url = "https://ccel.org/ccel/schaff/npnf101/npnf101.vi.I_1.I.html"

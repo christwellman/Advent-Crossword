@@ -45,13 +45,16 @@ def _span(positions):
     return max(rows) - min(rows) + 1, max(cols) - min(cols) + 1
 
 
-def place(answers, key, size):
+def place(answers, key, size, must=()):
     """Deterministic placement. Returns [(word, row, col, dir)] normalised to (0, 0).
-    Runs the greedy placer once per candidate rotation and keeps the layout with the most words."""
+    `must` words get first pick of positions; then the greedy placer runs once per rotation of the
+    remaining candidates and the layout with the most words wins."""
     if len(key) > size:
         return []
-    rest = sorted((a for a in answers if a != key), key=lambda a: (-len(a), a))
-    tries = [_greedy(rest[k:] + rest[:k], key, size) for k in range(max(1, len(rest)))]
+    must = [w for w in must if w != key]
+    rest = sorted((a for a in answers if a != key and a not in must), key=lambda a: (-len(a), a))
+    tries = [_greedy(must + rest[k:] + rest[:k], key, size) for k in range(max(1, len(rest)))]
+    tries = [t for t in tries if {w for w, *_ in t} >= set(must)] or tries
     return max(tries, key=len)  # max() keeps the first on ties, so output is stable
 
 
@@ -178,7 +181,13 @@ def build(content):
         words = {w["answer"].upper(): w for w in day["words"]}
         key = day["key_word"].upper()
         size = day.get("size") or (11 if day["date"].weekday() == 6 else 9)
-        placed = place(list(words), key, size)
+        must = [a for a, w in words.items() if w.get("must")]
+        placed = place(list(words), key, size, must)
+        missing_must = sorted(set(must) - {p[0] for p in placed})
+        if missing_must:
+            errors.append(f"{label}: must-have word(s) {', '.join(missing_must)} don't fit; "
+                          f"swap other candidates or drop must = true")
+            continue
         if len(placed) < MIN_WORDS:
             missing = sorted(set(words) - {p[0] for p in placed})
             errors.append(f"{label}: only {len(placed)} words fit a {size}x{size} grid (need {MIN_WORDS}); "

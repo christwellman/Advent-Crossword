@@ -96,6 +96,11 @@ def test_plan_gap_fails():
         run(gap)
 
 
+def test_must_words_are_placed():
+    (p,), _ = run(DAY.replace('{ answer = "FAINT",', '{ answer = "FAINT", must = true,'))
+    assert "FAINT" in [e["answer"] for e in p["entries"]]
+
+
 def test_real_content_builds():
     build(tomllib.loads((Path(__file__).parent / "content" / "advent.toml").read_text()))
 
