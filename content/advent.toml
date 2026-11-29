@@ -11,7 +11,117 @@
 #   - Always cite the verse so stuck solvers know where to look
 # List 8–12 candidate words; the build fits 6–10 of them. key_word must be one of them.
 # Sundays default to an 11x11 grid, other days 9x9 (override with size = N).
+# Each day also needs a [day.quote] (after its words list): a short early-church quote from a
+#   public-domain translation, e.g. Schaff's Ante-Nicene / Nicene and Post-Nicene Fathers on ccel.org.
 # Check: python3 build.py --check
+
+# Reading plan: every day's passage, fixed up front. A [[day]] must use its date's reference exactly.
+# Arc: Hope = the promise (prophets), Peace = preparing the way (John the Baptist),
+#      Joy = Mary and Joseph, Love = the birth.
+
+[[plan]]
+date = 2026-11-29
+reference = "Isaiah 9:2, 6–7"
+
+[[plan]]
+date = 2026-11-30
+reference = "Genesis 12:1–3"
+
+[[plan]]
+date = 2026-12-01
+reference = "Isaiah 11:1–5"
+
+[[plan]]
+date = 2026-12-02
+reference = "Isaiah 7:10–14"
+
+[[plan]]
+date = 2026-12-03
+reference = "Jeremiah 33:14–16"
+
+[[plan]]
+date = 2026-12-04
+reference = "Micah 5:2–5"
+
+[[plan]]
+date = 2026-12-05
+reference = "Isaiah 40:28–31"
+
+[[plan]]
+date = 2026-12-06
+reference = "Isaiah 40:1–5"
+
+[[plan]]
+date = 2026-12-07
+reference = "Malachi 3:1–4"
+
+[[plan]]
+date = 2026-12-08
+reference = "Luke 1:5–17"
+
+[[plan]]
+date = 2026-12-09
+reference = "Luke 1:18–25"
+
+[[plan]]
+date = 2026-12-10
+reference = "Luke 1:57–66"
+
+[[plan]]
+date = 2026-12-11
+reference = "Luke 1:67–79"
+
+[[plan]]
+date = 2026-12-12
+reference = "Mark 1:1–8"
+
+[[plan]]
+date = 2026-12-13
+reference = "Isaiah 35:1–6"
+
+[[plan]]
+date = 2026-12-14
+reference = "Luke 1:26–33"
+
+[[plan]]
+date = 2026-12-15
+reference = "Luke 1:34–38"
+
+[[plan]]
+date = 2026-12-16
+reference = "Luke 1:39–45"
+
+[[plan]]
+date = 2026-12-17
+reference = "Luke 1:46–55"
+
+[[plan]]
+date = 2026-12-18
+reference = "Matthew 1:18–21"
+
+[[plan]]
+date = 2026-12-19
+reference = "Matthew 1:22–25"
+
+[[plan]]
+date = 2026-12-20
+reference = "1 John 4:7–12"
+
+[[plan]]
+date = 2026-12-21
+reference = "Luke 2:1–7"
+
+[[plan]]
+date = 2026-12-22
+reference = "Luke 2:8–14"
+
+[[plan]]
+date = 2026-12-23
+reference = "Luke 2:15–20"
+
+[[plan]]
+date = 2026-12-24
+reference = "John 1:1–5, 14"
 
 [[day]]
 date = 2026-11-29
@@ -32,7 +142,7 @@ his kingdom, to establish it, and to uphold it with justice and with righteousne
 on, even forever. The zeal of Yahweh of Armies will perform this."""
 words = [
   { answer = "HOPE", kind = "reflection", clue = "What the people of v. 2 needed most while still walking in the dark, and this week's Advent theme" },
-  { answer = "LIGHT", kind = "verse", clue = "The people walking in darkness have seen a great ___ (v. 2)" },
+  { answer = "LIGHT", kind = "verse", clue = "The people who walked in darkness have seen a great ___ (v. 2)" },
   { answer = "DARKNESS", kind = "verse", clue = "Where the people had been walking before anything changed (v. 2)" },
   { answer = "SHINED", kind = "verse", clue = "What the light did for those living in death's shadow (v. 2)" },
   { answer = "CHILD", kind = "verse", clue = "Born to us in v. 6, before any of his names are given" },
@@ -44,3 +154,12 @@ words = [
   { answer = "THRONE", kind = "verse", clue = "Seat of a kingdom upheld with justice and righteousness (v. 7)" },
   { answer = "WAIT", kind = "reflection", clue = "Isaiah wrote this about 700 years before Jesus was born. What his readers had to do" },
 ]
+[day.quote]
+text = """
+For this purpose, then, the incorporeal and incorruptible and immaterial Word of God comes to our \
+realm, howbeit he was not far from us before. For no part of Creation is left void of Him: He has \
+filled all things everywhere, remaining present with His own Father."""
+author = "Athanasius"
+work = "On the Incarnation 8"
+source = "Nicene and Post-Nicene Fathers, Series 2, Vol. 4"
+url = "https://www.ccel.org/ccel/schaff/npnf204.vii.ii.viii.html"

@@ -10,7 +10,8 @@ import sys
 import tomllib
 from pathlib import Path
 
-THEMES = {"hope", "peace", "joy", "love"}
+THEME_ORDER = ["hope", "peace", "joy", "love"]  # one per Advent week
+THEMES = set(THEME_ORDER)
 KINDS = {"verse", "reflection"}
 MIN_WORDS, MAX_WORDS = 6, 10
 ACROSS, DOWN = (0, 1), (1, 0)
@@ -123,15 +124,51 @@ def _validate(day, label, errors, warnings):
             warnings.append(f"{label}: verse answer {a} not found in passage")
     if str(day.get("key_word", "")).upper() not in seen:
         errors.append(f"{label}: key_word {day.get('key_word')!r} is not one of the words")
+    quote = day.get("quote", {})
+    for field in ("text", "author", "work", "source", "url"):
+        if not str(quote.get(field, "")).strip():
+            errors.append(f"{label}: quote is missing {field} (add a [day.quote] table)")
+    if quote.get("url") and not str(quote["url"]).startswith("https://"):
+        errors.append(f"{label}: quote url must start with https://")
+
+
+def _plan(content, errors):
+    """The season's reading plan: {date: reference}. Must be consecutive days."""
+    plan = {}
+    for i, p in enumerate(content.get("plan", []), 1):
+        if not isinstance(p.get("date"), datetime.date) or not str(p.get("reference", "")).strip():
+            errors.append(f"plan entry {i}: needs a date and a reference")
+        elif p["date"] in plan:
+            errors.append(f"plan entry {i}: {p['date']} listed twice")
+        else:
+            plan[p["date"]] = p["reference"]
+    dates = sorted(plan)
+    for a, b in zip(dates, dates[1:]):
+        if (b - a).days != 1:
+            errors.append(f"plan: gap between {a} and {b}")
+    if not plan:
+        errors.append("plan: add a [[plan]] entry for every day of the season")
+    return plan
 
 
 def build(content):
     """content: parsed TOML dict. Returns (puzzles, warnings); raises ContentError listing every problem."""
     errors, warnings, puzzles, dates = [], [], [], set()
+    plan = _plan(content, errors)
+    start = min(plan, default=None)
     for n, day in enumerate(content.get("day", []), 1):
         label = f"day {n} ({day.get('date', '?')})"
         before = len(errors)
         _validate(day, label, errors, warnings)
+        d = day.get("date")
+        if plan and d not in plan:
+            errors.append(f"{label}: date is not in the reading plan")
+        elif plan and isinstance(d, datetime.date):
+            if day.get("reference") != plan[d]:
+                errors.append(f"{label}: reference {day.get('reference')!r} doesn't match the plan's {plan[d]!r}")
+            week_theme = THEME_ORDER[min((d - start).days // 7, 3)]
+            if day.get("theme") != week_theme:
+                errors.append(f"{label}: theme should be {week_theme!r} for this week of Advent")
         if day.get("date") in dates:
             errors.append(f"{label}: duplicate date")
         dates.add(day.get("date"))
@@ -166,6 +203,7 @@ def build(content):
             "translation": day["translation"], "passage": day["passage"].strip(), "key_word": key,
             "question": day["question"].strip(), "size": size, "rows": rows, "cols": cols,
             "grid": grid, "entries": entries,
+            "quote": {k: day["quote"][k].strip() for k in ("text", "author", "work", "source", "url")},
         })
     if errors:
         raise ContentError("\n".join(errors))

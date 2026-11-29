@@ -45,7 +45,7 @@
   .day { margin: 0; font-size: clamp(1.75rem, 4.5vw, 2.6rem); font-weight: 800; letter-spacing: -.03em; line-height: 1.05; }
   .week-line { margin: .35rem 0 0; color: var(--holly); font-weight: 600; font-size: 1.05rem; }
 
-  .reading { margin: 1.75rem 0 2.25rem; max-width: 46rem; }
+  .reading { margin: 1.75rem 0 1.75rem; max-width: 46rem; }
   .passage { font-family: var(--serif); font-size: clamp(1.1rem, 2.2vw, 1.3rem); line-height: 1.6; margin: 0; }
   .passage sup { font-family: var(--sans); font-weight: 800; color: var(--cranberry); font-size: .65em; margin-right: .15em; }
   .source { margin: .75rem 0 0; color: var(--muted); font-size: .95rem; }
@@ -99,6 +99,12 @@
   .discuss .kw.hidden { background: rgb(255 255 255 / .12); color: transparent; user-select: none; }
   .discuss .question { margin: 0; font-family: var(--serif); font-size: clamp(1.15rem, 2.4vw, 1.4rem); line-height: 1.5; max-width: 44rem; }
 
+  .father { margin: 0 0 2.5rem; max-width: 40rem; padding-left: 1.25rem; border-left: 4px solid var(--cranberry); }
+  .father blockquote { margin: 0; font-family: var(--serif); font-style: italic; font-size: 1.1rem; line-height: 1.55; }
+  .father figcaption { margin-top: .5rem; font-size: .9rem; font-weight: 600; color: var(--holly); }
+  .father figcaption a { color: inherit; }
+  .credits { margin-top: 2rem; font-size: .8rem; color: var(--muted); max-width: 46rem; line-height: 1.5; }
+  .credits a { color: inherit; }
   .notice { padding: 4rem 0; font-size: 1.4rem; font-weight: 600; }
   .print-only { display: none; }
 
@@ -115,6 +121,8 @@
     .cal, .tools, .current, .win, .source { display: none !important; }
     main { padding: 0; }
     .reading { margin: .75rem 0 1rem; }
+    .father { display: none; }
+    .credits { margin-top: .5rem; font-size: .7rem; }
     .passage { font-size: 1rem; line-height: 1.4; }
     .layout { grid-template-columns: 1fr 1fr; gap: 1.25rem; }
     .cell, .cell.hl, .cell.key, .cell:focus-within { background: #fff !important; }
@@ -210,6 +218,10 @@ function render() {
       <p class="passage">${passageHTML(P.passage)}</p>
       <p class="source">${esc(P.reference)}, ${esc(P.translation)}. <a href="${gateway}" target="_blank" rel="noopener">Read it on Bible Gateway</a></p>
     </section>
+    <figure class="father">
+      <blockquote>${esc(P.quote.text)}</blockquote>
+      <figcaption>${esc(P.quote.author)}, <a href="${esc(P.quote.url)}" target="_blank" rel="noopener">${esc(P.quote.work)}</a></figcaption>
+    </figure>
     <div class="win" role="status">You solved it! Talk about the key word together below.</div>
     <div class="layout">
       <div>
@@ -226,7 +238,9 @@ function render() {
     </div>
     <section class="discuss"><h2>Talk about it</h2>
       <p class="kw-line">Key word: <span class="kw hidden">${esc(P.key_word)}</span></p>
-      <p class="question">${esc(P.question)}</p></section>`;
+      <p class="question">${esc(P.question)}</p></section>
+    <footer class="credits">Scripture from the World English Bible (public domain). Early-church quotations from
+      ${esc(P.quote.source)} (public domain), via <a href="https://www.ccel.org">CCEL</a>. Clues and questions are our own.</footer>`;
 
   // at[r][c] = { across: entry, down: entry }
   at = P.grid.map(row => row.map(() => ({})));

@@ -6,6 +6,10 @@ import pytest
 from build import MAX_WORDS, MIN_WORDS, ContentError, build
 
 DAY = """
+[[plan]]
+date = 2026-12-01
+reference = "Isaiah 40:31"
+
 [[day]]
 date = 2026-12-01
 theme = "hope"
@@ -26,6 +30,12 @@ words = [
   { answer = "RENEW", kind = "verse", clue = "Shall ___ their strength" },
   { answer = "HOPE", kind = "reflection", clue = "Advent week one word" },
 ]
+[day.quote]
+text = "A quote."
+author = "Someone"
+work = "A Work 1"
+source = "A public-domain edition"
+url = "https://example.org/q"
 """
 
 
@@ -58,6 +68,9 @@ def test_deterministic():
     ('answer = "WALK"', 'answer = "WALK2"', "letters only"),
     ('theme = "hope"', 'theme = "dread"', "theme must be"),
     ('key_word = "WAIT"', 'key_word = "ZEBRA"', "key_word"),
+    ('reference = "Isaiah 40:31"\n\n[[day]]', 'reference = "Isaiah 40:30"\n\n[[day]]', "doesn't match the plan"),
+    ('theme = "hope"', 'theme = "joy"', "theme should be 'hope'"),
+    ('author = "Someone"', 'author = ""', "quote is missing author"),
 ])
 def test_bad_content_fails_naming_the_day(old, new, message):
     with pytest.raises(ContentError, match=message) as e:
@@ -66,7 +79,7 @@ def test_bad_content_fails_naming_the_day(old, new, message):
 
 
 def test_too_few_words_fail():
-    few = DAY.split("words = [")[0] + 'words = [{ answer = "WAIT", kind = "verse", clue = "x" }, { answer = "WALK", kind = "verse", clue = "y" }]'
+    few = DAY.split("words = [")[0] + 'words = [{ answer = "WAIT", kind = "verse", clue = "x" }, { answer = "WALK", kind = "verse", clue = "y" }]\n[day.quote]' + DAY.split("[day.quote]")[1]
     with pytest.raises(ContentError, match="only 2 words fit"):
         run(few)
 
@@ -74,6 +87,13 @@ def test_too_few_words_fail():
 def test_verse_answer_missing_from_passage_warns():
     _, warnings = run(DAY.replace("They shall ___ and not faint", "x").replace('answer = "WALK"', 'answer = "STROLL"'))
     assert any("STROLL" in w for w in warnings)
+
+
+def test_plan_gap_fails():
+    gap = DAY.replace('[[plan]]', '[[plan]]\ndate = 2026-11-28\nreference = "Isaiah 1:1"\n\n[[plan]]', 1)
+    gap = gap.replace('date = 2026-11-28', 'date = 2026-11-29')
+    with pytest.raises(ContentError, match="gap between"):
+        run(gap)
 
 
 def test_real_content_builds():

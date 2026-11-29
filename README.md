@@ -1,6 +1,6 @@
 # Advent Crossword
 
-A daily mini crossword for Advent (Nov 29 – Dec 24, 2026), built from the public-domain World English Bible (WEB), with each reading linked to Bible Gateway.
+A daily mini crossword for Advent (Nov 29 – Dec 24, 2026), built from the public-domain World English Bible (WEB), with each reading linked to Bible Gateway and paired with a public-domain early-church quotation (via CCEL). The full 26-day reading plan is at the top of `content/advent.toml`.
 
 - **Add or edit a day:** edit `content/advent.toml` (format notes at the top of the file).
 - **Check your edits:** `python3 build.py --check`
