@@ -239,8 +239,8 @@ function render() {
     <section class="discuss"><h2>Talk about it</h2>
       <p class="kw-line">Key word: <span class="kw hidden">${esc(P.key_word)}</span></p>
       <p class="question">${esc(P.question)}</p></section>
-    <footer class="credits">Scripture from the World English Bible (public domain). Early-church quotations from
-      ${esc(P.quote.source)} (public domain), via <a href="https://www.ccel.org">CCEL</a>. Clues and questions are our own.</footer>`;
+    <footer class="credits">Scripture from the World English Bible (public domain). Quotation from
+      ${esc(P.quote.source)} (public domain). Clues and questions are our own.</footer>`;
 
   // at[r][c] = { across: entry, down: entry }
   at = P.grid.map(row => row.map(() => ({})));

@@ -12,8 +12,9 @@
 # List 8–12 candidate words; the build fits 6–10 of them. key_word must be one of them.
 # Add must = true to a word that has to appear (the key word always does).
 # Sundays default to an 11x11 grid, other days 9x9 (override with size = N).
-# Each day also needs a [day.quote] (after its words list): a short early-church quote from a
-#   public-domain translation, e.g. Schaff's Ante-Nicene / Nicene and Post-Nicene Fathers on ccel.org.
+# Each day also needs a [day.quote] (after its words list): a short quote tied to the passage from a
+#   public-domain English writer (published 1930 or earlier in the US), e.g. Spurgeon's sermons on
+#   ccel.org, Maclaren's Expositions, Andrew Murray. Copy it exactly from the linked source.
 # Check: python3 build.py --check
 
 # Reading plan: every day's passage, fixed up front. A [[day]] must use its date's reference exactly.
@@ -157,13 +158,15 @@ words = [
 ]
 [day.quote]
 text = """
-For this purpose, then, the incorporeal and incorruptible and immaterial Word of God comes to our \
-realm, howbeit he was not far from us before. For no part of Creation is left void of Him: He has \
-filled all things everywhere, remaining present with His own Father."""
-author = "Athanasius"
-work = "On the Incarnation 8"
-source = "Nicene and Post-Nicene Fathers, Series 2, Vol. 4"
-url = "https://www.ccel.org/ccel/schaff/npnf204.vii.ii.viii.html"
+All round about him were clouds of darkness; he heard prophetic thunders roaring, and he saw \
+flashes of the lightnings of divine vengeance; clouds and darkness, for many a league, were \
+scattered through history; but he saw far away a bright spot—one place where the clear shining came \
+down from heaven. … he fixed his eye upon one bright spot in futurity, and he declared, that there \
+he saw hope of peace, prosperity and blessedness"""
+author = "Charles Spurgeon"
+work = "His Name—Wonderful! (Sermon 214)"
+source = "Spurgeon’s Sermons, Vol. 4 (1858)"
+url = "https://ccel.org/ccel/spurgeon/sermons04.l.html"
 
 [[day]]
 date = 2026-11-30
@@ -195,13 +198,14 @@ words = [
 ]
 [day.quote]
 text = """
-…the other far more excellent, not about the carnal but the spiritual seed, through which he is \
-the father, not of the one Israelite nation, but of all nations who follow the footprints of his \
-faith, which was first promised in these words, “And in thee shall all tribes of the earth be blessed.”"""
-author = "Augustine"
-work = "City of God XVI.16"
-source = "Nicene and Post-Nicene Fathers, Series 1, Vol. 2"
-url = "https://www.ccel.org/ccel/schaff/npnf102.iv.XVI.16.html"
+He might have asked what kind of country, but he did not—it is enough for him that God appoints the \
+journey—and away the pilgrim goes. … it was based upon a very great promise—a promise most vast and \
+unexampled. All were to be blessed who blessed him, and he was to become a blessing to the whole \
+universe!"""
+author = "Charles Spurgeon"
+work = "Effectual Calling, Illustrated by the Call of Abram (Sermon 843)"
+source = "Spurgeon’s Sermons, Vol. 14 (1868)"
+url = "https://ccel.org/ccel/spurgeon/sermons14.lvi.html"
 
 [[day]]
 date = 2026-12-01
@@ -235,13 +239,13 @@ words = [
 ]
 [day.quote]
 text = """
-“A star shall rise out of Jacob, and a flower shall spring from the root of Jesse; and His arm \
-shall the nations trust.” And a star of light has arisen, and a flower has sprung from the root \
-of Jesse—this Christ."""
-author = "Justin Martyr"
-work = "First Apology 32"
-source = "Ante-Nicene Fathers, Vol. 1"
-url = "https://www.ccel.org/ccel/schaff/anf01.viii.ii.xxxii.html"
+He is to come at a time when the fortunes of David’s house were at their worst. There is to be \
+nothing left but the stump of the tree, and out of it is to come a ‘shoot,’ slender and \
+insignificant … But this lowly shoot will ‘bear fruit,’ which presupposes its growth."""
+author = "Alexander Maclaren"
+work = "The Sucker from the Felled Oak (on Isaiah 11)"
+source = "Expositions of Holy Scripture (1904–10)"
+url = "https://biblehub.com/commentaries/maclaren/isaiah/11.htm"
 
 [[day]]
 date = 2026-12-02
@@ -274,13 +278,13 @@ words = [
 ]
 [day.quote]
 text = """
-And hear again how Isaiah in express words foretold that He should be born of a virgin; for he \
-spoke thus: “Behold, a virgin shall conceive, and bring forth a son, and they shall say for His \
-name, ‘God with us.’ ”"""
-author = "Justin Martyr"
-work = "First Apology 33"
-source = "Ante-Nicene Fathers, Vol. 1"
-url = "https://www.ccel.org/ccel/schaff/anf01.viii.ii.xxxiii.html"
+My soul, ring these words again, “God with us.” Oh, it is one of the bells of Heaven! … “God with \
+us,” is the sufferer’s comfort, is the balm of his woe, is the alleviation of his misery, is the \
+sleep which God gives to His beloved, is their rest after exertion and toil."""
+author = "Charles Spurgeon"
+work = "The Birth of Christ (Sermon 2392)"
+source = "Spurgeon’s Sermons, Vol. 40"
+url = "https://ccel.org/ccel/spurgeon/sermons40.li.html"
 
 [[day]]
 date = 2026-12-03
@@ -313,12 +317,13 @@ words = [
 ]
 [day.quote]
 text = """
-We preach not one advent only of Christ, but a second also, far more glorious than the former. For \
-the former gave a view of His patience; but the latter brings with it the crown of a divine kingdom."""
-author = "Cyril of Jerusalem"
-work = "Catechetical Lecture 15.1"
-source = "Nicene and Post-Nicene Fathers, Series 2, Vol. 7"
-url = "https://www.ccel.org/ccel/schaff/npnf207.ii.xix.html"
+The pith, however, of the title, lies in the little word “our,”—“Jehovah our righteousness.” This \
+is the grappling iron with which we get a hold on him—this is the anchor which dives into the \
+bottom of this great deep of his immaculate righteousness."""
+author = "Charles Spurgeon"
+work = "Jehovah Tsidkenu: The Lord Our Righteousness (Sermon 395)"
+source = "Spurgeon’s Sermons, Vol. 7 (1861)"
+url = "https://ccel.org/ccel/spurgeon/sermons07/sermons07.ix_1.html"
 
 [[day]]
 date = 2026-12-04
@@ -351,14 +356,13 @@ words = [
 ]
 [day.quote]
 text = """
-And hear what part of earth He was to be born in, as another prophet, Micah, foretold. … Now there \
-is a village in the land of the Jews, thirty-five stadia from Jerusalem, in which Jesus Christ was \
-born, as you can ascertain also from the registers of the taxing made under Cyrenius, your first \
-procurator in Judæa."""
-author = "Justin Martyr"
-work = "First Apology 34"
-source = "Ante-Nicene Fathers, Vol. 1"
-url = "https://www.ccel.org/ccel/schaff/anf01.viii.ii.xxxiv.html"
+It is said to be “little among the thousands of Judah.” Why is this? Because Jesus Christ always \
+goes among little ones. … You are one of the little ones. Well, Christ is always born in Bethlehem \
+among the little ones."""
+author = "Charles Spurgeon"
+work = "The Incarnation and Birth of Christ (Sermon 57)"
+source = "Spurgeon’s Sermons, Vol. 2 (1856)"
+url = "https://ccel.org/ccel/spurgeon/sermons02.iv.html"
 
 [[day]]
 date = 2026-12-05
@@ -390,9 +394,830 @@ words = [
 ]
 [day.quote]
 text = """
-Thou movest us to delight in praising Thee; for Thou hast formed us for Thyself, and our hearts \
-are restless till they find rest in Thee."""
-author = "Augustine"
-work = "Confessions I.1"
-source = "Nicene and Post-Nicene Fathers, Series 1, Vol. 1"
-url = "https://ccel.org/ccel/schaff/npnf101/npnf101.vi.I_1.I.html"
+He stirs up your nest. He disappoints your hopes. He brings down your confidence. He makes you fear \
+and tremble, as all your strength fails, and you feel utterly weary and helpless. And all the while \
+He is spreading His strong wings for you to rest your weakness on, and offering His everlasting \
+Creator-strength to work in you."""
+author = "Andrew Murray"
+work = "Waiting on God, Day 21"
+source = "Waiting on God (1896)"
+url = "https://ccel.org/ccel/murray/waiting/waiting.xxiv.html"
+
+# ---------- Week 2: Peace (preparing the way) ----------
+
+[[day]]
+date = 2026-12-06
+theme = "peace"
+reference = "Isaiah 40:1–5"
+translation = "WEB"
+key_word = "COMFORT"
+question = """
+God's first word after judgment is comfort, spoken twice, before any command to prepare. Why do you \
+think comfort comes first? Verse 4 levels valleys and mountains alike. Which needs to change in you \
+this week to make room for God: a low place raised, or a high place brought down?"""
+passage = """
+1 “Comfort, comfort my people,” says your God.
+2 “Speak comfortably to Jerusalem, and call out to her that her warfare is accomplished, that her iniquity is pardoned, that she has received of Yahweh’s hand double for all her sins.”
+3 The voice of one who calls out, “Prepare the way of Yahweh in the wilderness! Make a level highway in the desert for our God.
+4 Every valley shall be exalted, and every mountain and hill shall be made low. The uneven shall be made level, and the rough places a plain.
+5 Yahweh’s glory shall be revealed, and all flesh shall see it together; for the mouth of Yahweh has spoken it.”"""
+words = [
+  { answer = "COMFORT", kind = "verse", clue = "God's opening word in v. 1, said twice before anything else" },
+  { answer = "JERUSALEM", kind = "verse", clue = "The city to be spoken to tenderly (v. 2)" },
+  { answer = "WARFARE", kind = "verse", clue = "The first of three things v. 2 says are over or settled: her ___ is accomplished" },
+  { answer = "PARDONED", kind = "verse", clue = "What has happened to her iniquity, the second announcement of v. 2" },
+  { answer = "DOUBLE", kind = "verse", clue = "How much she has received from Yahweh's hand for her sins (v. 2)" },
+  { answer = "VOICE", kind = "verse", clue = "Who calls out in v. 3; all four Gospels hear John the Baptist in it" },
+  { answer = "WILDERNESS", must = true, kind = "verse", clue = "Where the way of Yahweh is to be prepared (v. 3)" },
+  { answer = "HIGHWAY", kind = "verse", clue = "Made level in the desert for our God (v. 3)" },
+  { answer = "VALLEY", kind = "verse", clue = "Every one of these shall be lifted up (v. 4)" },
+  { answer = "MOUNTAIN", kind = "verse", clue = "Every one of these, with every hill, made low (v. 4)" },
+  { answer = "GLORY", kind = "verse", clue = "Revealed once the road is ready, and all flesh will see it together (v. 5)" },
+  { answer = "PEACE", kind = "reflection", clue = "This week's Advent theme, and what a city hears when told her warfare is over (v. 2)" },
+]
+[day.quote]
+text = """
+When God said, “Comfort ye, comfort ye my people,” he spake to all his people to comfort one \
+another. … There are none so good to comfort others as those who once were comfortless."""
+author = "Charles Spurgeon"
+work = "Comfort Proclaimed (Sermon 221)"
+source = "Spurgeon’s Sermons, Vol. 4 (1858)"
+url = "https://ccel.org/ccel/spurgeon/sermons04.lvi.html"
+
+[[day]]
+date = 2026-12-07
+theme = "peace"
+reference = "Malachi 3:1–4"
+translation = "WEB"
+key_word = "REFINER"
+question = """
+Malachi's hearers say they desire the Lord's coming, then he asks who can endure it. Here peace with \
+God comes through refining, not avoiding the heat. What might God be refining in you right now? Can \
+you see it as care rather than punishment?"""
+passage = """
+1 “Behold, I send my messenger, and he will prepare the way before me! The Lord, whom you seek, will suddenly come to his temple. Behold, the messenger of the covenant, whom you desire, is coming!” says Yahweh of Armies.
+2 “But who can endure the day of his coming? And who will stand when he appears? For he is like a refiner’s fire, and like launderers’ soap;
+3 and he will sit as a refiner and purifier of silver, and he will purify the sons of Levi, and refine them as gold and silver; and they shall offer to Yahweh offerings in righteousness.
+4 Then the offering of Judah and Jerusalem will be pleasant to Yahweh as in the days of old and as in ancient years."""
+words = [
+  { answer = "REFINER", kind = "verse", clue = "He sits down over the silver and stays until it is pure (v. 3)" },
+  { answer = "MESSENGER", must = true, kind = "verse", clue = "Sent ahead to prepare the way (v. 1); Mark 1:2 applies this to John" },
+  { answer = "SUDDENLY", kind = "verse", clue = "How the Lord they seek will come to his temple (v. 1)" },
+  { answer = "TEMPLE", kind = "verse", clue = "Where the Lord will arrive (v. 1), and where Luke's story opens tomorrow" },
+  { answer = "COVENANT", kind = "verse", clue = "The messenger of the ___, whom you desire (v. 1)" },
+  { answer = "ENDURE", kind = "verse", clue = "Who can ___ the day of his coming? (v. 2)" },
+  { answer = "SOAP", kind = "verse", clue = "The launderers' cleaner in v. 2, gentler than fire but just as thorough" },
+  { answer = "SILVER", kind = "verse", clue = "The metal he sits over as purifier (v. 3)" },
+  { answer = "GOLD", kind = "verse", clue = "Refined along with silver (v. 3)" },
+  { answer = "LEVI", kind = "verse", clue = "The priestly tribe whose sons are purified first (v. 3)" },
+  { answer = "SEEK", kind = "verse", clue = "What the people say they do for the Lord, before v. 2 asks if they can bear his coming (v. 1)" },
+  { answer = "FIRE", kind = "verse", clue = "The refiner's tool in v. 2, paired with launderers' soap" },
+]
+[day.quote]
+text = """
+Our Lord sits as the Refiner at the furnace mouth because He is all attention. He has, as it were, \
+given up all other cares just to sit there and watch His treasure. … His sitting down is not \
+because He forgets, but because He remembers!"""
+author = "Charles Spurgeon"
+work = "The Sitting of the Refiner (Sermon 1575)"
+source = "Spurgeon’s Sermons, Vol. 27 (1881)"
+url = "https://ccel.org/ccel/spurgeon/sermons27.i.html"
+
+[[day]]
+date = 2026-12-08
+theme = "peace"
+reference = "Luke 1:5–17"
+translation = "WEB"
+key_word = "HEARD"
+question = """
+Zacharias and Elizabeth were faithful for years with an unanswered prayer, and the answer came on an \
+ordinary workday. What long prayer are you still carrying? How would it change things to hear "your \
+request has been heard" before you see the answer?"""
+passage = """
+5 There was in the days of Herod, the king of Judea, a certain priest named Zacharias, of the priestly division of Abijah. He had a wife of the daughters of Aaron, and her name was Elizabeth.
+6 They were both righteous before God, walking blamelessly in all the commandments and ordinances of the Lord.
+7 But they had no child, because Elizabeth was barren, and they both were well advanced in years.
+8 Now while he executed the priest’s office before God in the order of his division
+9 according to the custom of the priest’s office, his lot was to enter into the temple of the Lord and burn incense.
+10 The whole multitude of the people were praying outside at the hour of incense.
+11 An angel of the Lord appeared to him, standing on the right side of the altar of incense.
+12 Zacharias was troubled when he saw him, and fear fell upon him.
+13 But the angel said to him, “Don’t be afraid, Zacharias, because your request has been heard. Your wife, Elizabeth, will bear you a son, and you shall call his name John.
+14 You will have joy and gladness, and many will rejoice at his birth.
+15 For he will be great in the sight of the Lord, and he will drink no wine nor strong drink. He will be filled with the Holy Spirit, even from his mother’s womb.
+16 He will turn many of the children of Israel to the Lord their God.
+17 He will go before him in the spirit and power of Elijah, ‘to turn the hearts of the fathers to the children,’ and the disobedient to the wisdom of the just; to prepare a people prepared for the Lord.”"""
+words = [
+  { answer = "HEARD", kind = "verse", clue = "The angel's first news, before any mention of a son: your request has been ___ (v. 13)" },
+  { answer = "HEROD", kind = "verse", clue = "The king whose days set the scene (v. 5)" },
+  { answer = "ABIJAH", kind = "verse", clue = "Zacharias's priestly division (v. 5)" },
+  { answer = "ELIZABETH", must = true, kind = "verse", clue = "A daughter of Aaron, so priestly on both sides of the family (v. 5)" },
+  { answer = "RIGHTEOUS", kind = "verse", clue = "What both of them were before God (v. 6), even with v. 7's sorrow" },
+  { answer = "BARREN", kind = "verse", clue = "Why they had no child (v. 7)" },
+  { answer = "INCENSE", kind = "verse", clue = "Burned inside while the people prayed outside (vv. 9–10)" },
+  { answer = "ALTAR", kind = "verse", clue = "The angel stood on its right side (v. 11)" },
+  { answer = "TROUBLED", kind = "verse", clue = "Zacharias's first reaction, before fear fell on him (v. 12)" },
+  { answer = "JOHN", kind = "verse", clue = "The name given by God, not chosen by the parents (v. 13)" },
+  { answer = "ELIJAH", kind = "verse", clue = "The prophet in whose spirit and power John will go (v. 17), the one Malachi said would return" },
+  { answer = "HEARTS", kind = "verse", clue = "Of the fathers, turned to the children (v. 17)" },
+]
+[day.quote]
+text = """
+This ‘blameless’ pair had a crook in their lot. … But their disappointed hope had not made them \
+sour, nor turned their hearts from God. … Let us learn that unfulfilled wishes are not to clog our \
+devotion, nor to silence our prayers, nor to slacken our running the race set before us."""
+author = "Alexander Maclaren"
+work = "Elijah Come Again (on Luke 1:5–17)"
+source = "Expositions of Holy Scripture (1904–10)"
+url = "https://biblehub.com/commentaries/maclaren/luke/1.htm"
+
+[[day]]
+date = 2026-12-09
+theme = "peace"
+reference = "Luke 1:18–25"
+translation = "WEB"
+key_word = "SILENT"
+question = """
+Zacharias asked for proof; Elizabeth simply said, "Thus has the Lord done to me." Do you tend to ask \
+God for a sign, or to notice what he has already done? Zacharias's silence lasted months. What might \
+a season of enforced quiet make room for?"""
+passage = """
+18 Zacharias said to the angel, “How can I be sure of this? For I am an old man, and my wife is well advanced in years.”
+19 The angel answered him, “I am Gabriel, who stands in the presence of God. I was sent to speak to you and to bring you this good news.
+20 Behold, you will be silent and not able to speak until the day that these things will happen, because you didn’t believe my words, which will be fulfilled in their proper time.”
+21 The people were waiting for Zacharias, and they marveled that he delayed in the temple.
+22 When he came out, he could not speak to them. They perceived that he had seen a vision in the temple. He continued making signs to them, and remained mute.
+23 When the days of his service were fulfilled, he departed to his house.
+24 After these days Elizabeth his wife conceived, and she hid herself five months, saying,
+25 “Thus has the Lord done to me in the days in which he looked at me, to take away my reproach among men.”"""
+words = [
+  { answer = "SILENT", kind = "verse", clue = "The sign Zacharias gets, though not the one he asked for (v. 20)" },
+  { answer = "SURE", kind = "verse", clue = "What Zacharias wanted to be, asking for proof (v. 18)" },
+  { answer = "GABRIEL", must = true, kind = "verse", clue = "The angel names himself only after being doubted (v. 19)" },
+  { answer = "PRESENCE", kind = "verse", clue = "Where Gabriel stands: the ___ of God (v. 19)" },
+  { answer = "NEWS", kind = "verse", clue = "Gabriel was sent to bring this, good (v. 19)" },
+  { answer = "BELIEVE", kind = "verse", clue = "What Zacharias didn't do with the angel's words (v. 20)" },
+  { answer = "MARVELED", kind = "verse", clue = "The crowd's reaction to how long he took inside (v. 21)" },
+  { answer = "VISION", kind = "verse", clue = "What the people guessed he had seen (v. 22)" },
+  { answer = "SIGNS", kind = "verse", clue = "How he kept trying to tell them (v. 22)" },
+  { answer = "FIVE", kind = "verse", clue = "Months Elizabeth hid herself (v. 24)" },
+  { answer = "REPROACH", kind = "verse", clue = "What the Lord took away from Elizabeth among men (v. 25)" },
+  { answer = "TIME", kind = "verse", clue = "God's words will be fulfilled in their proper one (v. 20)" },
+]
+[day.quote]
+text = """
+When you and I have had a matter heavily laid upon our hearts and have been before God with it \
+again and again, as doubtless Zacharias had, we should be looking for our Lord’s gracious reply. Do \
+we not expect answers to letters which we write to our friends? Why do we not, in like fashion, \
+expect replies to prayer?"""
+author = "Charles Spurgeon"
+work = "A Distinction with a Difference (Sermon 1405)"
+source = "Spurgeon’s Sermons, Vol. 24 (1878)"
+url = "https://ccel.org/ccel/spurgeon/sermons24.xv.html"
+
+[[day]]
+date = 2026-12-10
+theme = "peace"
+reference = "Luke 1:57–66"
+translation = "WEB"
+key_word = "NAME"
+question = """
+Naming the baby John, not Zacharias, broke with family custom, and the relatives pushed back. The \
+first thing Zacharias did with his returning voice was bless God. Where might following God mean \
+stepping away from what people around you expect?"""
+passage = """
+57 Now the time that Elizabeth should give birth was fulfilled, and she gave birth to a son.
+58 Her neighbors and her relatives heard that the Lord had magnified his mercy toward her, and they rejoiced with her.
+59 On the eighth day, they came to circumcise the child; and they would have called him Zacharias, after the name of his father.
+60 His mother answered, “Not so; but he will be called John.”
+61 They said to her, “There is no one among your relatives who is called by this name.”
+62 They made signs to his father, what he would have him called.
+63 He asked for a writing tablet, and wrote, “His name is John.” They all marveled.
+64 His mouth was opened immediately and his tongue freed, and he spoke, blessing God.
+65 Fear came on all who lived around them, and all these sayings were talked about throughout all the hill country of Judea.
+66 All who heard them laid them up in their heart, saying, “What then will this child be?” The hand of the Lord was with him."""
+words = [
+  { answer = "NAME", kind = "verse", clue = "What Zacharias wrote down settles it: his ___ is John (v. 63)" },
+  { answer = "NEIGHBORS", kind = "verse", clue = "They heard the news along with the relatives and rejoiced (v. 58)" },
+  { answer = "MERCY", kind = "verse", clue = "What the Lord had magnified toward Elizabeth (v. 58)" },
+  { answer = "EIGHTH", kind = "verse", clue = "The day they came to circumcise him (v. 59)" },
+  { answer = "MOTHER", kind = "verse", clue = "She spoke up first: Not so (v. 60)" },
+  { answer = "RELATIVES", kind = "verse", clue = "None of them had the name, which was their objection (v. 61)" },
+  { answer = "TABLET", kind = "verse", clue = "What the still-silent father asked for (v. 63)" },
+  { answer = "TONGUE", kind = "verse", clue = "Freed the moment he obeyed (v. 64)" },
+  { answer = "BLESSING", kind = "verse", clue = "What his first words were doing (v. 64)" },
+  { answer = "FEAR", kind = "verse", clue = "Came on all the neighbors (v. 65)" },
+  { answer = "HEART", kind = "verse", clue = "Where the hearers laid these things up (v. 66)" },
+  { answer = "HAND", kind = "verse", clue = "Of the Lord, with the child (v. 66)" },
+]
+[day.quote]
+text = """
+Zacharias was dumb when he disbelieved. His lips were opened when he believed. … The best \
+expression of joy, when long-cherished desires are at last on the eve of accomplishment, is thanks \
+to God. How short the time of waiting seems when it is past, and how needless the impatience which \
+marred the waiting!"""
+author = "Alexander Maclaren"
+work = "Zacharias’s Hymn (on Luke 1:67–80)"
+source = "Expositions of Holy Scripture (1904–10)"
+url = "https://biblehub.com/commentaries/maclaren/luke/1.htm"
+
+[[day]]
+date = 2026-12-11
+theme = "peace"
+reference = "Luke 1:67–79"
+translation = "WEB"
+key_word = "DAWN"
+question = """
+Zacharias's months of silence end in a song that ties together David, Abraham and the prophets. What \
+promises of God can you trace through your own story? His song ends with feet guided into the way of \
+peace. What is one step on that way for you this week?"""
+passage = """
+67 His father Zacharias was filled with the Holy Spirit, and prophesied, saying,
+68 “Blessed be the Lord, the God of Israel, for he has visited and redeemed his people;
+69 and has raised up a horn of salvation for us in the house of his servant David
+70 (as he spoke by the mouth of his holy prophets who have been from of old),
+71 salvation from our enemies and from the hand of all who hate us;
+72 to show mercy toward our fathers, to remember his holy covenant,
+73 the oath which he swore to Abraham our father,
+74 to grant to us that we, being delivered out of the hand of our enemies, should serve him without fear,
+75 in holiness and righteousness before him all the days of our life.
+76 And you, child, will be called a prophet of the Most High; for you will go before the face of the Lord to prepare his ways,
+77 to give knowledge of salvation to his people by the remission of their sins,
+78 because of the tender mercy of our God, by which the dawn from on high will visit us,
+79 to shine on those who sit in darkness and the shadow of death; to guide our feet into the way of peace.”"""
+words = [
+  { answer = "DAWN", kind = "verse", clue = "The light from on high that will visit us (v. 78)" },
+  { answer = "REDEEMED", kind = "verse", clue = "Paired with visited: what God has done for his people (v. 68)" },
+  { answer = "HORN", kind = "verse", clue = "A symbol of strength, raised up in David's house (v. 69)" },
+  { answer = "COVENANT", kind = "verse", clue = "His holy one, remembered (v. 72)" },
+  { answer = "OATH", kind = "verse", clue = "What God swore to Abraham (v. 73)" },
+  { answer = "ABRAHAM", kind = "verse", clue = "Our father, to whom God swore (v. 73); see Genesis 12 from Advent's second day" },
+  { answer = "FEAR", kind = "verse", clue = "Once delivered, we serve him without it (v. 74)" },
+  { answer = "PROPHET", kind = "verse", clue = "What the baby will be called (v. 76)" },
+  { answer = "REMISSION", kind = "verse", clue = "Of sins, how the knowledge of salvation comes (v. 77)" },
+  { answer = "MERCY", kind = "verse", clue = "Shown to the fathers in v. 72 and called tender in v. 78" },
+  { answer = "SHADOW", kind = "verse", clue = "Of death, where people sit in darkness (v. 79); compare Isaiah 9:2 from day 1" },
+  { answer = "PEACE", kind = "verse", clue = "The way our feet are guided into, the song's last word (v. 79)" },
+]
+[day.quote]
+text = """
+As the dawn is ushered in by the notes of birds, so the rising of the Sun of Righteousness was \
+heralded by song, Mary and Zacharias brought their praises and welcome to the unborn Christ, the \
+angels hovered with heavenly music over His cradle, and Simeon took the child in his arms and \
+blessed it."""
+author = "Alexander Maclaren"
+work = "The Dayspring from on High (on Luke 1:78–79)"
+source = "Expositions of Holy Scripture (1904–10)"
+url = "https://biblehub.com/commentaries/maclaren/luke/1.htm"
+
+[[day]]
+date = 2026-12-12
+theme = "peace"
+reference = "Mark 1:1–8"
+translation = "WEB"
+key_word = "WORTHY"
+question = """
+John drew crowds from all of Judea, yet everything he said pointed past himself. Where are you \
+tempted to make yourself the point? What would it look like this week to make ready the way for \
+someone else to meet Jesus?"""
+passage = """
+1 The beginning of the Good News of Jesus Christ, the Son of God.
+2 As it is written in the prophets, “Behold, I send my messenger before your face, who will prepare your way before you:
+3 the voice of one crying in the wilderness, ‘Make ready the way of the Lord! Make his paths straight!’”
+4 John came baptizing in the wilderness and preaching the baptism of repentance for forgiveness of sins.
+5 All the country of Judea and all those of Jerusalem went out to him. They were baptized by him in the Jordan river, confessing their sins.
+6 John was clothed with camel’s hair and a leather belt around his waist. He ate locusts and wild honey.
+7 He preached, saying, “After me comes he who is mightier than I, the strap of whose sandals I am not worthy to stoop down and loosen.
+8 I baptized you in water, but he will baptize you in the Holy Spirit.”"""
+words = [
+  { answer = "WORTHY", kind = "verse", clue = "What John says he is not, even to untie a strap (v. 7)" },
+  { answer = "BEGINNING", kind = "verse", clue = "Mark skips the birth: his Good News starts here, with John (v. 1)" },
+  { answer = "MESSENGER", kind = "verse", clue = "Sent before your face (v. 2), the same promise as Monday's Malachi" },
+  { answer = "STRAIGHT", kind = "verse", clue = "How the Lord's paths are to be made (v. 3)" },
+  { answer = "BAPTIZING", kind = "verse", clue = "What John came doing in the wilderness (v. 4)" },
+  { answer = "JORDAN", kind = "verse", clue = "The river where the crowds were baptized (v. 5)" },
+  { answer = "CAMEL", kind = "verse", clue = "John's clothes were made of its hair (v. 6)" },
+  { answer = "LOCUSTS", kind = "verse", clue = "Half of John's wilderness diet (v. 6)" },
+  { answer = "HONEY", kind = "verse", clue = "Wild, the other half (v. 6)" },
+  { answer = "MIGHTIER", kind = "verse", clue = "How John describes the one coming after him (v. 7)" },
+  { answer = "WATER", kind = "verse", clue = "What John baptized in (v. 8)" },
+  { answer = "SPIRIT", kind = "verse", clue = "What the coming one will baptize in (v. 8)" },
+]
+[day.quote]
+text = """
+His desert life and contempt for ease and luxury spoke of a strength of character and purpose which \
+fascinated commoner men … He feared not the face of man, nor owned inferiority to any; but his \
+whole soul melted into joyful submission, and confessed unworthiness even to unlace the sandals of \
+that mightier One."""
+author = "Alexander Maclaren"
+work = "The Strong Forerunner and the Stronger Son (on Mark 1:1–11)"
+source = "Expositions of Holy Scripture (1904–10)"
+url = "https://biblehub.com/commentaries/maclaren/mark/1.htm"
+
+# ---------- Week 3: Joy (Mary and Joseph) and Week 4: Love (the birth) ----------
+
+[[day]]
+date = 2026-12-13
+theme = "joy"
+reference = "Isaiah 35:1–6"
+translation = "WEB"
+key_word = "JOY"
+question = """
+Isaiah pictures joy breaking out in the driest places. Where is the dry ground in your life right \
+now? Verse 3 tells the strong to steady the weak. Whose feeble knees could you help make firm this \
+week?"""
+passage = """
+1 The wilderness and the dry land will be glad. The desert will rejoice and blossom like a rose.
+2 It will blossom abundantly, and rejoice even with joy and singing. Lebanon’s glory will be given to it, the excellence of Carmel and Sharon. They will see Yahweh’s glory, the excellence of our God.
+3 Strengthen the weak hands, and make the feeble knees firm.
+4 Tell those who have a fearful heart, “Be strong! Don’t be afraid! Behold, your God will come with vengeance, God’s retribution. He will come and save you.
+5 Then the eyes of the blind will be opened, and the ears of the deaf will be unstopped.
+6 Then the lame man will leap like a deer, and the tongue of the mute will sing; for waters will break out in the wilderness, and streams in the desert."""
+words = [
+  { answer = "JOY", kind = "verse", clue = "The desert will rejoice even with this, and singing (v. 2); this week's Advent theme" },
+  { answer = "WILDERNESS", must = true, kind = "verse", clue = "Glad in v. 1 and watered in v. 6: the poem's first and last landscape" },
+  { answer = "DESERT", kind = "verse", clue = "It will rejoice and blossom like a rose (v. 1)" },
+  { answer = "BLOSSOM", kind = "verse", clue = "What the desert will do, said twice (vv. 1–2)" },
+  { answer = "ROSE", kind = "verse", clue = "The flower the desert blooms like (v. 1)" },
+  { answer = "SINGING", kind = "verse", clue = "Paired with joy in v. 2; by v. 6 even the mute tongue joins in" },
+  { answer = "CARMEL", kind = "verse", clue = "Its excellence, with Sharon's, is given to the desert (v. 2)" },
+  { answer = "KNEES", kind = "verse", clue = "Feeble ones to be made firm (v. 3)" },
+  { answer = "FEARFUL", kind = "verse", clue = "The kind of heart to be told, Be strong! (v. 4)" },
+  { answer = "BLIND", kind = "verse", clue = "Their eyes will be opened (v. 5); Jesus points John's disciples to this in Luke 7:22" },
+  { answer = "DEER", kind = "verse", clue = "What the lame man will leap like (v. 6)" },
+  { answer = "STREAMS", kind = "verse", clue = "What breaks out in the desert (v. 6)" },
+]
+[day.quote]
+text = """
+What does this dead land want? One thing alone—water. Could that be poured upon it, all would be \
+changed; nothing else will do any good. And it comes. Suddenly it bursts from the sand, and streams \
+bring life along the desert."""
+author = "Alexander Maclaren"
+work = "Mirage or Lake (on Isaiah 35:6–7)"
+source = "Expositions of Holy Scripture (1904–10)"
+url = "https://biblehub.com/commentaries/maclaren/isaiah/35.htm"
+
+[[day]]
+date = 2026-12-14
+theme = "joy"
+reference = "Luke 1:26–33"
+translation = "WEB"
+key_word = "FAVOR"
+question = """
+Gabriel's first word to Mary is Rejoice, and her first response is to be troubled. When has good \
+news from God unsettled you before it comforted you? What do you make of God choosing an unknown \
+young woman in an unknown town?"""
+passage = """
+26 Now in the sixth month, the angel Gabriel was sent from God to a city of Galilee named Nazareth,
+27 to a virgin pledged to be married to a man whose name was Joseph, of David’s house. The virgin’s name was Mary.
+28 Having come in, the angel said to her, “Rejoice, you highly favored one! The Lord is with you. Blessed are you among women!”
+29 But when she saw him, she was greatly troubled at the saying, and considered what kind of salutation this might be.
+30 The angel said to her, “Don’t be afraid, Mary, for you have found favor with God.
+31 Behold, you will conceive in your womb and give birth to a son, and shall name him ‘Jesus.’
+32 He will be great and will be called the Son of the Most High. The Lord God will give him the throne of his father David,
+33 and he will reign over the house of Jacob forever. There will be no end to his Kingdom.”"""
+words = [
+  { answer = "FAVOR", kind = "verse", clue = "What Mary has found with God, the reason not to be afraid (v. 30)" },
+  { answer = "GABRIEL", kind = "verse", clue = "Last seen with Zacharias in the temple, now sent to a small town (v. 26)" },
+  { answer = "NAZARETH", must = true, kind = "verse", clue = "An obscure town, a long way from the temple of Tuesday's reading (v. 26)" },
+  { answer = "GALILEE", kind = "verse", clue = "The region Nazareth was in, far from Jerusalem (v. 26)" },
+  { answer = "JOSEPH", kind = "verse", clue = "Mary's husband-to-be, of David's house (v. 27)" },
+  { answer = "REJOICE", kind = "verse", clue = "Gabriel's first word to Mary (v. 28)" },
+  { answer = "TROUBLED", kind = "verse", clue = "Mary's reaction to the greeting itself, as Zacharias's was to the angel (v. 29)" },
+  { answer = "JESUS", must = true, kind = "verse", clue = "The name she is to give (v. 31)" },
+  { answer = "THRONE", kind = "verse", clue = "Of his father David (v. 32); compare Isaiah 9:7 from day 1" },
+  { answer = "JACOB", kind = "verse", clue = "The house he will reign over forever (v. 33)" },
+  { answer = "KINGDOM", kind = "verse", clue = "There will be no end to it (v. 33)" },
+  { answer = "SIXTH", kind = "verse", clue = "The month, counting from Elizabeth's news, when Gabriel came (v. 26)" },
+]
+[day.quote]
+text = """
+It was the highest possible honor that could be put upon mortal and the Lord knew, at the appointed \
+time, where to find a guileless, lowly woman who could be entrusted with such a gift and yet not \
+seek to filch away His Glory."""
+author = "Charles Spurgeon"
+work = "A Harp of Ten Strings (Sermon 2219)"
+source = "Spurgeon’s Sermons, Vol. 37 (1891)"
+url = "https://ccel.org/ccel/spurgeon/sermons37.xxxviii.html"
+
+[[day]]
+date = 2026-12-15
+theme = "joy"
+reference = "Luke 1:34–38"
+translation = "WEB"
+key_word = "SERVANT"
+question = """
+Zacharias asked, How can I be sure? and was silenced. Mary asked, How can this be? and was \
+answered. What's the difference between their questions? Mary said yes before she knew how Joseph \
+or anyone else would react. What would it take for you to say let it be done to me according to \
+your word about something you can't yet see?"""
+passage = """
+34 Mary said to the angel, “How can this be, seeing I am a virgin?”
+35 The angel answered her, “The Holy Spirit will come on you, and the power of the Most High will overshadow you. Therefore also the holy one who is born from you will be called the Son of God.
+36 Behold, Elizabeth your relative also has conceived a son in her old age; and this is the sixth month with her who was called barren.
+37 For nothing spoken by God is impossible.”
+38 Mary said, “Behold, the servant of the Lord; let it be done to me according to your word.” Then the angel departed from her."""
+words = [
+  { answer = "SERVANT", kind = "verse", clue = "How Mary describes herself when she answers (v. 38)" },
+  { answer = "VIRGIN", kind = "verse", clue = "Why Mary asks how, not whether (v. 34)" },
+  { answer = "SPIRIT", kind = "verse", clue = "The Holy ___ will come on you (v. 35)" },
+  { answer = "POWER", kind = "verse", clue = "Of the Most High, which will overshadow her (v. 35)" },
+  { answer = "HOLY", kind = "verse", clue = "What the one born from her will be called, with Son of God (v. 35)" },
+  { answer = "ELIZABETH", kind = "verse", clue = "The sign Mary didn't ask for: her relative, six months along (v. 36)" },
+  { answer = "RELATIVE", kind = "verse", clue = "How Elizabeth is related to Mary (v. 36)" },
+  { answer = "BARREN", kind = "verse", clue = "What Elizabeth used to be called (v. 36)" },
+  { answer = "NOTHING", kind = "verse", clue = "___ spoken by God is impossible (v. 37)" },
+  { answer = "WORD", kind = "verse", clue = "Let it be done to me according to your ___ (v. 38)" },
+  { answer = "DEPARTED", kind = "verse", clue = "What the angel did once Mary said yes (v. 38)" },
+  { answer = "AGE", kind = "verse", clue = "Elizabeth conceived in her old one (v. 36)" },
+]
+[day.quote]
+text = """
+Mary did not doubt the fact—she wished to know how it could be, but she believed it would be. … \
+Mary did not ask for a sign but she got one—and it was one of the most pleasant that could possibly \
+come to her, for it was her cousin Elizabeth!"""
+author = "Charles Spurgeon"
+work = "A Distinction with a Difference (Sermon 1405)"
+source = "Spurgeon’s Sermons, Vol. 24 (1878)"
+url = "https://ccel.org/ccel/spurgeon/sermons24.xv.html"
+
+[[day]]
+date = 2026-12-16
+theme = "joy"
+reference = "Luke 1:39–45"
+translation = "WEB"
+key_word = "BELIEVED"
+question = """
+Elizabeth, older and further along, could have felt overshadowed by her young relative's news. \
+Instead she blessed her. Who could you celebrate this week without comparing yourself? Elizabeth \
+says Mary is blessed because she believed. What promise are you being asked to believe before you \
+see it?"""
+passage = """
+39 Mary arose in those days and went into the hill country with haste, into a city of Judah,
+40 and entered into the house of Zacharias and greeted Elizabeth.
+41 When Elizabeth heard Mary’s greeting, the baby leaped in her womb; and Elizabeth was filled with the Holy Spirit.
+42 She called out with a loud voice and said, “Blessed are you among women, and blessed is the fruit of your womb!
+43 Why am I so favored, that the mother of my Lord should come to me?
+44 For behold, when the voice of your greeting came into my ears, the baby leaped in my womb for joy!
+45 Blessed is she who believed, for there will be a fulfillment of the things which have been spoken to her from the Lord!”"""
+words = [
+  { answer = "BELIEVED", kind = "verse", clue = "Why Mary is blessed (v. 45), in the very house where Zacharias didn't" },
+  { answer = "HASTE", kind = "verse", clue = "How Mary went to the hill country (v. 39)" },
+  { answer = "HILL", kind = "verse", clue = "The ___ country Mary traveled into (v. 39)" },
+  { answer = "JUDAH", kind = "verse", clue = "Where the city she went to was (v. 39)" },
+  { answer = "GREETED", kind = "verse", clue = "What Mary did to Elizabeth on arrival (v. 40)" },
+  { answer = "LEAPED", must = true, kind = "verse", clue = "What the baby did at Mary's voice, told twice (vv. 41, 44)" },
+  { answer = "WOMB", kind = "verse", clue = "Where John jumped for joy (v. 41); compare Luke 1:15 from Dec. 8" },
+  { answer = "BLESSED", kind = "verse", clue = "Elizabeth's word, used three times in vv. 42–45" },
+  { answer = "FRUIT", kind = "verse", clue = "Blessed is the ___ of your womb (v. 42)" },
+  { answer = "FAVORED", kind = "verse", clue = "Why am I so ___? Elizabeth asks (v. 43)" },
+  { answer = "MOTHER", kind = "verse", clue = "Elizabeth calls Mary the ___ of my Lord (v. 43)" },
+  { answer = "JOY", kind = "verse", clue = "Why the baby leaped (v. 44)" },
+]
+[day.quote]
+text = """
+Elizabeth said to her, “Blessed is she that believes.” So, dear Friend, Mary’s blessedness lay \
+mainly in the fact that she believed and, therefore, quietly acquiesced in the Divine will. … Oh \
+yes, it was her faith that made her blessed and the same faith may be in us!"""
+author = "Charles Spurgeon"
+work = "Believers as Blessed as the Blessed Virgin (Sermon 1920)"
+source = "Spurgeon’s Sermons, Vol. 32 (1886)"
+url = "https://ccel.org/ccel/spurgeon/sermons32.xliv.html"
+
+[[day]]
+date = 2026-12-17
+theme = "joy"
+reference = "Luke 1:46–55"
+translation = "WEB"
+key_word = "MAGNIFIES"
+question = """
+Mary's song turns the world's ranking upside down: the proud scattered, the lowly lifted, the \
+hungry filled, the rich sent away empty. Where do you sit in those pairs? What would it look like \
+for your family or church to side with the lowly this Christmas?"""
+passage = """
+46 Mary said, “My soul magnifies the Lord.
+47 My spirit has rejoiced in God my Savior,
+48 for he has looked at the humble state of his servant. For behold, from now on, all generations will call me blessed.
+49 For he who is mighty has done great things for me. Holy is his name.
+50 His mercy is for generations and generations on those who fear him.
+51 He has shown strength with his arm. He has scattered the proud in the imagination of their hearts.
+52 He has put down princes from their thrones, and has exalted the lowly.
+53 He has filled the hungry with good things. He has sent the rich away empty.
+54 He has given help to Israel, his servant, that he might remember mercy,
+55 as he spoke to our fathers, to Abraham and his offspring forever.”"""
+words = [
+  { answer = "MAGNIFIES", kind = "verse", clue = "Mary's first verb: what her soul does to the Lord (v. 46)" },
+  { answer = "SAVIOR", kind = "verse", clue = "What Mary calls God (v. 47)" },
+  { answer = "HUMBLE", kind = "verse", clue = "The state of his servant that God looked at (v. 48)" },
+  { answer = "MIGHTY", kind = "verse", clue = "He who is ___ has done great things for me (v. 49)" },
+  { answer = "MERCY", kind = "verse", clue = "It frames the song's second half, in v. 50 and v. 54" },
+  { answer = "ARM", kind = "verse", clue = "What he has shown strength with (v. 51)" },
+  { answer = "PROUD", kind = "verse", clue = "Scattered in the imagination of their hearts (v. 51)" },
+  { answer = "THRONES", kind = "verse", clue = "What princes are put down from (v. 52)" },
+  { answer = "LOWLY", must = true, kind = "verse", clue = "Lifted up as princes come down (v. 52)" },
+  { answer = "HUNGRY", kind = "verse", clue = "Filled with good things (v. 53)" },
+  { answer = "EMPTY", kind = "verse", clue = "How the rich are sent away (v. 53)" },
+  { answer = "ABRAHAM", kind = "verse", clue = "The song ends with him, as Zacharias's does (v. 55)" },
+]
+[day.quote]
+text = """
+When we ourselves have a song to sing unto the Lord, we may perhaps be tempted not to sing it till \
+our hopes are accomplished and our faith has been exchanged for fact. Brothers and Sisters, if this \
+is your case, do not wait, for your song will spoil if you do! There is another song to be sung for \
+the accomplished mercy, but there is a song to be sung now for the promised mercy!"""
+author = "Charles Spurgeon"
+work = "Mary’s Magnificat (Sermon 2941)"
+source = "Spurgeon’s Sermons, Vol. 51"
+url = "https://ccel.org/ccel/spurgeon/sermons51.xxvi.html"
+
+[[day]]
+date = 2026-12-18
+theme = "joy"
+reference = "Matthew 1:18–21"
+translation = "WEB"
+key_word = "SAVE"
+question = """
+Joseph had a plan that was both just and kind, and God asked him to set it aside. When has doing \
+the right thing needed to give way to what God was actually doing? Jesus came to save his people \
+from their sins, not just from their troubles. What's the difference for you?"""
+passage = """
+18 Now the birth of Jesus Christ was like this: After his mother, Mary, was engaged to Joseph, before they came together, she was found pregnant by the Holy Spirit.
+19 Joseph, her husband, being a righteous man, and not willing to make her a public example, intended to put her away secretly.
+20 But when he thought about these things, behold, an angel of the Lord appeared to him in a dream, saying, “Joseph, son of David, don’t be afraid to take to yourself Mary as your wife, for that which is conceived in her is of the Holy Spirit.
+21 She shall give birth to a son. You shall name him Jesus, for it is he who shall save his people from their sins.”"""
+words = [
+  { answer = "SAVE", kind = "verse", clue = "Why he gets his name: he shall ___ his people (v. 21)" },
+  { answer = "ENGAGED", kind = "verse", clue = "Mary's status with Joseph when the story begins (v. 18)" },
+  { answer = "PREGNANT", kind = "verse", clue = "What she was found to be, by the Holy Spirit (v. 18)" },
+  { answer = "RIGHTEOUS", must = true, kind = "verse", clue = "Matthew's one word for Joseph's character (v. 19)" },
+  { answer = "PUBLIC", kind = "verse", clue = "The kind of example Joseph would not make of her (v. 19)" },
+  { answer = "SECRETLY", kind = "verse", clue = "How Joseph meant to put her away (v. 19)" },
+  { answer = "DREAM", kind = "verse", clue = "Where the angel met Joseph as he thought it over (v. 20)" },
+  { answer = "DAVID", kind = "verse", clue = "The angel calls Joseph son of ___ (v. 20)" },
+  { answer = "AFRAID", kind = "verse", clue = "Don't be ___ to take Mary as your wife (v. 20)" },
+  { answer = "JESUS", kind = "verse", clue = "The name Joseph is told to give (v. 21)" },
+  { answer = "SINS", kind = "verse", clue = "What he will save his people from (v. 21)" },
+  { answer = "WIFE", kind = "verse", clue = "What Joseph is told to take Mary as (v. 20)" },
+]
+[day.quote]
+text = """
+The person to whom that name was first revealed was Joseph, a carpenter, a humble man, a working \
+man, unknown and undistinguished except by the justice of his character. To the artisan of Nazareth \
+was this name first imparted! It is not, therefore, a title to be monopolized by the ears of \
+princes, sages, priests, warriors or men of wealth—it is a name to be made a household word among \
+common people!"""
+author = "Charles Spurgeon"
+work = "Jesus! (Sermon 1434)"
+source = "Spurgeon’s Sermons, Vol. 24 (1878)"
+url = "https://ccel.org/ccel/spurgeon/sermons24.xliv.html"
+
+[[day]]
+date = 2026-12-19
+theme = "joy"
+reference = "Matthew 1:22–25"
+translation = "WEB"
+key_word = "FULFILLED"
+question = """
+Joseph never speaks a word in Matthew's Gospel; his faith shows only in what he does. What would \
+your faith look like if it could only be seen, not heard? God with us was a promise, and Joseph's \
+obedience made room for it in an ordinary home. Where could you make room for God this week?"""
+passage = """
+22 Now all this has happened that it might be fulfilled which was spoken by the Lord through the prophet, saying,
+23 “Behold, the virgin shall be with child, and shall give birth to a son. They shall call his name Immanuel,” which is, being interpreted, “God with us.”
+24 Joseph arose from his sleep, and did as the angel of the Lord commanded him, and took his wife to himself;
+25 and didn’t know her sexually until she had given birth to her firstborn son. He named him Jesus."""
+words = [
+  { answer = "FULFILLED", kind = "verse", clue = "Matthew's word for prophecy coming true, used here for the first time (v. 22)" },
+  { answer = "PROPHET", kind = "verse", clue = "Who spoke the words now fulfilled (v. 22); see Isaiah 7:14 from Dec. 2" },
+  { answer = "VIRGIN", kind = "verse", clue = "Who shall be with child (v. 23)" },
+  { answer = "IMMANUEL", kind = "verse", clue = "Isaiah's name for the child, which Matthew translates (v. 23)" },
+  { answer = "WITH", kind = "verse", clue = "The middle word of what Immanuel means (v. 23)" },
+  { answer = "AROSE", kind = "verse", clue = "The first thing Joseph did on waking (v. 24)" },
+  { answer = "SLEEP", kind = "verse", clue = "What Joseph rose from (v. 24)" },
+  { answer = "COMMANDED", kind = "verse", clue = "Joseph did exactly as the angel had ___ him (v. 24)" },
+  { answer = "WIFE", kind = "verse", clue = "Joseph took Mary to himself as this (v. 24)" },
+  { answer = "FIRSTBORN", kind = "verse", clue = "What kind of son Mary bore (v. 25)" },
+  { answer = "NAMED", kind = "verse", clue = "What Joseph did last, claiming the child as his own (v. 25)" },
+  { answer = "JESUS", must = true, kind = "verse", clue = "The name Joseph gave, just as v. 21 told him" },
+]
+[day.quote]
+text = """
+Immanuel, God with us in our nature, in our sorrow, in our lifework, in our punishment, in our \
+grave, and now with us, or rather we with him, in resurrection, ascension, triumph, and Second \
+Advent splendour."""
+author = "Charles Spurgeon"
+work = "Morning and Evening, December 25 (morning)"
+source = "Morning and Evening (1866)"
+url = "https://www.ccel.org/ccel/spurgeon/morneve.d1225am.html"
+
+# ---------- Week 4: Love ----------
+
+[[day]]
+date = 2026-12-20
+theme = "love"
+reference = "1 John 4:7–12"
+translation = "WEB"
+key_word = "LOVE"
+question = """
+Verse 10 defines love by what God did first, not by how we feel. Verse 12 says no one has seen God, \
+yet his love is made complete when we love one another. Who might see something of God through your \
+love this Christmas week?"""
+passage = """
+7 Beloved, let’s love one another, for love is of God; and everyone who loves has been born of God and knows God.
+8 He who doesn’t love doesn’t know God, for God is love.
+9 By this God’s love was revealed in us, that God has sent his only born Son into the world that we might live through him.
+10 In this is love, not that we loved God, but that he loved us, and sent his Son as the atoning sacrifice for our sins.
+11 Beloved, if God loved us in this way, we also ought to love one another.
+12 No one has seen God at any time. If we love one another, God remains in us, and his love has been perfected in us."""
+words = [
+  { answer = "LOVE", kind = "verse", clue = "This week's Advent theme; in v. 8, not just something God does but what he is" },
+  { answer = "BELOVED", kind = "verse", clue = "How John addresses his readers, opening vv. 7 and 11" },
+  { answer = "BORN", kind = "verse", clue = "Everyone who loves has been ___ of God (v. 7)" },
+  { answer = "KNOWS", kind = "verse", clue = "The one who loves ___ God; the one who doesn't love, doesn't (vv. 7–8)" },
+  { answer = "REVEALED", kind = "verse", clue = "How God's love was made plain: by sending his Son (v. 9)" },
+  { answer = "WORLD", kind = "verse", clue = "Where God sent his only born Son (v. 9)" },
+  { answer = "LIVE", kind = "verse", clue = "Why he was sent: that we might ___ through him (v. 9)" },
+  { answer = "SACRIFICE", kind = "verse", clue = "The atoning ___ for our sins (v. 10)" },
+  { answer = "ANOTHER", kind = "verse", clue = "Whom we ought to love, since God loved us like this (v. 11)" },
+  { answer = "SEEN", kind = "verse", clue = "No one has ___ God at any time (v. 12)" },
+  { answer = "REMAINS", kind = "verse", clue = "What God does in us when we love one another (v. 12)" },
+  { answer = "PERFECTED", kind = "verse", clue = "What happens to his love in us (v. 12)" },
+]
+[day.quote]
+text = """
+There are the more spiritual and moral thoughts of Wisdom and Righteousness and the like. These are \
+but the fringes of the glory: I was going to venture to say that the divinest thing in God is love. \
+There is the central blaze; the rest is but the brilliant periphery that encloses it."""
+author = "Alexander Maclaren"
+work = "The Ray and the Reflection (on 1 John 4:19)"
+source = "Expositions of Holy Scripture (1904–10)"
+url = "https://biblehub.com/commentaries/maclaren/1_john/4.htm"
+
+[[day]]
+date = 2026-12-21
+theme = "love"
+reference = "Luke 2:1–7"
+translation = "WEB"
+key_word = "ROOM"
+question = """
+An emperor's paperwork moved a carpenter to Bethlehem and fulfilled Micah's prophecy without \
+knowing it. Where might God be working through circumstances that look merely inconvenient? And \
+honestly: where is there no room for Jesus in your December?"""
+passage = """
+1 Now in those days, a decree went out from Caesar Augustus that all the world should be enrolled.
+2 This was the first enrollment made when Quirinius was governor of Syria.
+3 All went to enroll themselves, everyone to his own city.
+4 Joseph also went up from Galilee, out of the city of Nazareth, into Judea, to David’s city, which is called Bethlehem, because he was of the house and family of David,
+5 to enroll himself with Mary, who was pledged to be married to him as wife, being pregnant.
+6 While they were there, the day had come for her to give birth.
+7 She gave birth to her firstborn son. She wrapped him in bands of cloth and laid him in a feeding trough, because there was no room for them in the inn."""
+words = [
+  { answer = "ROOM", kind = "verse", clue = "What the inn didn't have (v. 7)" },
+  { answer = "DECREE", kind = "verse", clue = "What went out from Caesar (v. 1)" },
+  { answer = "AUGUSTUS", kind = "verse", clue = "The Caesar who unknowingly sent Joseph to Bethlehem (v. 1)" },
+  { answer = "QUIRINIUS", kind = "verse", clue = "Governor of Syria during the first enrollment (v. 2)" },
+  { answer = "SYRIA", kind = "verse", clue = "The province Quirinius governed (v. 2)" },
+  { answer = "NAZARETH", kind = "verse", clue = "The town Joseph left (v. 4)" },
+  { answer = "BETHLEHEM", must = true, kind = "verse", clue = "David's city, just as Micah foretold on Dec. 4 (v. 4)" },
+  { answer = "FIRSTBORN", kind = "verse", clue = "Mary's ___ son (v. 7)" },
+  { answer = "CLOTH", kind = "verse", clue = "He was wrapped in bands of it (v. 7)" },
+  { answer = "TROUGH", kind = "verse", clue = "A feeding ___: the newborn's first bed (v. 7)" },
+  { answer = "INN", kind = "verse", clue = "Where there was no space for them (v. 7)" },
+  { answer = "CITY", kind = "verse", clue = "Everyone went to his own to enroll (v. 3)" },
+]
+[day.quote]
+text = """
+In thus being laid in a manger, he did, as it were, give an invitation to the most humble to come \
+to him. We might tremble to approach a throne, but we cannot fear to approach a manger. … The \
+throne of Solomon might awe you, but the manger of the Son of David must invite you."""
+author = "Charles Spurgeon"
+work = "No Room for Christ in the Inn (Sermon 485)"
+source = "Spurgeon’s Sermons, Vol. 8 (1862)"
+url = "https://ccel.org/ccel/spurgeon/sermons08.lvi.html"
+
+[[day]]
+date = 2026-12-22
+theme = "love"
+reference = "Luke 2:8–14"
+translation = "WEB"
+key_word = "GLORY"
+question = """
+God's announcement went first to shepherds on the night shift, not to Jerusalem's leaders. Why do \
+you think that is? The sign was not a miracle but a baby in an animal's feeding trough. What does \
+it mean that God's signs often look ordinary?"""
+passage = """
+8 There were shepherds in the same country staying in the field, and keeping watch by night over their flock.
+9 Behold, an angel of the Lord stood by them, and the glory of the Lord shone around them, and they were terrified.
+10 The angel said to them, “Don’t be afraid, for behold, I bring you good news of great joy which will be to all the people.
+11 For there is born to you today, in David’s city, a Savior, who is Christ the Lord.
+12 This is the sign to you: you will find a baby wrapped in strips of cloth, lying in a feeding trough.”
+13 Suddenly, there was with the angel a multitude of the heavenly army praising God and saying,
+14 “Glory to God in the highest, on earth peace, good will toward men.”"""
+words = [
+  { answer = "GLORY", kind = "verse", clue = "It shone around the shepherds in v. 9 and is given to God in the highest in v. 14" },
+  { answer = "SHEPHERDS", must = true, kind = "verse", clue = "The first to hear: night-shift workers (v. 8)" },
+  { answer = "FIELD", kind = "verse", clue = "Where the shepherds were staying (v. 8)" },
+  { answer = "WATCH", kind = "verse", clue = "What they kept by night (v. 8)" },
+  { answer = "FLOCK", kind = "verse", clue = "What they were watching over (v. 8)" },
+  { answer = "TERRIFIED", kind = "verse", clue = "How they took the glory of the Lord (v. 9)" },
+  { answer = "NEWS", kind = "verse", clue = "Good ___ of great joy (v. 10)" },
+  { answer = "JOY", kind = "verse", clue = "Great, and meant for all the people (v. 10)" },
+  { answer = "SAVIOR", kind = "verse", clue = "The first of the baby's three titles (v. 11)" },
+  { answer = "SIGN", kind = "verse", clue = "A baby in a feeding trough is this (v. 12)" },
+  { answer = "ARMY", kind = "verse", clue = "The heavenly ___ that appeared praising God (v. 13)" },
+  { answer = "PEACE", kind = "verse", clue = "What comes on earth (v. 14); this season's second theme" },
+]
+[day.quote]
+text = """
+Methinks they sang it with gladness in their eyes; with their hearts burning with love, and with \
+breasts as full of joy as if the good news to man had been good news to themselves. … when the \
+newborn King made his appearance, the swaddling band with which he was wrapped up was the white \
+flag of peace."""
+author = "Charles Spurgeon"
+work = "The First Christmas Carol (Sermon 168)"
+source = "Spurgeon’s Sermons, Vol. 4 (1858)"
+url = "https://ccel.org/ccel/spurgeon/sermons04.iv.html"
+
+[[day]]
+date = 2026-12-23
+theme = "love"
+reference = "Luke 2:15–20"
+translation = "WEB"
+key_word = "PONDERING"
+question = """
+The shepherds told everyone; Mary kept quiet and pondered. Both are faithful responses. Which comes \
+more naturally to you, and what might the other look like this Christmas? The shepherds went back \
+to the same fields, but glorifying God. What would it mean to return to your ordinary life changed?"""
+passage = """
+15 When the angels went away from them into the sky, the shepherds said to one another, “Let’s go to Bethlehem, now, and see this thing that has happened, which the Lord has made known to us.”
+16 They came with haste and found both Mary and Joseph, and the baby was lying in the feeding trough.
+17 When they saw it, they publicized widely the saying which was spoken to them about this child.
+18 All who heard it wondered at the things which were spoken to them by the shepherds.
+19 But Mary kept all these sayings, pondering them in her heart.
+20 The shepherds returned, glorifying and praising God for all the things that they had heard and seen, just as it was told them."""
+words = [
+  { answer = "PONDERING", kind = "verse", clue = "Mary's response, turning it all over inwardly (v. 19)" },
+  { answer = "HASTE", kind = "verse", clue = "How the shepherds came, as Mary went to Elizabeth (v. 16)" },
+  { answer = "FOUND", kind = "verse", clue = "What they did with Mary, Joseph and the baby, just as told (v. 16)" },
+  { answer = "MARY", kind = "verse", clue = "Named first of the parents when the shepherds arrive (v. 16)" },
+  { answer = "JOSEPH", kind = "verse", clue = "Named second (v. 16)" },
+  { answer = "WONDERED", kind = "verse", clue = "What everyone who heard the shepherds did (v. 18)" },
+  { answer = "KEPT", kind = "verse", clue = "What Mary did with all these sayings (v. 19)" },
+  { answer = "HEART", kind = "verse", clue = "Where she pondered them (v. 19)" },
+  { answer = "RETURNED", kind = "verse", clue = "What the shepherds did, back to the same fields (v. 20)" },
+  { answer = "PRAISING", kind = "verse", clue = "Paired with glorifying God as they went (v. 20)" },
+  { answer = "SEEN", kind = "verse", clue = "Everything they had heard and ___ was just as told (v. 20)" },
+  { answer = "SKY", kind = "verse", clue = "Where the angels went away into (v. 15)" },
+]
+[day.quote]
+text = """
+There was an exercise, on the part of this blessed woman, of three powers of her being: her \
+memory—she kept all these things; her affections—she kept them in her heart; her intellect—she \
+pondered them … Be not as the swallow which toucheth the brook with her wing, but as the fish which \
+penetrates the lowest wave."""
+author = "Charles Spurgeon"
+work = "Morning and Evening, January 27 (evening)"
+source = "Morning and Evening (1866)"
+url = "https://www.ccel.org/ccel/spurgeon/morneve.d0127pm.html"
+
+[[day]]
+date = 2026-12-24
+theme = "love"
+reference = "John 1:1–5, 14"
+translation = "WEB"
+key_word = "WORD"
+question = """
+Advent began with a people walking in darkness who saw a great light. John says that light has \
+come, and the darkness hasn't overcome it. Looking back over these four weeks, which promise has \
+stayed with you? How will you welcome the Word made flesh tomorrow?"""
+passage = """
+1 In the beginning was the Word, and the Word was with God, and the Word was God.
+2 The same was in the beginning with God.
+3 All things were made through him. Without him, nothing was made that has been made.
+4 In him was life, and the life was the light of men.
+5 The light shines in the darkness, and the darkness hasn’t overcome it.
+14 The Word became flesh and lived among us. We saw his glory, such glory as of the only born Son of the Father, full of grace and truth."""
+words = [
+  { answer = "WORD", kind = "verse", clue = "With God and was God (v. 1), and became flesh (v. 14)" },
+  { answer = "BEGINNING", kind = "verse", clue = "John opens like Genesis: In the ___ (v. 1)" },
+  { answer = "LIFE", kind = "verse", clue = "What was in him (v. 4)" },
+  { answer = "LIGHT", kind = "verse", clue = "The life was the ___ of men (v. 4); compare Isaiah 9:2 from day 1" },
+  { answer = "SHINES", kind = "verse", clue = "What the light does, and still does, in the darkness (v. 5)" },
+  { answer = "DARKNESS", must = true, kind = "verse", clue = "What the light shines in, without being beaten (v. 5)" },
+  { answer = "OVERCOME", kind = "verse", clue = "What the darkness hasn't done (v. 5)" },
+  { answer = "FLESH", kind = "verse", clue = "What the Word became (v. 14)" },
+  { answer = "LIVED", kind = "verse", clue = "What the Word did among us; literally, pitched his tent (v. 14)" },
+  { answer = "GLORY", kind = "verse", clue = "We saw his ___ (v. 14)" },
+  { answer = "GRACE", kind = "verse", clue = "The first of two things he was full of (v. 14)" },
+  { answer = "TRUTH", kind = "verse", clue = "The second of two things he was full of (v. 14)" },
+]
+[day.quote]
+text = """
+A mass of legend and literature, which increases and will never end, has repeated and rung the \
+changes on that single paradox; that the hands that had made the sun and stars were too small to \
+reach the huge heads of the cattle. Upon this paradox, we might almost say upon this jest, all the \
+literature of our faith is founded."""
+author = "G.K. Chesterton"
+work = "The Everlasting Man, II.1: The God in the Cave"
+source = "The Everlasting Man (1925)"
+url = "https://standardebooks.org/ebooks/g-k-chesterton/the-everlasting-man/text/chapter-2-1"
