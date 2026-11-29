@@ -1,8 +1,14 @@
 # Advent 2026 daily puzzles. One [[day]] per date, Nov 29 – Dec 24.
 # Scripture: World English Bible (WEB), public domain, copied from Bible Gateway (version=WEB).
 #   The passage is printed on the page and linked to Bible Gateway. Clues are our own words.
-#   kind = "verse"      -> fill-in-the-blank from the passage (use ___ for the blank)
+#   kind = "verse"      -> answer is in the passage; the clue should send you back into the text
 #   kind = "reflection" -> a thinking clue; the answer need not be in the passage
+# Clue style: make the solver study the passage, not just match a quote.
+#   - Paraphrase or ask about the text: "Where the weight of government will rest (v. 6)"
+#   - Point at structure and order: "The first of the four names in v. 6"
+#   - Connect verses or contrast words: "Given, not born, in v. 6"
+#   - Use a straight fill-in-the-blank at most once or twice a day, for the easiest entry point
+#   - Always cite the verse so stuck solvers know where to look
 # List 8–12 candidate words; the build fits 6–10 of them. key_word must be one of them.
 # Sundays default to an 11x11 grid, other days 9x9 (override with size = N).
 # Check: python3 build.py --check
@@ -14,8 +20,8 @@ reference = "Isaiah 9:2, 6–7"
 translation = "WEB"
 key_word = "HOPE"
 question = """
-The people in darkness saw a great light. When has something small brought you hope \
-in a hard time? Who could we bring a little light to this week?"""
+Verse 6 gives four names. Which one do you most need this week, and why? Isaiah's readers \
+waited centuries for this light. What are you waiting on God for right now?"""
 passage = """
 2 The people who walked in darkness have seen a great light. The light has shined on those who \
 lived in the land of the shadow of death.
@@ -25,16 +31,16 @@ His name will be called Wonderful Counselor, Mighty God, Everlasting Father, Pri
 his kingdom, to establish it, and to uphold it with justice and with righteousness from that time \
 on, even forever. The zeal of Yahweh of Armies will perform this."""
 words = [
-  { answer = "HOPE", kind = "reflection", clue = "This week's Advent word: trusting that God's good promise is coming" },
-  { answer = "LIGHT", kind = "verse", clue = "The people who walked in darkness have seen a great ___ (v. 2)" },
-  { answer = "DARKNESS", kind = "verse", clue = "The people who walked in ___ have seen a great light (v. 2)" },
-  { answer = "SHINED", kind = "verse", clue = "The light has ___ on those who lived in the land of the shadow of death (v. 2)" },
-  { answer = "CHILD", kind = "verse", clue = "For a ___ is born to us (v. 6)" },
-  { answer = "SON", kind = "verse", clue = "A ___ is given to us (v. 6)" },
-  { answer = "SHOULDERS", kind = "verse", clue = "The government will be on his ___ (v. 6)" },
-  { answer = "WONDERFUL", kind = "verse", clue = "His name will be called ___ Counselor (v. 6)" },
-  { answer = "PEACE", kind = "verse", clue = "Prince of ___ (v. 6)" },
-  { answer = "DAVID", kind = "verse", clue = "On ___'s throne, and on his kingdom (v. 7)" },
-  { answer = "THRONE", kind = "verse", clue = "On David's ___, and on his kingdom (v. 7)" },
-  { answer = "WAIT", kind = "reflection", clue = "What Advent asks us to do, like kids on Christmas Eve" },
+  { answer = "HOPE", kind = "reflection", clue = "What the people of v. 2 needed most while still walking in the dark, and this week's Advent theme" },
+  { answer = "LIGHT", kind = "verse", clue = "The people walking in darkness have seen a great ___ (v. 2)" },
+  { answer = "DARKNESS", kind = "verse", clue = "Where the people had been walking before anything changed (v. 2)" },
+  { answer = "SHINED", kind = "verse", clue = "What the light did for those living in death's shadow (v. 2)" },
+  { answer = "CHILD", kind = "verse", clue = "Born to us in v. 6, before any of his names are given" },
+  { answer = "SON", kind = "verse", clue = "Given, not born, in v. 6" },
+  { answer = "SHOULDERS", kind = "verse", clue = "Where the weight of government will rest (v. 6)" },
+  { answer = "WONDERFUL", kind = "verse", clue = "Paired with Counselor, the first of the four names in v. 6" },
+  { answer = "PEACE", kind = "verse", clue = "The Prince's title in v. 6, and with his government, the thing v. 7 says will never end" },
+  { answer = "DAVID", kind = "verse", clue = "The king whose throne this child inherits (v. 7)" },
+  { answer = "THRONE", kind = "verse", clue = "Seat of a kingdom upheld with justice and righteousness (v. 7)" },
+  { answer = "WAIT", kind = "reflection", clue = "Isaiah wrote this about 700 years before Jesus was born. What his readers had to do" },
 ]
