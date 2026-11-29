@@ -1,0 +1,81 @@
+import tomllib
+from pathlib import Path
+
+import pytest
+
+from build import MAX_WORDS, MIN_WORDS, ContentError, build
+
+DAY = """
+[[day]]
+date = 2026-12-01
+theme = "hope"
+reference = "Isaiah 40:31"
+translation = "KJV"
+key_word = "WAIT"
+question = "What are you waiting for?"
+passage = "They that wait upon the LORD shall renew their strength; they shall mount up with wings as eagles; they shall run, and not be weary; and they shall walk, and not faint."
+words = [
+  { answer = "WAIT", kind = "verse", clue = "They that ___ upon the LORD" },
+  { answer = "STRENGTH", kind = "verse", clue = "Shall renew their ___" },
+  { answer = "WINGS", kind = "verse", clue = "Mount up with ___ as eagles" },
+  { answer = "EAGLES", kind = "verse", clue = "Wings as ___" },
+  { answer = "RUN", kind = "verse", clue = "They shall ___ and not be weary" },
+  { answer = "WEARY", kind = "verse", clue = "Run, and not be ___" },
+  { answer = "WALK", kind = "verse", clue = "They shall ___ and not faint" },
+  { answer = "FAINT", kind = "verse", clue = "Walk, and not ___" },
+  { answer = "RENEW", kind = "verse", clue = "Shall ___ their strength" },
+  { answer = "HOPE", kind = "reflection", clue = "Advent week one word" },
+]
+"""
+
+
+def run(text):
+    return build(tomllib.loads(text))
+
+
+def test_grid_and_entries_agree():
+    (p,), _ = run(DAY)
+    assert MIN_WORDS <= len(p["entries"]) <= MAX_WORDS
+    assert p["rows"] <= p["size"] and p["cols"] <= p["size"]
+    covered = set()
+    for e in p["entries"]:
+        dr, dc = (0, 1) if e["dir"] == "across" else (1, 0)
+        for i, ch in enumerate(e["answer"]):
+            r, c = e["row"] + dr * i, e["col"] + dc * i
+            assert p["grid"][r][c] == ch
+            covered.add((r, c))
+    letters = {(r, c) for r, row in enumerate(p["grid"]) for c, ch in enumerate(row) if ch}
+    assert letters == covered
+    assert [e["answer"] for e in p["entries"] if e["key"]] == ["WAIT"]
+
+
+def test_deterministic():
+    assert run(DAY) == run(DAY)
+
+
+@pytest.mark.parametrize("old, new, message", [
+    ('clue = "They shall ___ and not be weary"', 'clue = ""', "RUN has no clue"),
+    ('answer = "WALK"', 'answer = "WALK2"', "letters only"),
+    ('theme = "hope"', 'theme = "dread"', "theme must be"),
+    ('key_word = "WAIT"', 'key_word = "ZEBRA"', "key_word"),
+])
+def test_bad_content_fails_naming_the_day(old, new, message):
+    with pytest.raises(ContentError, match=message) as e:
+        run(DAY.replace(old, new))
+    assert "2026-12-01" in str(e.value)
+
+
+def test_too_few_words_fail():
+    few = DAY.split("words = [")[0] + 'words = [{ answer = "WAIT", kind = "verse", clue = "x" }, { answer = "WALK", kind = "verse", clue = "y" }]'
+    with pytest.raises(ContentError, match="only 2 words fit"):
+        run(few)
+
+
+def test_verse_answer_missing_from_passage_warns():
+    _, warnings = run(DAY.replace("They shall ___ and not faint", "x").replace('answer = "WALK"', 'answer = "STROLL"'))
+    assert any("STROLL" in w for w in warnings)
+
+
+def test_real_content_builds():
+    build(tomllib.loads((Path(__file__).parent / "content" / "advent.toml").read_text()))
+

@@ -1,0 +1,40 @@
+# Advent 2026 daily puzzles. One [[day]] per date, Nov 29 – Dec 24.
+# Scripture: World English Bible (WEB), public domain, copied from Bible Gateway (version=WEB).
+#   The passage is printed on the page and linked to Bible Gateway. Clues are our own words.
+#   kind = "verse"      -> fill-in-the-blank from the passage (use ___ for the blank)
+#   kind = "reflection" -> a thinking clue; the answer need not be in the passage
+# List 8–12 candidate words; the build fits 6–10 of them. key_word must be one of them.
+# Sundays default to an 11x11 grid, other days 9x9 (override with size = N).
+# Check: python3 build.py --check
+
+[[day]]
+date = 2026-11-29
+theme = "hope"
+reference = "Isaiah 9:2, 6–7"
+translation = "WEB"
+key_word = "HOPE"
+question = """
+The people in darkness saw a great light. When has something small brought you hope \
+in a hard time? Who could we bring a little light to this week?"""
+passage = """
+2 The people who walked in darkness have seen a great light. The light has shined on those who \
+lived in the land of the shadow of death.
+6 For a child is born to us. A son is given to us; and the government will be on his shoulders. \
+His name will be called Wonderful Counselor, Mighty God, Everlasting Father, Prince of Peace.
+7 Of the increase of his government and of peace there shall be no end, on David’s throne, and on \
+his kingdom, to establish it, and to uphold it with justice and with righteousness from that time \
+on, even forever. The zeal of Yahweh of Armies will perform this."""
+words = [
+  { answer = "HOPE", kind = "reflection", clue = "This week's Advent word: trusting that God's good promise is coming" },
+  { answer = "LIGHT", kind = "verse", clue = "The people who walked in darkness have seen a great ___ (v. 2)" },
+  { answer = "DARKNESS", kind = "verse", clue = "The people who walked in ___ have seen a great light (v. 2)" },
+  { answer = "SHINED", kind = "verse", clue = "The light has ___ on those who lived in the land of the shadow of death (v. 2)" },
+  { answer = "CHILD", kind = "verse", clue = "For a ___ is born to us (v. 6)" },
+  { answer = "SON", kind = "verse", clue = "A ___ is given to us (v. 6)" },
+  { answer = "SHOULDERS", kind = "verse", clue = "The government will be on his ___ (v. 6)" },
+  { answer = "WONDERFUL", kind = "verse", clue = "His name will be called ___ Counselor (v. 6)" },
+  { answer = "PEACE", kind = "verse", clue = "Prince of ___ (v. 6)" },
+  { answer = "DAVID", kind = "verse", clue = "On ___'s throne, and on his kingdom (v. 7)" },
+  { answer = "THRONE", kind = "verse", clue = "On David's ___, and on his kingdom (v. 7)" },
+  { answer = "WAIT", kind = "reflection", clue = "What Advent asks us to do, like kids on Christmas Eve" },
+]

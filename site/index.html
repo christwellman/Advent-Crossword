@@ -1,0 +1,358 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Advent Crossword</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=Newsreader:ital,opsz,wght@0,6..72,400;1,6..72,400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --pine: #0F3B2C; --holly: #1E6B47; --cranberry: #C8203D; --snow: #FFFFFF; --frost: #EDF5F0; --ink: #14211B;
+    --berry-tint: #FBE3E7; --muted: #5E6E66;
+    --sans: "Bricolage Grotesque", system-ui, sans-serif; --serif: "Newsreader", Georgia, serif;
+    font-family: var(--sans); color: var(--ink); background: var(--snow);
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; }
+  :focus-visible { outline: 3px solid var(--cranberry); outline-offset: 2px; }
+
+  /* Header: the Advent calendar strip is the one bold element */
+  .masthead { background: var(--pine); color: var(--snow); padding: 1.5rem 0 1.25rem; }
+  .masthead-inner { max-width: 68rem; margin: 0 auto; padding: 0 1rem; display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 1rem 2rem; }
+  .masthead h1 { margin: 0; font-size: clamp(2rem, 6vw, 3.25rem); font-weight: 800; letter-spacing: -.035em; line-height: .95; }
+  .cal { display: flex; flex-wrap: wrap; gap: .75rem 1rem; margin: 0; padding: 0; }
+  .week { display: grid; gap: .3rem; }
+  .week-name { font-size: .8rem; font-weight: 600; opacity: .75; }
+  .week-days { display: flex; gap: 3px; }
+  .cal button { all: unset; box-sizing: border-box; width: 1.9rem; height: 1.9rem; display: grid; place-items: center;
+    font-size: .8rem; font-weight: 600; border: 1.5px solid rgb(255 255 255 / .25); color: rgb(255 255 255 / .4); }
+  .cal button.open { background: var(--holly); border-color: var(--holly); color: var(--snow); cursor: pointer; }
+  .cal button.open:hover { border-color: var(--snow); }
+  .cal button.today { background: var(--cranberry); border-color: var(--cranberry); }
+  .cal button[aria-current="date"] { box-shadow: 0 0 0 2px var(--pine), 0 0 0 4px var(--snow); }
+  .cal button:focus-visible { outline: 3px solid var(--snow); }
+  @media (max-width: 640px) {
+    .masthead-inner { display: block; }
+    .masthead h1 br { display: none; }
+    .tools { display: grid; grid-template-columns: 1fr 1fr; }
+    .tools .sep { display: none; }
+    .cal { flex-wrap: nowrap; overflow-x: auto; margin: 1rem -1rem 0; padding: 4px 1rem; scrollbar-width: none; }
+  }
+
+  main { max-width: 68rem; margin: 0 auto; padding: 2rem 1rem 3rem; }
+  .day { margin: 0; font-size: clamp(1.75rem, 4.5vw, 2.6rem); font-weight: 800; letter-spacing: -.03em; line-height: 1.05; }
+  .week-line { margin: .35rem 0 0; color: var(--holly); font-weight: 600; font-size: 1.05rem; }
+
+  .reading { margin: 1.75rem 0 2.25rem; max-width: 46rem; }
+  .passage { font-family: var(--serif); font-size: clamp(1.1rem, 2.2vw, 1.3rem); line-height: 1.6; margin: 0; }
+  .passage sup { font-family: var(--sans); font-weight: 800; color: var(--cranberry); font-size: .65em; margin-right: .15em; }
+  .source { margin: .75rem 0 0; color: var(--muted); font-size: .95rem; }
+  .source a { color: var(--holly); font-weight: 600; }
+
+  .layout { display: grid; grid-template-columns: minmax(0, 30rem) minmax(0, 1fr); gap: 2.5rem; align-items: start; }
+  @media (max-width: 780px) { .layout { grid-template-columns: 1fr; gap: 1.75rem; } }
+
+  .current { min-height: 3.2rem; border-left: 4px solid var(--cranberry); background: var(--frost); padding: .6rem .9rem; margin-bottom: .9rem; font-size: 1rem; line-height: 1.35; }
+  .current b { color: var(--cranberry); }
+  .grid { display: grid; gap: 0; width: 100%; }
+  .cell { position: relative; aspect-ratio: 1; background: var(--snow); box-shadow: 0 0 0 1.5px var(--pine); z-index: 0; }
+  .cell.key { background: var(--berry-tint); }
+  .cell.hl { background: var(--frost); }
+  .cell.key.hl { background: #F6D3D9; }
+  .cell:focus-within { background: var(--cranberry); z-index: 1; }
+  .cell:focus-within input, .cell:focus-within .n { color: var(--snow); }
+  .cell .n { position: absolute; top: 2px; left: 4px; font: 600 clamp(.5rem, 1.5vw, .68rem) var(--sans); color: var(--pine); pointer-events: none; }
+  .cell input { min-width: 0; width: 100%; height: 100%; border: 0; background: transparent; text-align: center; padding: 12% 0 0;
+    font: 800 clamp(1rem, 4.4vw, 1.55rem) var(--sans); text-transform: uppercase; color: var(--ink); caret-color: transparent; border-radius: 0; }
+  .cell input:focus { outline: none; }
+  .cell.wrong input { color: var(--cranberry); text-decoration: line-through 2px; }
+  .cell.revealed input { color: var(--holly); }
+
+  .tools { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: 1.1rem; }
+  .tools button { font: 600 .92rem var(--sans); padding: .55rem .95rem; border: 2px solid var(--pine); background: var(--snow); color: var(--pine); cursor: pointer; }
+  .tools button:hover { background: var(--pine); color: var(--snow); }
+  .tools .sep { flex-basis: 100%; height: 0; }
+
+  .clues h2 { font-size: 1.35rem; font-weight: 800; letter-spacing: -.02em; margin: 0 0 .5rem; color: var(--pine); }
+  .clues ol { list-style: none; padding: 0; margin: 0 0 1.75rem; border-top: 2px solid var(--pine); }
+  .clues li { border-bottom: 1px solid #D5E2DA; }
+  .clues li button { all: unset; box-sizing: border-box; display: grid; grid-template-columns: 2rem 1fr; width: 100%; padding: .55rem .4rem; cursor: pointer; line-height: 1.4; }
+  .clues li button:focus-visible { outline: 3px solid var(--cranberry); outline-offset: -3px; }
+  .clues li button b { font-weight: 800; color: var(--pine); }
+  .clues li.active button { background: var(--frost); }
+  .clues li.active button b { color: var(--cranberry); }
+  .clues li.done { color: var(--muted); }
+  .clues li.done .clue-text { text-decoration: line-through; text-decoration-color: rgb(30 107 71 / .5); }
+  .clues .reflect { font-style: italic; }
+  .clues small { color: var(--muted); }
+  .star { color: var(--cranberry); }
+
+  .win { display: none; margin: 0 0 1.25rem; padding: .9rem 1.1rem; background: var(--cranberry); color: var(--snow); font-weight: 600; font-size: 1.1rem; }
+  .solved .win { display: block; }
+
+  .discuss { margin-top: 2.5rem; background: var(--pine); color: var(--snow); padding: 1.75rem clamp(1.25rem, 4vw, 2.5rem); }
+  .discuss h2 { margin: 0 0 .5rem; font-size: 1.35rem; font-weight: 800; letter-spacing: -.02em; }
+  .discuss .kw-line { margin: 0 0 .9rem; opacity: .85; }
+  .discuss .kw { font-weight: 800; font-size: 1.2em; color: var(--snow); background: var(--cranberry); padding: .05em .4em; }
+  .discuss .kw.hidden { background: rgb(255 255 255 / .12); color: transparent; user-select: none; }
+  .discuss .question { margin: 0; font-family: var(--serif); font-size: clamp(1.15rem, 2.4vw, 1.4rem); line-height: 1.5; max-width: 44rem; }
+
+  .notice { padding: 4rem 0; font-size: 1.4rem; font-weight: 600; }
+  .print-only { display: none; }
+
+  @media print {
+    @page { margin: 1.2cm; }
+    :root { font-size: 10.5pt; }
+    .masthead { background: none; color: var(--ink); padding: 0 0 .5rem; }
+    .masthead-inner { padding: 0; }
+    .masthead h1 { font-size: 1rem; color: var(--holly); }
+    .masthead h1 br { display: none; }
+    .day { font-size: 1.7rem; }
+    .clues ol { margin-bottom: .75rem; }
+    .clues li button { padding: .25rem .2rem; }
+    .cal, .tools, .current, .win, .source { display: none !important; }
+    main { padding: 0; }
+    .reading { margin: .75rem 0 1rem; }
+    .passage { font-size: 1rem; line-height: 1.4; }
+    .layout { grid-template-columns: 1fr 1fr; gap: 1.25rem; }
+    .cell, .cell.hl, .cell.key, .cell:focus-within { background: #fff !important; }
+    .cell:focus-within .n { color: var(--pine); }
+    body:not(.key) .cell input { color: transparent !important; }
+    body.key .cell input { display: none; }
+    body.key .cell::after { content: attr(data-a); position: absolute; inset: 0; display: grid; place-items: center; padding-top: 12%; font: 800 1.2rem var(--sans); }
+    body.key .reading, body.key .clues { display: none; }
+    body.key .print-only { display: block; }
+    .discuss { break-inside: avoid; background: none; color: var(--ink); border: 2px solid var(--pine); margin-top: 1rem; padding: .75rem 1rem; }
+    body:not(.key) .discuss .kw { visibility: hidden; }
+    .discuss .kw.hidden { color: var(--snow); }
+  }
+</style>
+</head>
+<body>
+<header class="masthead">
+  <div class="masthead-inner">
+    <h1>Advent <br>Crossword</h1>
+    <nav class="cal" aria-label="Advent days"></nav>
+  </div>
+</header>
+<main id="app"></main>
+<script>
+const SEASON_START = '2026-11-29', SEASON_DAYS = 26, WEEKS = ['Hope', 'Peace', 'Joy', 'Love'];
+const params = new URLSearchParams(location.search);
+const pad = n => String(n).padStart(2, '0');
+const localISO = d => `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
+const today = params.get('date') || localISO(new Date());
+const nice = iso => new Date(iso + 'T00:00').toLocaleDateString(undefined, { weekday: 'long', month: 'long', day: 'numeric' });
+const esc = s => s.replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
+const ordinal = ['First', 'Second', 'Third', 'Fourth'];
+const app = document.getElementById('app'), cal = document.querySelector('.cal');
+let available = [], P, inputs, at, dir, active, saveKey;
+
+fetch('puzzles.json').then(r => r.json()).then(all => {
+  available = all.filter(p => p.date <= today);
+  if (!available.length) {
+    app.innerHTML = `<p class="notice">Advent begins ${nice(SEASON_START)}. The first puzzle opens that morning.</p>`;
+    renderCal();
+    return;
+  }
+  addEventListener('hashchange', show);
+  show();
+});
+
+function renderCal() {
+  const start = new Date(SEASON_START + 'T00:00');
+  const byDate = new Set(available.map(p => p.date));
+  cal.innerHTML = WEEKS.map((name, w) => {
+    const days = [];
+    for (let i = w * 7; i < Math.min(SEASON_DAYS, w * 7 + 7); i++) {
+      const d = new Date(start); d.setDate(start.getDate() + i);
+      const iso = localISO(d), open = byDate.has(iso);
+      const label = d.toLocaleDateString(undefined, { month: 'long', day: 'numeric' }) + (open ? '' : ' (not open yet)');
+      days.push(`<button data-date="${iso}" class="${open ? 'open' : ''} ${iso === today ? 'today' : ''}"
+        ${P && P.date === iso ? 'aria-current="date"' : ''} ${open ? '' : 'disabled'} aria-label="${label}">${d.getDate()}</button>`);
+    }
+    return `<div class="week"><span class="week-name">${name}</span><div class="week-days">${days.join('')}</div></div>`;
+  }).join('');
+  cal.querySelectorAll('button.open').forEach(b => b.onclick = () => location.hash = b.dataset.date);
+  cal.querySelector('[aria-current], .today')?.scrollIntoView({ block: 'nearest', inline: 'center' });
+}
+
+function show() {
+  const want = location.hash.slice(1);
+  P = available.find(p => p.date === want) || available.at(-1);
+  renderCal();
+  render();
+}
+
+function passageHTML(text) {
+  return text.split('\n').map(line => {
+    const m = line.match(/^(\d+)\s+(.*)$/);
+    return m ? `<sup>${m[1]}</sup>${esc(m[2])}` : esc(line);
+  }).join(' ');
+}
+
+function render() {
+  saveKey = 'advent:' + P.date;
+  const saved = JSON.parse(localStorage.getItem(saveKey) || '{}');
+  const week = Math.floor((new Date(P.date + 'T00:00') - new Date(SEASON_START + 'T00:00')) / 864e5 / 7);
+  const gateway = `https://www.biblegateway.com/passage/?search=${encodeURIComponent(P.reference.replace(/–/g, '-'))}&version=${encodeURIComponent(P.translation)}`;
+  const across = P.entries.filter(e => e.dir === 'across'), down = P.entries.filter(e => e.dir === 'down');
+  const clue = e => `<li id="c-${e.num}-${e.dir}"><button data-e="${P.entries.indexOf(e)}"><b>${e.num}</b>
+      <span>${e.key ? '<span class="star" title="Key word of the day">★</span> ' : ''}<span class="clue-text ${e.kind === 'reflection' ? 'reflect' : ''}">${esc(e.clue)}</span>
+      <small>(${e.answer.length})</small></span></button></li>`;
+  app.innerHTML = `
+    <h2 class="day">${nice(P.date)}</h2>
+    <p class="week-line">${ordinal[week] || ''} week of Advent: ${P.theme[0].toUpperCase() + P.theme.slice(1)}</p>
+    <section class="reading" aria-label="Today's reading">
+      <p class="print-only"><b>Answer key</b></p>
+      <p class="passage">${passageHTML(P.passage)}</p>
+      <p class="source">${esc(P.reference)}, ${esc(P.translation)}. <a href="${gateway}" target="_blank" rel="noopener">Read it on Bible Gateway</a></p>
+    </section>
+    <div class="win" role="status">You solved it! Talk about the key word together below.</div>
+    <div class="layout">
+      <div>
+        <div class="current" aria-live="polite">Tap a square or a clue to start.</div>
+        <div class="grid" style="grid-template-columns: repeat(${P.cols}, minmax(0, 1fr))"></div>
+        <div class="tools">
+          <button data-act="check">Check</button><button data-act="word">Reveal word</button>
+          <button data-act="all">Reveal all</button><button data-act="clear">Clear</button>
+          <span class="sep"></span>
+          <button data-act="print">Print puzzle</button><button data-act="key">Print answer key</button>
+        </div>
+      </div>
+      <div class="clues"><h2>Across</h2><ol>${across.map(clue).join('')}</ol><h2>Down</h2><ol>${down.map(clue).join('')}</ol></div>
+    </div>
+    <section class="discuss"><h2>Talk about it</h2>
+      <p class="kw-line">Key word: <span class="kw hidden">${esc(P.key_word)}</span></p>
+      <p class="question">${esc(P.question)}</p></section>`;
+
+  // at[r][c] = { across: entry, down: entry }
+  at = P.grid.map(row => row.map(() => ({})));
+  for (const e of P.entries) for (let k = 0; k < e.answer.length; k++) cellOf(e, k).ref[e.dir] = e;
+  const starts = Object.fromEntries(P.entries.map(e => [`${e.row},${e.col}`, e.num]));
+  const grid = app.querySelector('.grid');
+  inputs = P.grid.map((row, r) => row.map((ch, c) => {
+    const div = document.createElement('div');
+    if (!ch) { grid.append(div); return null; }
+    const a = at[r][c], key = (a.across || {}).key || (a.down || {}).key;
+    div.className = 'cell' + (key ? ' key' : '');
+    div.dataset.a = ch;
+    const n = starts[`${r},${c}`];
+    const label = [a.across && `${a.across.num} across`, a.down && `${a.down.num} down`].filter(Boolean).join(', ');
+    div.innerHTML = (n ? `<span class="n">${n}</span>` : '') +
+      `<input maxlength="1" autocomplete="off" autocapitalize="characters" spellcheck="false" aria-label="${label}">`;
+    const inp = div.querySelector('input');
+    inp.value = saved[`${r},${c}`] || '';
+    inp.r = r; inp.c = c;
+    inp.addEventListener('pointerdown', () => inp.wasFocused = document.activeElement === inp);
+    inp.addEventListener('click', () => { if (inp.wasFocused) toggle(); });
+    inp.addEventListener('focus', () => focusCell(r, c));
+    inp.addEventListener('input', onInput);
+    inp.addEventListener('keydown', onKey);
+    grid.append(div);
+    return inp;
+  }));
+  app.querySelectorAll('.clues button').forEach(b => b.onclick = () => {
+    const e = P.entries[b.dataset.e];
+    dir = e.dir;
+    const k = [...e.answer].findIndex((_, k) => !cellOf(e, k).inp.value);
+    const t = cellOf(e, Math.max(0, k));
+    t.inp.focus();
+    focusCell(t.r, t.c);
+  });
+  app.querySelectorAll('[data-act]').forEach(b => b.onclick = () => tools[b.dataset.act]());
+  dir = 'across'; active = null;
+  checkWin();
+}
+
+function cellOf(e, k) {
+  const r = e.row + (e.dir === 'down' ? k : 0), c = e.col + (e.dir === 'across' ? k : 0);
+  return { r, c, ref: at[r][c], inp: inputs && inputs[r][c] };
+}
+
+function focusCell(r, c) {
+  if (!at[r][c][dir]) dir = dir === 'across' ? 'down' : 'across';
+  active = at[r][c][dir];
+  highlight();
+}
+
+function toggle() {
+  const { r, c } = document.activeElement;
+  const other = dir === 'across' ? 'down' : 'across';
+  if (at[r][c][other]) { dir = other; focusCell(r, c); }
+}
+
+function highlight() {
+  app.querySelectorAll('.cell.hl').forEach(d => d.classList.remove('hl'));
+  app.querySelectorAll('.clues li.active').forEach(li => li.classList.remove('active'));
+  if (!active) return;
+  for (let k = 0; k < active.answer.length; k++) cellOf(active, k).inp.parentNode.classList.add('hl');
+  const li = document.getElementById(`c-${active.num}-${active.dir}`);
+  li.classList.add('active');
+  li.scrollIntoView({ block: 'nearest' });
+  app.querySelector('.current').innerHTML = `<b>${active.num} ${active.dir}</b> ${active.key ? '★ ' : ''}${esc(active.clue)}`;
+}
+
+function step(delta) {
+  // move within the active word
+  const k = active.dir === 'across' ? document.activeElement.c - active.col : document.activeElement.r - active.row;
+  const nk = k + delta;
+  if (nk >= 0 && nk < active.answer.length) cellOf(active, nk).inp.focus();
+}
+
+function onInput(ev) {
+  const inp = ev.target;
+  inp.value = inp.value.replace(/[^a-z]/gi, '').slice(-1).toUpperCase();
+  inp.parentNode.classList.remove('wrong', 'revealed');
+  save();
+  if (inp.value) step(1);
+}
+
+function onKey(ev) {
+  const inp = ev.target, moves = { ArrowLeft: [0, -1], ArrowRight: [0, 1], ArrowUp: [-1, 0], ArrowDown: [1, 0] };
+  if (ev.key === 'Backspace' && !inp.value) { ev.preventDefault(); step(-1); const p = document.activeElement; p.value = ''; save(); }
+  else if (/^[a-z]$/i.test(ev.key) && inp.value) { ev.preventDefault(); inp.value = ev.key.toUpperCase(); onInput({ target: inp }); }
+  else if (ev.key === ' ') { ev.preventDefault(); toggle(); }
+  else if (moves[ev.key]) {
+    ev.preventDefault();
+    const [dr, dc] = moves[ev.key], want = dr ? 'down' : 'across';
+    if (dir !== want && at[inp.r][inp.c][want]) { dir = want; return focusCell(inp.r, inp.c); }
+    for (let r = inp.r + dr, c = inp.c + dc; P.grid[r] && c >= 0 && c < P.cols; r += dr, c += dc)
+      if (inputs[r][c]) { dir = want; return inputs[r][c].focus(); }
+  }
+}
+
+function save() {
+  const state = {};
+  inputs.flat().forEach(i => { if (i && i.value) state[`${i.r},${i.c}`] = i.value; });
+  localStorage.setItem(saveKey, JSON.stringify(state));
+  checkWin();
+}
+
+function checkWin() {
+  const done = inputs.flat().every(i => !i || i.value === P.grid[i.r][i.c]);
+  document.body.classList.toggle('solved', done);
+  app.querySelector('.kw').classList.toggle('hidden', !done);
+  for (const e of P.entries)
+    document.getElementById(`c-${e.num}-${e.dir}`).classList.toggle('done',
+      [...e.answer].every((ch, k) => cellOf(e, k).inp.value === ch));
+}
+
+function reveal(cells) {
+  for (const i of cells) if (i && i.value !== P.grid[i.r][i.c]) { i.value = P.grid[i.r][i.c]; i.parentNode.classList.add('revealed'); i.parentNode.classList.remove('wrong'); }
+  save();
+}
+
+const tools = {
+  check: () => inputs.flat().forEach(i => i && i.parentNode.classList.toggle('wrong', !!i.value && i.value !== P.grid[i.r][i.c])),
+  word: () => active && reveal([...active.answer].map((_, k) => cellOf(active, k).inp)),
+  all: () => confirm('Reveal the whole puzzle?') && reveal(inputs.flat()),
+  clear: () => { if (!confirm('Clear all letters?')) return; inputs.flat().forEach(i => i && (i.value = '', i.parentNode.classList.remove('wrong', 'revealed'))); save(); },
+  print: () => print(),
+  key: () => { document.body.classList.add('key'); print(); document.body.classList.remove('key'); },
+};
+</script>
+</body>
+</html>
