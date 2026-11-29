@@ -1,6 +1,6 @@
 # Advent Crossword
 
-A small daily crossword for Advent 2026, from Sunday, November 29 to Christmas Eve. Each day there is a short Bible reading, a mini crossword built from that reading, a quote from a well-known Christian writer, and a question to talk about.
+A small daily crossword for Advent 2026, from Sunday, November 29 through Christmas Day. Each day there is a short Bible reading, a mini crossword built from that reading, a quote from a well-known Christian writer, and a question to talk about.
 
 Live site: https://christwellman.github.io/Advent-Crossword/
 
@@ -24,8 +24,9 @@ There are four weeks, and each week has a theme and a part of the story:
 | 2 (Dec 6 – 12) | Peace | Preparing the way: Malachi, Zacharias and Elizabeth, John the Baptist |
 | 3 (Dec 13 – 19) | Joy | Mary and Joseph: the angel's visit, the Magnificat, Joseph's dream |
 | 4 (Dec 20 – 24) | Love | The birth: 1 John 4, the manger, the shepherds, "the Word became flesh" |
+| Christmas Day (Dec 25) | Love | Galatians 4:4–7: "when the fullness of the time came, God sent out his Son" |
 
-All 26 readings are listed at the top of `content/advent.toml`. Some clues point back to earlier days. For example, Christmas Eve's "light" links to Isaiah 9 on day 1.
+All 27 readings are listed at the top of `content/advent.toml`. Some clues point back to earlier days. For example, Christmas Eve's "light" links to Isaiah 9 on day 1.
 
 ## Sources and permissions
 
@@ -39,17 +40,19 @@ Everything on the page can be freely shared:
   - Chesterton's *The Everlasting Man* (on Standard Ebooks)
 - **Clues and questions** are our own.
 
+**Licenses:** the code is [MIT](LICENSE). Our own clues, questions and reading plan are [CC BY 4.0](LICENSE-CONTENT.md), so you can reuse or adapt them with credit. The Scripture and quotes stay public domain, and each quote's license is recorded next to it in the content file and shown on the page.
+
 ## How it works
 
 There are three parts.
 
 1. **The content: `content/advent.toml`.** All the days live in one plain-text file. Each day has its date, theme, reading, key word, question, quote, and a list of 8 to 12 candidate words with clues. Nothing about the grid is written by hand.
 2. **The builder: `build.py`.** A short Python script reads the content file and does two jobs.
-   - *It checks everything.* Every day must match the reading plan and the right weekly theme. Every answer must be letters only. The key word must be one of the words. Every quote needs its author, work and link. If something is wrong, the build stops and says which day and what to fix.
+   - *It checks everything.* Every day in the reading plan must have a puzzle, and every puzzle must match the plan and the right weekly theme. Every answer must be letters only. The key word must be one of the words. Every quote needs its author, work, link and license. If something is wrong, the build stops and says which day and what to fix.
    - *It makes the crosswords.* It starts with the key word across the top, then fits in the other words one at a time wherever they cross best, keeping the grid small (9×9 on weekdays, 11×11 on Sundays). It tries a few different orders and keeps the grid with the most words. A word marked `must = true` always goes in, which keeps central words like BETHLEHEM from being left out. The same content always produces the same grid, so a reader's saved progress stays valid.
 
    The output is one file, `site/puzzles.json`.
-3. **The web page: `site/index.html`.** One self-contained page reads `puzzles.json` and shows the right day. It needs no server code or accounts. It handles typing, arrow keys, checking answers, revealing, saving progress and printing. The design is bold and modern in deep green and cranberry red, and it works on phones.
+3. **The web page: `site/index.html`.** One self-contained page reads `puzzles.json` and shows the right day. It works out the season's dates and week names from that file, so they live in one place. It needs no server code or accounts. It handles typing, arrow keys, checking answers, revealing, saving progress and printing. The design is bold and modern in deep green and cranberry red, and it works on phones.
 
 **Publishing** is automatic. Pushing to the `main` branch on GitHub runs the tests, builds the puzzles and publishes the `site` folder to GitHub Pages.
 
@@ -63,4 +66,6 @@ There are three parts.
 
 It needs only Python 3.11 or newer, plus pytest for the tests. There are no other dependencies.
 
-**One caution:** once a day is live, don't change its words, or anything else that changes its grid. Saved progress is stored by square position, so a new layout would scramble it.
+**Two cautions:**
+- Once a day is live, don't change its words, or anything else that changes its grid. Saved progress is stored by square position, so a new layout would scramble it.
+- Dec 16 has only 6 words, the minimum. Re-run `python3 build.py --check` after editing it. If a `must = true` word stops fitting, swap in a different candidate word.

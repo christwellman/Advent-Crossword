@@ -3,6 +3,7 @@ from pathlib import Path
 
 import pytest
 
+import build as build_module
 from build import MAX_WORDS, MIN_WORDS, ContentError, build
 
 DAY = """
@@ -36,6 +37,7 @@ author = "Someone"
 work = "A Work 1"
 source = "A public-domain edition"
 url = "https://example.org/q"
+license = "Public domain"
 """
 
 
@@ -71,6 +73,7 @@ def test_deterministic():
     ('reference = "Isaiah 40:31"\n\n[[day]]', 'reference = "Isaiah 40:30"\n\n[[day]]', "doesn't match the plan"),
     ('theme = "hope"', 'theme = "joy"', "theme should be 'hope'"),
     ('author = "Someone"', 'author = ""', "quote is missing author"),
+    ('license = "Public domain"', 'license = ""', "quote is missing license"),
 ])
 def test_bad_content_fails_naming_the_day(old, new, message):
     with pytest.raises(ContentError, match=message) as e:
@@ -104,3 +107,29 @@ def test_must_words_are_placed():
 def test_real_content_builds():
     build(tomllib.loads((Path(__file__).parent / "content" / "advent.toml").read_text()))
 
+
+
+def test_plan_date_without_a_day_fails():
+    extra = DAY.replace('[[plan]]', '[[plan]]\ndate = 2026-12-02\nreference = "Isaiah 40:30"\n\n[[plan]]', 1)
+    with pytest.raises(ContentError, match="no \\[\\[day\\]\\] for 2026-12-02"):
+        run(extra)
+
+
+def test_bad_toml_reports_cleanly(tmp_path, monkeypatch, capsys):
+    (tmp_path / "content").mkdir()
+    (tmp_path / "content" / "advent.toml").write_text("[[day]\n")
+    monkeypatch.setattr(build_module, "ROOT", tmp_path)
+    assert build_module.main(["--check"]) == 1
+    assert "FAILED" in capsys.readouterr().err
+
+
+def test_puzzles_json_has_what_the_page_reads():
+    puzzles, _ = build(tomllib.loads((Path(__file__).parent / "content" / "advent.toml").read_text()))
+    for p in puzzles:
+        assert set(p) == {"date", "theme", "reference", "translation", "passage", "key_word", "question",
+                          "size", "rows", "cols", "grid", "entries", "quote"}
+        assert set(p["quote"]) == {"text", "author", "work", "source", "url", "license"}
+        for e in p["entries"]:
+            assert set(e) == {"num", "dir", "row", "col", "answer", "clue", "kind", "key"}
+    dates = [p["date"] for p in puzzles]  # the page derives the season from this list
+    assert dates == sorted(dates) and len(set(p["theme"] for p in puzzles)) == 4

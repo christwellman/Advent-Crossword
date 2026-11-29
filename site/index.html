@@ -147,7 +147,8 @@
 </header>
 <main id="app"></main>
 <script>
-const SEASON_START = '2026-11-29', SEASON_DAYS = 26, WEEKS = ['Hope', 'Peace', 'Joy', 'Love'];
+// The season (start, length, week names) comes from puzzles.json, which the build checks against the reading plan.
+let SEASON_START = '2026-11-29', SEASON_DAYS = 0, WEEKS = [];
 const params = new URLSearchParams(location.search);
 const pad = n => String(n).padStart(2, '0');
 const localISO = d => `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
@@ -159,6 +160,9 @@ const app = document.getElementById('app'), cal = document.querySelector('.cal')
 let available = [], P, inputs, at, dir, active, saveKey;
 
 fetch('puzzles.json').then(r => r.json()).then(all => {
+  SEASON_START = all[0].date;
+  SEASON_DAYS = all.length;
+  WEEKS = [...new Set(all.map(p => p.theme))].map(t => t[0].toUpperCase() + t.slice(1));
   available = all.filter(p => p.date <= today);
   if (!available.length) {
     app.innerHTML = `<p class="notice">Advent begins ${nice(SEASON_START)}. The first puzzle opens that morning.</p>`;
@@ -212,7 +216,7 @@ function render() {
       <small>(${e.answer.length})</small></span></button></li>`;
   app.innerHTML = `
     <h2 class="day">${nice(P.date)}</h2>
-    <p class="week-line">${ordinal[week] || ''} week of Advent: ${P.theme[0].toUpperCase() + P.theme.slice(1)}</p>
+    <p class="week-line">${P.date.endsWith('-12-25') ? 'Christmas Day' : `${ordinal[week] || ''} week of Advent: ${P.theme[0].toUpperCase() + P.theme.slice(1)}`}</p>
     <section class="reading" aria-label="Today's reading">
       <p class="print-only"><b>Answer key</b></p>
       <p class="passage">${passageHTML(P.passage)}</p>
@@ -240,7 +244,8 @@ function render() {
       <p class="kw-line">Key word: <span class="kw hidden">${esc(P.key_word)}</span></p>
       <p class="question">${esc(P.question)}</p></section>
     <footer class="credits">Scripture from the World English Bible (public domain). Quotation from
-      ${esc(P.quote.source)} (public domain). Clues and questions are our own.</footer>`;
+      ${esc(P.quote.source)} (${esc(P.quote.license)}). Clues and questions are our own, shared under
+      <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</footer>`;
 
   // at[r][c] = { across: entry, down: entry }
   at = P.grid.map(row => row.map(() => ({})));

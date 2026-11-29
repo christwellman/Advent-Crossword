@@ -128,7 +128,7 @@ def _validate(day, label, errors, warnings):
     if str(day.get("key_word", "")).upper() not in seen:
         errors.append(f"{label}: key_word {day.get('key_word')!r} is not one of the words")
     quote = day.get("quote", {})
-    for field in ("text", "author", "work", "source", "url"):
+    for field in ("text", "author", "work", "source", "url", "license"):
         if not str(quote.get(field, "")).strip():
             errors.append(f"{label}: quote is missing {field} (add a [day.quote] table)")
     if quote.get("url") and not str(quote["url"]).startswith("https://"):
@@ -212,17 +212,22 @@ def build(content):
             "translation": day["translation"], "passage": day["passage"].strip(), "key_word": key,
             "question": day["question"].strip(), "size": size, "rows": rows, "cols": cols,
             "grid": grid, "entries": entries,
-            "quote": {k: day["quote"][k].strip() for k in ("text", "author", "work", "source", "url")},
+            "quote": {k: day["quote"][k].strip() for k in ("text", "author", "work", "source", "url", "license")},
         })
+    for d in sorted(set(plan) - dates):
+        errors.append(f"plan: no [[day]] for {d} (that morning would have no puzzle)")
     if errors:
         raise ContentError("\n".join(errors))
     return sorted(puzzles, key=lambda p: p["date"]), warnings
 
 
 def main(argv):
-    content = tomllib.loads((ROOT / "content" / "advent.toml").read_text())
+    path = ROOT / "content" / "advent.toml"
     try:
-        puzzles, warnings = build(content)
+        puzzles, warnings = build(tomllib.loads(path.read_text()))
+    except (tomllib.TOMLDecodeError, OSError) as e:
+        print(f"FAILED:\n{path.relative_to(ROOT)}: {e}", file=sys.stderr)
+        return 1
     except ContentError as e:
         print(f"FAILED:\n{e}", file=sys.stderr)
         return 1

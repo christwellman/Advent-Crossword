@@ -1,4 +1,4 @@
-# Advent 2026 daily puzzles. One [[day]] per date, Nov 29 – Dec 24.
+# Advent 2026 daily puzzles. One [[day]] per date, Nov 29 – Dec 25 (Christmas Day closes the season).
 # Scripture: World English Bible (WEB), public domain, copied from Bible Gateway (version=WEB).
 #   The passage is printed on the page and linked to Bible Gateway. Clues are our own words.
 #   kind = "verse"      -> answer is in the passage; the clue should send you back into the text
@@ -15,6 +15,7 @@
 # Each day also needs a [day.quote] (after its words list): a short quote tied to the passage from a
 #   public-domain English writer (published 1930 or earlier in the US), e.g. Spurgeon's sermons on
 #   ccel.org, Maclaren's Expositions, Andrew Murray. Copy it exactly from the linked source.
+#   Its license field is shown on the page as-is, e.g. license = "Public domain".
 # Check: python3 build.py --check
 
 # Reading plan: every day's passage, fixed up front. A [[day]] must use its date's reference exactly.
@@ -125,6 +126,10 @@ reference = "Luke 2:15–20"
 date = 2026-12-24
 reference = "John 1:1–5, 14"
 
+[[plan]]
+date = 2026-12-25
+reference = "Galatians 4:4–7"
+
 [[day]]
 date = 2026-11-29
 theme = "hope"
@@ -167,6 +172,7 @@ author = "Charles Spurgeon"
 work = "His Name—Wonderful! (Sermon 214)"
 source = "Spurgeon’s Sermons, Vol. 4 (1858)"
 url = "https://ccel.org/ccel/spurgeon/sermons04.l.html"
+license = "Public domain"
 
 [[day]]
 date = 2026-11-30
@@ -206,6 +212,7 @@ author = "Charles Spurgeon"
 work = "Effectual Calling, Illustrated by the Call of Abram (Sermon 843)"
 source = "Spurgeon’s Sermons, Vol. 14 (1868)"
 url = "https://ccel.org/ccel/spurgeon/sermons14.lvi.html"
+license = "Public domain"
 
 [[day]]
 date = 2026-12-01
@@ -246,6 +253,7 @@ author = "Alexander Maclaren"
 work = "The Sucker from the Felled Oak (on Isaiah 11)"
 source = "Expositions of Holy Scripture (1904–10)"
 url = "https://biblehub.com/commentaries/maclaren/isaiah/11.htm"
+license = "Public domain"
 
 [[day]]
 date = 2026-12-02
@@ -285,6 +293,7 @@ author = "Charles Spurgeon"
 work = "The Birth of Christ (Sermon 2392)"
 source = "Spurgeon’s Sermons, Vol. 40"
 url = "https://ccel.org/ccel/spurgeon/sermons40.li.html"
+license = "Public domain"
 
 [[day]]
 date = 2026-12-03
@@ -324,6 +333,7 @@ author = "Charles Spurgeon"
 work = "Jehovah Tsidkenu: The Lord Our Righteousness (Sermon 395)"
 source = "Spurgeon’s Sermons, Vol. 7 (1861)"
 url = "https://ccel.org/ccel/spurgeon/sermons07/sermons07.ix_1.html"
+license = "Public domain"
 
 [[day]]
 date = 2026-12-04
@@ -363,6 +373,7 @@ author = "Charles Spurgeon"
 work = "The Incarnation and Birth of Christ (Sermon 57)"
 source = "Spurgeon’s Sermons, Vol. 2 (1856)"
 url = "https://ccel.org/ccel/spurgeon/sermons02.iv.html"
+license = "Public domain"
 
 [[day]]
 date = 2026-12-05
@@ -402,6 +413,7 @@ author = "Andrew Murray"
 work = "Waiting on God, Day 21"
 source = "Waiting on God (1896)"
 url = "https://ccel.org/ccel/murray/waiting/waiting.xxiv.html"
+license = "Public domain"
 
 # ---------- Week 2: Peace (preparing the way) ----------
 
@@ -443,6 +455,7 @@ author = "Charles Spurgeon"
 work = "Comfort Proclaimed (Sermon 221)"
 source = "Spurgeon’s Sermons, Vol. 4 (1858)"
 url = "https://ccel.org/ccel/spurgeon/sermons04.lvi.html"
+license = "Public domain"
 
 [[day]]
 date = 2026-12-07
@@ -482,6 +495,7 @@ author = "Charles Spurgeon"
 work = "The Sitting of the Refiner (Sermon 1575)"
 source = "Spurgeon’s Sermons, Vol. 27 (1881)"
 url = "https://ccel.org/ccel/spurgeon/sermons27.i.html"
+license = "Public domain"
 
 [[day]]
 date = 2026-12-08
@@ -530,6 +544,7 @@ author = "Alexander Maclaren"
 work = "Elijah Come Again (on Luke 1:5–17)"
 source = "Expositions of Holy Scripture (1904–10)"
 url = "https://biblehub.com/commentaries/maclaren/luke/1.htm"
+license = "Public domain"
 
 [[day]]
 date = 2026-12-09
@@ -574,6 +589,7 @@ author = "Charles Spurgeon"
 work = "A Distinction with a Difference (Sermon 1405)"
 source = "Spurgeon’s Sermons, Vol. 24 (1878)"
 url = "https://ccel.org/ccel/spurgeon/sermons24.xv.html"
+license = "Public domain"
 
 [[day]]
 date = 2026-12-10
@@ -620,6 +636,7 @@ author = "Alexander Maclaren"
 work = "Zacharias’s Hymn (on Luke 1:67–80)"
 source = "Expositions of Holy Scripture (1904–10)"
 url = "https://biblehub.com/commentaries/maclaren/luke/1.htm"
+license = "Public domain"
 
 [[day]]
 date = 2026-12-11
@@ -669,6 +686,7 @@ author = "Alexander Maclaren"
 work = "The Dayspring from on High (on Luke 1:78–79)"
 source = "Expositions of Holy Scripture (1904–10)"
 url = "https://biblehub.com/commentaries/maclaren/luke/1.htm"
+license = "Public domain"
 
 [[day]]
 date = 2026-12-12
@@ -713,6 +731,7 @@ author = "Alexander Maclaren"
 work = "The Strong Forerunner and the Stronger Son (on Mark 1:1–11)"
 source = "Expositions of Holy Scripture (1904–10)"
 url = "https://biblehub.com/commentaries/maclaren/mark/1.htm"
+license = "Public domain"
 
 # ---------- Week 3: Joy (Mary and Joseph) and Week 4: Love (the birth) ----------
 
@@ -756,6 +775,7 @@ author = "Alexander Maclaren"
 work = "Mirage or Lake (on Isaiah 35:6–7)"
 source = "Expositions of Holy Scripture (1904–10)"
 url = "https://biblehub.com/commentaries/maclaren/isaiah/35.htm"
+license = "Public domain"
 
 [[day]]
 date = 2026-12-14
@@ -799,6 +819,7 @@ author = "Charles Spurgeon"
 work = "A Harp of Ten Strings (Sermon 2219)"
 source = "Spurgeon’s Sermons, Vol. 37 (1891)"
 url = "https://ccel.org/ccel/spurgeon/sermons37.xxxviii.html"
+license = "Public domain"
 
 [[day]]
 date = 2026-12-15
@@ -840,6 +861,7 @@ author = "Charles Spurgeon"
 work = "A Distinction with a Difference (Sermon 1405)"
 source = "Spurgeon’s Sermons, Vol. 24 (1878)"
 url = "https://ccel.org/ccel/spurgeon/sermons24.xv.html"
+license = "Public domain"
 
 [[day]]
 date = 2026-12-16
@@ -883,6 +905,7 @@ author = "Charles Spurgeon"
 work = "Believers as Blessed as the Blessed Virgin (Sermon 1920)"
 source = "Spurgeon’s Sermons, Vol. 32 (1886)"
 url = "https://ccel.org/ccel/spurgeon/sermons32.xliv.html"
+license = "Public domain"
 
 [[day]]
 date = 2026-12-17
@@ -929,6 +952,7 @@ author = "Charles Spurgeon"
 work = "Mary’s Magnificat (Sermon 2941)"
 source = "Spurgeon’s Sermons, Vol. 51"
 url = "https://ccel.org/ccel/spurgeon/sermons51.xxvi.html"
+license = "Public domain"
 
 [[day]]
 date = 2026-12-18
@@ -970,6 +994,7 @@ author = "Charles Spurgeon"
 work = "Jesus! (Sermon 1434)"
 source = "Spurgeon’s Sermons, Vol. 24 (1878)"
 url = "https://ccel.org/ccel/spurgeon/sermons24.xliv.html"
+license = "Public domain"
 
 [[day]]
 date = 2026-12-19
@@ -1009,6 +1034,7 @@ author = "Charles Spurgeon"
 work = "Morning and Evening, December 25 (morning)"
 source = "Morning and Evening (1866)"
 url = "https://www.ccel.org/ccel/spurgeon/morneve.d1225am.html"
+license = "Public domain"
 
 # ---------- Week 4: Love ----------
 
@@ -1052,6 +1078,7 @@ author = "Alexander Maclaren"
 work = "The Ray and the Reflection (on 1 John 4:19)"
 source = "Expositions of Holy Scripture (1904–10)"
 url = "https://biblehub.com/commentaries/maclaren/1_john/4.htm"
+license = "Public domain"
 
 [[day]]
 date = 2026-12-21
@@ -1094,6 +1121,7 @@ author = "Charles Spurgeon"
 work = "No Room for Christ in the Inn (Sermon 485)"
 source = "Spurgeon’s Sermons, Vol. 8 (1862)"
 url = "https://ccel.org/ccel/spurgeon/sermons08.lvi.html"
+license = "Public domain"
 
 [[day]]
 date = 2026-12-22
@@ -1137,6 +1165,7 @@ author = "Charles Spurgeon"
 work = "The First Christmas Carol (Sermon 168)"
 source = "Spurgeon’s Sermons, Vol. 4 (1858)"
 url = "https://ccel.org/ccel/spurgeon/sermons04.iv.html"
+license = "Public domain"
 
 [[day]]
 date = 2026-12-23
@@ -1179,6 +1208,7 @@ author = "Charles Spurgeon"
 work = "Morning and Evening, January 27 (evening)"
 source = "Morning and Evening (1866)"
 url = "https://www.ccel.org/ccel/spurgeon/morneve.d0127pm.html"
+license = "Public domain"
 
 [[day]]
 date = 2026-12-24
@@ -1221,3 +1251,47 @@ author = "G.K. Chesterton"
 work = "The Everlasting Man, II.1: The God in the Cave"
 source = "The Everlasting Man (1925)"
 url = "https://standardebooks.org/ebooks/g-k-chesterton/the-everlasting-man/text/chapter-2-1"
+license = "Public domain"
+
+# ---------- Christmas Day ----------
+
+[[day]]
+date = 2026-12-25
+theme = "love"
+reference = "Galatians 4:4–7"
+translation = "WEB"
+key_word = "FULLNESS"
+question = """
+Advent has been about waiting. Paul says God sent his Son when the time was full, not a moment early \
+or late. Looking back on these four weeks, how has waiting changed how you see God's timing? \
+Christmas means more than a baby born: it means you can call God Abba, Father. What does it mean to \
+you today to be a child and an heir?"""
+passage = """
+4 But when the fullness of the time came, God sent out his Son, born to a woman, born under the law,
+5 that he might redeem those who were under the law, that we might receive the adoption as children.
+6 And because you are children, God sent out the Spirit of his Son into your hearts, crying, “Abba, Father!”
+7 So you are no longer a bondservant, but a son; and if a son, then an heir of God through Christ."""
+words = [
+  { answer = "FULLNESS", kind = "verse", clue = "What the waiting had reached when God acted (v. 4): Advent is over" },
+  { answer = "TIME", kind = "verse", clue = "It was full when God sent his Son (v. 4)" },
+  { answer = "SENT", kind = "verse", clue = "What God did twice, first his Son and then his Spirit (vv. 4, 6)" },
+  { answer = "WOMAN", kind = "verse", clue = "His Son was born to one, fully human (v. 4)" },
+  { answer = "LAW", kind = "verse", clue = "He was born under it to redeem those under it (vv. 4–5)" },
+  { answer = "REDEEM", kind = "verse", clue = "Why he came under the law: to buy back those held there (v. 5)" },
+  { answer = "ADOPTION", kind = "verse", clue = "What we receive, as children brought into a family (v. 5)" },
+  { answer = "CHILDREN", kind = "verse", clue = "Because we are these, God sent the Spirit (v. 6)" },
+  { answer = "SPIRIT", kind = "verse", clue = "Sent second, after the Son, crying Abba, Father (v. 6)" },
+  { answer = "HEARTS", kind = "verse", clue = "Where the Spirit of his Son is sent (v. 6)" },
+  { answer = "ABBA", kind = "verse", clue = "The family word for Father the Spirit cries out (v. 6)" },
+  { answer = "HEIR", kind = "verse", clue = "If a son, then this, of God through Christ (v. 7)" },
+]
+[day.quote]
+text = """
+The reservoir of time had to be filled by the inflowing of age after age and, when it was full to \
+the brim, the Son of God appeared! … Our Lord did not come before His time nor behind His time! He \
+was punctual to His hour."""
+author = "Charles Spurgeon"
+work = "The Great Birthday and Our Coming of Age (Sermon 1815)"
+source = "Spurgeon’s Sermons, Vol. 30 (1884)"
+url = "https://ccel.org/ccel/spurgeon/sermons30.lix.html"
+license = "Public domain"
