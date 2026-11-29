@@ -291,7 +291,6 @@ function highlight() {
   for (let k = 0; k < active.answer.length; k++) cellOf(active, k).inp.parentNode.classList.add('hl');
   const li = document.getElementById(`c-${active.num}-${active.dir}`);
   li.classList.add('active');
-  li.scrollIntoView({ block: 'nearest' });
   app.querySelector('.current').innerHTML = `<b>${active.num} ${active.dir}</b> ${active.key ? '★ ' : ''}${esc(active.clue)}`;
 }
 
@@ -299,7 +298,7 @@ function step(delta) {
   // move within the active word
   const k = active.dir === 'across' ? document.activeElement.c - active.col : document.activeElement.r - active.row;
   const nk = k + delta;
-  if (nk >= 0 && nk < active.answer.length) cellOf(active, nk).inp.focus();
+  if (nk >= 0 && nk < active.answer.length) cellOf(active, nk).inp.focus({ preventScroll: true });
 }
 
 function onInput(ev) {
@@ -320,7 +319,7 @@ function onKey(ev) {
     const [dr, dc] = moves[ev.key], want = dr ? 'down' : 'across';
     if (dir !== want && at[inp.r][inp.c][want]) { dir = want; return focusCell(inp.r, inp.c); }
     for (let r = inp.r + dr, c = inp.c + dc; P.grid[r] && c >= 0 && c < P.cols; r += dr, c += dc)
-      if (inputs[r][c]) { dir = want; return inputs[r][c].focus(); }
+      if (inputs[r][c]) { dir = want; return inputs[r][c].focus({ preventScroll: true }); }
   }
 }
 
