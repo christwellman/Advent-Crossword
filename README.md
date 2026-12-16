@@ -64,7 +64,7 @@ There are three parts.
 - **Add or edit a day:** edit `content/advent.toml`. Instructions and a clue style guide are at the top of the file.
 - **Add a day's KJV:** add a `[[day]]` to `content/kjv.toml` (instructions at the top). `python3 build.py --check` lists any answer in the grid that still needs a KJV clue.
 - **Check your edits:** `python3 build.py --check`
-- **Preview:** `python3 build.py && python3 -m http.server -d site`, then open `http://localhost:8000/?date=2026-12-05`. Adding `?date=` shows any day as if it were today.
+- **Preview:** `python3 build.py && python3 -m http.server -d site`, then open `http://localhost:8000/?date=2026-12-05`. Adding `?date=` shows any day as if it were today. That only works on your own computer: on the live site `?date=` can't go past the real date, so nobody can open a puzzle early.
 - **Tests:** `python3 -m pytest -q`
 - **Publish:** commit and push to `main`.
 

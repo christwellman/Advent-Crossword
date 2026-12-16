@@ -158,7 +158,12 @@ let SEASON_START = '2026-11-29', SEASON_DAYS = 0, WEEKS = [];
 const params = new URLSearchParams(location.search);
 const pad = n => String(n).padStart(2, '0');
 const localISO = d => `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
-const today = params.get('date') || localISO(new Date());
+// ?date= previews any day as if it were today, but only on your own computer. On the live site it
+// can only look back, so nobody can open a puzzle before its morning.
+const realToday = localISO(new Date());
+const local = ['localhost', '127.0.0.1', '[::1]', ''].includes(location.hostname);
+const asked = /^\d{4}-\d{2}-\d{2}$/.test(params.get('date') || '') ? params.get('date') : null;
+const today = asked && (local || asked < realToday) ? asked : realToday;
 const nice = iso => new Date(iso + 'T00:00').toLocaleDateString(undefined, { weekday: 'long', month: 'long', day: 'numeric' });
 const esc = s => s.replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
 const ordinal = ['First', 'Second', 'Third', 'Fourth'];
