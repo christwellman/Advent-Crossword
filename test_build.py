@@ -127,9 +127,87 @@ def test_puzzles_json_has_what_the_page_reads():
     puzzles, _ = build(tomllib.loads((Path(__file__).parent / "content" / "advent.toml").read_text()))
     for p in puzzles:
         assert set(p) == {"date", "theme", "reference", "translation", "passage", "key_word", "question",
-                          "size", "rows", "cols", "grid", "entries", "quote"}
+                          "size", "rows", "cols", "grid", "entries", "quote", "versions"}
         assert set(p["quote"]) == {"text", "author", "work", "source", "url", "license"}
         for e in p["entries"]:
             assert set(e) == {"num", "dir", "row", "col", "answer", "clue", "kind", "key"}
     dates = [p["date"] for p in puzzles]  # the page derives the season from this list
     assert dates == sorted(dates) and len(set(p["theme"] for p in puzzles)) == 4
+
+
+# ---------- KJV overlay ----------
+
+KJV = """
+[[day]]
+date = 2026-12-01
+passage = "31 But they that wait upon the LORD shall renew their strength; they shall mount up with wings as eagles; they shall run, and not be weary; and they shall walk, and not faint."
+[day.clues]
+WAIT = { kind = "verse", clue = "What they do upon the LORD (v. 31)" }
+STRENGTH = { kind = "verse", clue = "Renewed (v. 31)" }
+WINGS = { kind = "verse", clue = "Mount up with these (v. 31)" }
+EAGLES = { kind = "verse", clue = "Wings as these (v. 31)" }
+RUN = { kind = "verse", clue = "And not be weary (v. 31)" }
+WEARY = { kind = "verse", clue = "Run, and not be this (v. 31)" }
+WALK = { kind = "verse", clue = "And not faint (v. 31)" }
+FAINT = { kind = "verse", clue = "Walk, and not this (v. 31)" }
+RENEW = { kind = "verse", clue = "What they do to their strength (v. 31)" }
+HOPE = { kind = "reflection", clue = "Week one" }
+"""
+
+
+def run_kjv(kjv=KJV, day=DAY):
+    return build(tomllib.loads(day), tomllib.loads(kjv))
+
+
+def test_kjv_keeps_the_grid_and_adds_a_version():
+    (web,), _ = run(DAY)
+    (both,), _ = run_kjv()
+    assert {k: v for k, v in both.items() if k != "versions"} == {k: v for k, v in web.items() if k != "versions"}
+    v = both["versions"]["KJV"]
+    assert v["translation"] == "KJV" and v["passage"].startswith("31 But they")
+    assert len(v["clues"]) == len(both["entries"])
+    assert v["question"] == web["question"]  # no override, so the WEB question carries over
+
+
+def test_kjv_bridge_clue_checks_its_word():
+    bridged = KJV.replace('WEARY = { kind = "verse"', 'WEARY = { kind = "bridge", kjv_word = "weary"')
+    (p,), _ = run_kjv(bridged)
+    assert "bridge" in [c["kind"] for c in p["versions"]["KJV"]["clues"]]
+    with pytest.raises(ContentError, match="kjv_word 'tired'"):
+        run_kjv(KJV.replace('WEARY = { kind = "verse"', 'WEARY = { kind = "bridge", kjv_word = "tired"'))
+    with pytest.raises(ContentError, match="needs kjv_word"):
+        run_kjv(KJV.replace('WEARY = { kind = "verse"', 'WEARY = { kind = "bridge"'))
+
+
+@pytest.mark.parametrize("old, new, message", [
+    ('FAINT = { kind = "verse", clue = "Walk, and not this (v. 31)" }\n', '', "FAINT is in the grid but has no KJV clue"),
+    ('HOPE = {', 'ZEBRA = { kind = "verse", clue = "x" }\nHOPE = {', "ZEBRA isn't one of this day's answers"),
+    ('clue = "Renewed (v. 31)"', 'clue = "Renewed (v. 30)"', "cites v. 30"),
+    ('date = 2026-12-01', 'date = 2026-12-09', "date has no puzzle"),
+    ('they shall walk, and not faint', 'they shall walk, and not tire', "verse answer FAINT isn't in the KJV passage"),
+])
+def test_bad_kjv_fails(old, new, message):
+    with pytest.raises(ContentError, match=message):
+        run_kjv(KJV.replace(old, new))
+
+
+def test_kjv_needs_no_clue_for_words_left_out_of_the_grid():
+    (p,), _ = run_kjv(KJV.replace('WALK = { kind = "verse", clue = "And not faint (v. 31)" }\n', ''))
+    assert "WALK" not in [e["answer"] for e in p["entries"]]
+
+
+def test_cited_verses():
+    from build import _cited
+    assert _cited("x (v. 5)") == {5}
+    assert _cited("x (vv. 4–5)") == {4, 5}
+    assert _cited("x (vv. 20, 22)") == {20, 22}
+    assert _cited("compare Isaiah 9:2 from day 1") == set()
+
+
+def test_real_kjv_never_changes_a_grid():
+    root = Path(__file__).parent / "content"
+    content = tomllib.loads((root / "advent.toml").read_text())
+    web, _ = build(content)
+    both, _ = build(content, tomllib.loads((root / "kjv.toml").read_text()))
+    for a, b in zip(web, both, strict=True):
+        assert (a["grid"], a["entries"]) == (b["grid"], b["entries"]), a["date"]
