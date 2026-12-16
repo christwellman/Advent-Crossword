@@ -1,6 +1,6 @@
 # Spec: add the KJV alongside the WEB
 
-Status: built Dec 16, 2026. KJV content is done for Dec 17–25. Nov 29 – Dec 16 still need theirs; until then their KJV button is greyed out.
+Status: built Dec 16, 2026. KJV content is done for all 27 days (Nov 29 – Dec 25).
 
 ## The question
 

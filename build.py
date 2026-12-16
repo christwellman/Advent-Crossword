@@ -184,8 +184,6 @@ def _alt_version(day, label, answers, entries, errors, warnings):
     for a in sorted(set(clues) - answers):
         errors.append(f"{label}: {a} isn't one of this day's answers (the KJV can't change the grid)")
     question = str(day.get("question", "")).strip()
-    if "Yahweh" in question:
-        warnings.append(f"{label}: question says Yahweh; the KJV says the LORD")
     out = []
     for e in entries:
         a, c = e["answer"], clues.get(e["answer"])
@@ -294,6 +292,8 @@ def build(content, kjv=None):
         p = by_date[d.isoformat()]
         v = _alt_version(day, label, answers_by_date[d], p["entries"], errors, warnings)
         v["question"] = v["question"] or p["question"]
+        if "Yahweh" in v["question"]:
+            warnings.append(f"kjv {label}: question says Yahweh; the KJV says the LORD (add a KJV question)")
         p["versions"]["KJV"] = v
     for d in sorted(set(plan) - dates):
         errors.append(f"plan: no [[day]] for {d} (that morning would have no puzzle)")
