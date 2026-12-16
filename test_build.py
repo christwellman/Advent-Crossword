@@ -211,3 +211,11 @@ def test_real_kjv_never_changes_a_grid():
     both, _ = build(content, tomllib.loads((root / "kjv.toml").read_text()))
     for a, b in zip(web, both, strict=True):
         assert (a["grid"], a["entries"]) == (b["grid"], b["entries"]), a["date"]
+
+
+def test_kjv_warns_when_a_carried_over_question_says_yahweh():
+    day = DAY.replace('question = "What are you waiting for?"', 'question = "What has Yahweh promised?"')
+    _, warnings = run_kjv(day=day)
+    assert any("question says Yahweh" in w for w in warnings)
+    _, warnings = run_kjv(KJV.replace('[day.clues]', 'question = "What has the LORD promised?"\n[day.clues]'), day)
+    assert not any("Yahweh" in w for w in warnings)

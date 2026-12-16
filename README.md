@@ -33,7 +33,7 @@ All 27 readings are listed at the top of `content/advent.toml`. Some clues point
 Everything on the page can be freely shared:
 
 - **Scripture:** the World English Bible (WEB), which is in the public domain. It is copied exactly from Bible Gateway, and every reading links back there.
-- **King James Version (KJV):** readers can switch any day that has a KJV version (Dec 17–25 so far) with the WEB | KJV buttons under the reading. The choice is remembered, and `?t=KJV` in the link sets it. The KJV is public domain in the US. (In the UK it is under Crown copyright through letters patent.)
+- **King James Version (KJV):** readers can switch any day to the KJV with the WEB | KJV buttons under the reading. The choice is remembered, and `?t=KJV` in the link sets it. The KJV is public domain in the US. (In the UK it is under Crown copyright through letters patent.)
 - **Quotes:** only writers whose work was published in 1930 or earlier, so it is public domain in the US. Every quote was checked word for word against the source it links to:
   - Spurgeon's sermons and *Morning and Evening* (on CCEL)
   - Maclaren's *Expositions of Holy Scripture* (on Bible Hub)
@@ -64,7 +64,7 @@ There are three parts.
 - **Add or edit a day:** edit `content/advent.toml`. Instructions and a clue style guide are at the top of the file.
 - **Add a day's KJV:** add a `[[day]]` to `content/kjv.toml` (instructions at the top). `python3 build.py --check` lists any answer in the grid that still needs a KJV clue.
 - **Check your edits:** `python3 build.py --check`
-- **Preview:** `python3 build.py && python3 -m http.server -d site`, then open `http://localhost:8000/?date=2026-12-05`. Adding `?date=` shows any day as if it were today.
+- **Preview:** `python3 build.py && python3 -m http.server -d site`, then open `http://localhost:8000/?date=2026-12-05`. Adding `?date=` shows any day as if it were today. That only works on your own computer: on the live site `?date=` can't go past the real date, so nobody can open a puzzle early.
 - **Tests:** `python3 -m pytest -q`
 - **Publish:** commit and push to `main`.
 

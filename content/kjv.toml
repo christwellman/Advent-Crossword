@@ -18,6 +18,392 @@
 # Same style guide as advent.toml: cite the verse, and don't quote WEB wording.
 
 [[day]]
+date = 2026-11-29
+question = """
+Verse 6 gives the child a string of names; in the KJV, Wonderful and Counsellor stand apart. Which \
+one do you most need this week, and why? Isaiah's readers waited centuries for this light. What are \
+you waiting on God for right now?"""
+passage = """
+2 The people that walked in darkness have seen a great light: they that dwell in the land of the shadow of death, upon them hath the light shined.
+6 For unto us a child is born, unto us a son is given: and the government shall be upon his shoulder: and his name shall be called Wonderful, Counsellor, The mighty God, The everlasting Father, The Prince of Peace.
+7 Of the increase of his government and peace there shall be no end, upon the throne of David, and upon his kingdom, to order it, and to establish it with judgment and with justice from henceforth even for ever. The zeal of the LORD of hosts will perform this."""
+[day.clues]
+HOPE      = { kind = "reflection", clue = "What the people of v. 2 needed most while still walking in darkness, and this week's Advent theme" }
+LIGHT     = { kind = "verse", clue = "The people that walked in darkness have seen a great ___ (v. 2)" }
+SHINED    = { kind = "verse", clue = "What the light hath done upon them in the shadow of death (v. 2)" }
+CHILD     = { kind = "verse", clue = "Born unto us in v. 6, before any of his names are given" }
+SON       = { kind = "verse", clue = "Given, not born, in v. 6" }
+WONDERFUL = { kind = "verse", clue = "The first name in v. 6, set apart from Counsellor by the KJV's comma" }
+PEACE     = { kind = "verse", clue = "The Prince's title in v. 6, and with his government, the thing v. 7 says will never end" }
+THRONE    = { kind = "verse", clue = "Of David: where this kingdom is ordered and established (v. 7)" }
+DAVID     = { kind = "verse", clue = "The king whose throne this child inherits (v. 7)" }
+WAIT      = { kind = "reflection", clue = "Isaiah wrote this about 700 years before Jesus was born. What his readers had to do" }
+
+[[day]]
+date = 2026-11-30
+question = """
+Abram had to get out before he knew where he was going. What might God be asking you to let go of \
+this Advent? The promise ends with "all families of the earth." Who could you be a blessing to this \
+week?"""
+passage = """
+1 Now the LORD had said unto Abram, Get thee out of thy country, and from thy kindred, and from thy father’s house, unto a land that I will shew thee:
+2 And I will make of thee a great nation, and I will bless thee, and make thy name great; and thou shalt be a blessing:
+3 And I will bless them that bless thee, and curse him that curseth thee: and in thee shall all families of the earth be blessed."""
+[day.clues]
+LEAVE     = { kind = "bridge", kjv_word = "Get thee out", clue = "\"Get thee out\": the first command of v. 1, in one word, given before any promise" }
+FATHER    = { kind = "verse", clue = "Whose house Abram must leave, last in the list of v. 1" }
+LAND      = { kind = "verse", clue = "Abram's destination, not yet shewed him (v. 1)" }
+NATION    = { kind = "verse", clue = "What childless Abram will be made (v. 2)" }
+NAME      = { kind = "verse", clue = "The LORD, not Abram, will make this great (v. 2)" }
+BLESSING  = { kind = "verse", clue = "Not only something Abram receives: what he himself shall be (v. 2)" }
+CURSE     = { kind = "verse", clue = "What the LORD will do to him that curseth Abram (v. 3)" }
+EARTH     = { kind = "verse", clue = "How far the promise reaches by the end of v. 3" }
+
+[[day]]
+date = 2026-12-01
+question = """
+Isaiah pictures the "stem" of Jesse: a stump, a family tree that looked finished. Where does \
+something in your life look cut down, and what would new growth there look like? Verse 3 says he \
+shall not judge after the sight of his eyes. Where are you tempted to judge by appearances?"""
+passage = """
+1 And there shall come forth a rod out of the stem of Jesse, and a Branch shall grow out of his roots:
+2 And the spirit of the LORD shall rest upon him, the spirit of wisdom and understanding, the spirit of counsel and might, the spirit of knowledge and of the fear of the LORD;
+3 And shall make him of quick understanding in the fear of the LORD: and he shall not judge after the sight of his eyes, neither reprove after the hearing of his ears:
+4 But with righteousness shall he judge the poor, and reprove with equity for the meek of the earth: and he shall smite the earth with the rod of his mouth, and with the breath of his lips shall he slay the wicked.
+5 And righteousness shall be the girdle of his loins, and faithfulness the girdle of his reins."""
+[day.clues]
+SHOOT     = { kind = "bridge", kjv_word = "rod", clue = "Modern word for the \"rod\" that comes out of the stem of Jesse: new growth from a stump (v. 1)" }
+JESSE     = { kind = "verse", clue = "David's father, whose cut-down stem still sprouts (v. 1)" }
+BRANCH    = { kind = "verse", clue = "It shall grow out of his roots (v. 1)" }
+KNOWLEDGE = { kind = "verse", clue = "Joined to the fear of the LORD in the last pair of v. 2" }
+EYES      = { kind = "verse", clue = "He shall not judge after the sight of these (v. 3)" }
+EQUITY    = { kind = "verse", clue = "How he will reprove for the meek of the earth (v. 4)" }
+BELT      = { kind = "bridge", kjv_word = "girdle", clue = "What KJV readers called a \"girdle\": righteousness and faithfulness both wear one (v. 5)" }
+
+[[day]]
+date = 2026-12-02
+passage = """
+10 Moreover the LORD spake again unto Ahaz, saying,
+11 Ask thee a sign of the LORD thy God; ask it either in the depth, or in the height above.
+12 But Ahaz said, I will not ask, neither will I tempt the LORD.
+13 And he said, Hear ye now, O house of David; Is it a small thing for you to weary men, but will ye weary my God also?
+14 Therefore the Lord himself shall give you a sign; Behold, a virgin shall conceive, and bear a son, and shall call his name Immanuel."""
+[day.clues]
+SIGN      = { kind = "verse", clue = "Ahaz won't ask for one, so the Lord gives one anyway (vv. 11, 14)" }
+DEPTH     = { kind = "verse", clue = "One limit of what Ahaz could ask for; the other is the height above (v. 11)" }
+HEIGHT    = { kind = "verse", clue = "Above, as far up as Ahaz's sign could reach (v. 11)" }
+LISTEN    = { kind = "bridge", kjv_word = "Hear ye now", clue = "\"Hear ye now\": Isaiah's command to the house of David, in today's word (v. 13)" }
+DAVID     = { kind = "verse", clue = "The royal house Isaiah tells to hear (v. 13)" }
+GIVE      = { kind = "verse", clue = "The Lord himself shall ___ you a sign (v. 14)" }
+VIRGIN    = { kind = "verse", clue = "Who shall conceive and bear a son (v. 14)" }
+IMMANUEL  = { kind = "verse", clue = "The name given in v. 14; Matthew spells it Emmanuel and translates it God with us" }
+
+[[day]]
+date = 2026-12-03
+question = """
+Jeremiah received this while shut up in the court of the prison as Babylon besieged Jerusalem. \
+What does it look like to trust a promise when circumstances say the opposite? Verse 16 names the \
+city "The LORD our righteousness." What would it mean to be named by what God gives rather than by \
+what you've done?"""
+passage = """
+14 Behold, the days come, saith the LORD, that I will perform that good thing which I have promised unto the house of Israel and to the house of Judah.
+15 In those days, and at that time, will I cause the Branch of righteousness to grow up unto David; and he shall execute judgment and righteousness in the land.
+16 In those days shall Judah be saved, and Jerusalem shall dwell safely: and this is the name wherewith she shall be called, The LORD our righteousness."""
+[day.clues]
+DAYS      = { kind = "verse", clue = "They come, saith the LORD (v. 14)" }
+PERFORM   = { kind = "verse", clue = "What the LORD will do with that good thing he has promised (v. 14)" }
+PROMISE   = { kind = "bridge", kjv_word = "promised", clue = "\"That good thing which I have promised\": what God has made, in one word (v. 14)" }
+WORD      = { kind = "bridge", kjv_word = "good thing", clue = "Newer translations call \"that good thing\" a good ___: something already spoken (v. 14)" }
+ISRAEL    = { kind = "verse", clue = "The first house named in v. 14" }
+JUDAH     = { kind = "verse", clue = "Named in v. 14 as a house, and saved in v. 16" }
+DAVID     = { kind = "verse", clue = "The Branch of righteousness grows up unto him (v. 15)" }
+JERUSALEM = { kind = "verse", clue = "The city that shall dwell safely, and gets a new name (v. 16)" }
+
+[[day]]
+date = 2026-12-04
+question = """
+God chose a little town for a great ruler. Where do you discount yourself or others for being \
+small? Verse 5 says "this man shall be the peace": a person, not a circumstance. How is that \
+different from hoping things calm down?"""
+passage = """
+2 But thou, Bethlehem Ephratah, though thou be little among the thousands of Judah, yet out of thee shall he come forth unto me that is to be ruler in Israel; whose goings forth have been from of old, from everlasting.
+3 Therefore will he give them up, until the time that she which travaileth hath brought forth: then the remnant of his brethren shall return unto the children of Israel.
+4 And he shall stand and feed in the strength of the LORD, in the majesty of the name of the LORD his God; and they shall abide: for now shall he be great unto the ends of the earth.
+5 And this man shall be the peace, when the Assyrian shall come into our land: and when he shall tread in our palaces, then shall we raise against him seven shepherds, and eight principal men."""
+[day.clues]
+BETHLEHEM = { kind = "verse", clue = "The town addressed directly in v. 2, with Ephratah" }
+SMALL     = { kind = "bridge", kjv_word = "little", clue = "Bethlehem is \"little\" among Judah's thousands: the ___ kind of place God starts from (v. 2)" }
+CLANS     = { kind = "bridge", kjv_word = "thousands", clue = "The \"thousands\" of Judah: its family groups, or ___ (v. 2)" }
+RULER     = { kind = "verse", clue = "What the one from Bethlehem is to be in Israel (v. 2)" }
+ANCIENT   = { kind = "bridge", kjv_word = "of old", clue = "His goings forth have been \"from of old\": from ___ times (v. 2)" }
+LABOR     = { kind = "bridge", kjv_word = "travaileth", clue = "The waiting ends when \"she which travaileth\" brings forth; what she is in, today (v. 3)" }
+MAJESTY   = { kind = "verse", clue = "Of the name of the LORD his God (v. 4)" }
+
+[[day]]
+date = 2026-12-05
+passage = """
+28 Hast thou not known? hast thou not heard, that the everlasting God, the LORD, the Creator of the ends of the earth, fainteth not, neither is weary? there is no searching of his understanding.
+29 He giveth power to the faint; and to them that have no might he increaseth strength.
+30 Even the youths shall faint and be weary, and the young men shall utterly fall:
+31 But they that wait upon the LORD shall renew their strength; they shall mount up with wings as eagles; they shall run, and not be weary; and they shall walk, and not faint."""
+[day.clues]
+HEARD     = { kind = "verse", clue = "Hast thou not known? hast thou not ___? (v. 28)" }
+CREATOR   = { kind = "verse", clue = "Of the ends of the earth, and he fainteth not (v. 28)" }
+POWER     = { kind = "verse", clue = "What he giveth to the faint (v. 29)" }
+WEAK      = { kind = "bridge", kjv_word = "faint", clue = "Those who receive power are \"the faint\": the tired and ___ (v. 29)" }
+YOUTHS    = { kind = "verse", clue = "Even these shall faint and be weary (v. 30)" }
+WAIT      = { kind = "verse", clue = "What they do upon the LORD whose strength is renewed (v. 31), and much of Advent" }
+RENEW     = { kind = "verse", clue = "What waiting does to strength (v. 31)" }
+WALK      = { kind = "verse", clue = "The slowest pace in v. 31, and still without fainting" }
+
+[[day]]
+date = 2026-12-06
+passage = """
+1 Comfort ye, comfort ye my people, saith your God.
+2 Speak ye comfortably to Jerusalem, and cry unto her, that her warfare is accomplished, that her iniquity is pardoned: for she hath received of the LORD’s hand double for all her sins.
+3 The voice of him that crieth in the wilderness, Prepare ye the way of the LORD, make straight in the desert a highway for our God.
+4 Every valley shall be exalted, and every mountain and hill shall be made low: and the crooked shall be made straight, and the rough places plain:
+5 And the glory of the LORD shall be revealed, and all flesh shall see it together: for the mouth of the LORD hath spoken it."""
+[day.clues]
+COMFORT    = { kind = "verse", clue = "God's opening word in v. 1, said twice before anything else" }
+JERUSALEM  = { kind = "verse", clue = "The city to be spoken to comfortably (v. 2)" }
+PEACE      = { kind = "reflection", clue = "This week's Advent theme, and what a city hears when told her warfare is accomplished (v. 2)" }
+DOUBLE     = { kind = "verse", clue = "How much she hath received of the LORD's hand for all her sins (v. 2)" }
+WILDERNESS = { kind = "verse", clue = "Where the voice crieth to prepare the way of the LORD (v. 3)" }
+HIGHWAY    = { kind = "verse", clue = "Made straight in the desert for our God (v. 3)" }
+VALLEY     = { kind = "verse", clue = "Every one shall be exalted (v. 4)" }
+GLORY      = { kind = "verse", clue = "Revealed once the road is ready, and all flesh shall see it together (v. 5)" }
+
+[[day]]
+date = 2026-12-07
+passage = """
+1 Behold, I will send my messenger, and he shall prepare the way before me: and the Lord, whom ye seek, shall suddenly come to his temple, even the messenger of the covenant, whom ye delight in: behold, he shall come, saith the LORD of hosts.
+2 But who may abide the day of his coming? and who shall stand when he appeareth? for he is like a refiner’s fire, and like fullers’ soap:
+3 And he shall sit as a refiner and purifier of silver: and he shall purify the sons of Levi, and purge them as gold and silver, that they may offer unto the LORD an offering in righteousness.
+4 Then shall the offering of Judah and Jerusalem be pleasant unto the LORD, as in the days of old, and as in former years."""
+[day.clues]
+MESSENGER = { kind = "verse", clue = "Sent to prepare the way before me (v. 1); Mark 1:2 applies this to John" }
+SEEK      = { kind = "verse", clue = "What the people say they do for the Lord, before v. 2 asks who may abide his coming (v. 1)" }
+TEMPLE    = { kind = "verse", clue = "Where the Lord shall suddenly come (v. 1), and where Luke's story opens tomorrow" }
+SOAP      = { kind = "verse", clue = "The fullers' cleaner in v. 2, gentler than fire but just as thorough" }
+REFINER   = { kind = "verse", clue = "He shall sit as one over the silver until it is pure (v. 3)" }
+SILVER    = { kind = "verse", clue = "The metal he sits over as refiner and purifier (v. 3)" }
+LEVI      = { kind = "verse", clue = "The priestly tribe whose sons are purified (v. 3)" }
+GOLD      = { kind = "verse", clue = "Purged along with silver (v. 3)" }
+
+[[day]]
+date = 2026-12-08
+question = """
+Zacharias and Elisabeth were faithful for years with an unanswered prayer, and the answer came on \
+an ordinary workday. What long prayer are you still carrying? How would it change things to hear \
+"thy prayer is heard" before you see the answer?"""
+passage = """
+5 There was in the days of Herod, the king of Judaea, a certain priest named Zacharias, of the course of Abia: and his wife was of the daughters of Aaron, and her name was Elisabeth.
+6 And they were both righteous before God, walking in all the commandments and ordinances of the Lord blameless.
+7 And they had no child, because that Elisabeth was barren, and they both were now well stricken in years.
+8 And it came to pass, that while he executed the priest’s office before God in the order of his course,
+9 According to the custom of the priest’s office, his lot was to burn incense when he went into the temple of the Lord.
+10 And the whole multitude of the people were praying without at the time of incense.
+11 And there appeared unto him an angel of the Lord standing on the right side of the altar of incense.
+12 And when Zacharias saw him, he was troubled, and fear fell upon him.
+13 But the angel said unto him, Fear not, Zacharias: for thy prayer is heard; and thy wife Elisabeth shall bear thee a son, and thou shalt call his name John.
+14 And thou shalt have joy and gladness; and many shall rejoice at his birth.
+15 For he shall be great in the sight of the Lord, and shall drink neither wine nor strong drink; and he shall be filled with the Holy Ghost, even from his mother’s womb.
+16 And many of the children of Israel shall he turn to the Lord their God.
+17 And he shall go before him in the spirit and power of Elias, to turn the hearts of the fathers to the children, and the disobedient to the wisdom of the just; to make ready a people prepared for the Lord."""
+[day.clues]
+ABIJAH    = { kind = "bridge", kjv_word = "Abia", clue = "Zacharias's priestly course, \"Abia\"; the KJV's 1 Chronicles 24:10 spells it this way (v. 5)" }
+ELIZABETH = { kind = "bridge", kjv_word = "Elisabeth", clue = "A daughter of Aaron, so priestly on both sides; the KJV spells her name with an s (v. 5)" }
+BARREN    = { kind = "verse", clue = "Why they had no child (v. 7)" }
+INCENSE   = { kind = "verse", clue = "Burned inside while the people prayed without (vv. 9–10)" }
+TROUBLED  = { kind = "verse", clue = "Zacharias's first reaction, before fear fell upon him (v. 12)" }
+HEARD     = { kind = "verse", clue = "The angel's first news, before any mention of a son: thy prayer is ___ (v. 13)" }
+ELIJAH    = { kind = "bridge", kjv_word = "Elias", clue = "\"Elias,\" in whose spirit and power John will go; the prophet Malachi 4:5 says will return (v. 17)" }
+
+[[day]]
+date = 2026-12-09
+question = """
+Zacharias asked for proof; Elisabeth simply said, "Thus hath the Lord dealt with me." Do you tend \
+to ask God for a sign, or to notice what he has already done? Zacharias's silence lasted months. \
+What might a season of enforced quiet make room for?"""
+passage = """
+18 And Zacharias said unto the angel, Whereby shall I know this? for I am an old man, and my wife well stricken in years.
+19 And the angel answering said unto him, I am Gabriel, that stand in the presence of God; and am sent to speak unto thee, and to shew thee these glad tidings.
+20 And, behold, thou shalt be dumb, and not able to speak, until the day that these things shall be performed, because thou believest not my words, which shall be fulfilled in their season.
+21 And the people waited for Zacharias, and marvelled that he tarried so long in the temple.
+22 And when he came out, he could not speak unto them: and they perceived that he had seen a vision in the temple: for he beckoned unto them, and remained speechless.
+23 And it came to pass, that, as soon as the days of his ministration were accomplished, he departed to his own house.
+24 And after those days his wife Elisabeth conceived, and hid herself five months, saying,
+25 Thus hath the Lord dealt with me in the days wherein he looked on me, to take away my reproach among men."""
+[day.clues]
+SURE      = { kind = "reflection", clue = "What Zacharias wanted to be before he would believe: Whereby shall I know this? (v. 18)" }
+GABRIEL   = { kind = "verse", clue = "The angel names himself only after being doubted (v. 19)" }
+SILENT    = { kind = "bridge", kjv_word = "dumb", clue = "What \"dumb\" and \"speechless\" both mean for Zacharias: the sign he gets, not the one he asked for (vv. 20, 22)" }
+BELIEVE   = { kind = "bridge", kjv_word = "believest", clue = "Thou \"believest not\" my words: what Zacharias didn't do (v. 20)" }
+TIME      = { kind = "bridge", kjv_word = "season", clue = "God's words shall be fulfilled in their \"season\": their proper ___ (v. 20)" }
+VISION    = { kind = "verse", clue = "What the people perceived he had seen (v. 22)" }
+SIGNS     = { kind = "bridge", kjv_word = "beckoned", clue = "He \"beckoned unto them\": made ___ with his hands (v. 22)" }
+FIVE      = { kind = "verse", clue = "Months Elisabeth hid herself (v. 24)" }
+
+[[day]]
+date = 2026-12-10
+passage = """
+57 Now Elisabeth’s full time came that she should be delivered; and she brought forth a son.
+58 And her neighbours and her cousins heard how the Lord had shewed great mercy upon her; and they rejoiced with her.
+59 And it came to pass, that on the eighth day they came to circumcise the child; and they called him Zacharias, after the name of his father.
+60 And his mother answered and said, Not so; but he shall be called John.
+61 And they said unto her, There is none of thy kindred that is called by this name.
+62 And they made signs to his father, how he would have him called.
+63 And he asked for a writing table, and wrote, saying, His name is John. And they marvelled all.
+64 And his mouth was opened immediately, and his tongue loosed, and he spake, and praised God.
+65 And fear came on all that dwelt round about them: and all these sayings were noised abroad throughout all the hill country of Judaea.
+66 And all they that heard them laid them up in their hearts, saying, What manner of child shall this be! And the hand of the Lord was with him."""
+[day.clues]
+NEIGHBORS = { kind = "bridge", kjv_word = "neighbours", clue = "They heard and rejoiced with her, cousins too; the KJV spells them with a u (v. 58)" }
+MERCY     = { kind = "verse", clue = "What the Lord had shewed great upon Elisabeth (v. 58)" }
+EIGHTH    = { kind = "verse", clue = "The day they came to circumcise the child (v. 59)" }
+MOTHER    = { kind = "verse", clue = "She answered first: Not so (v. 60)" }
+NAME      = { kind = "verse", clue = "What Zacharias wrote settles it: his ___ is John (v. 63)" }
+TONGUE    = { kind = "verse", clue = "Loosed the moment he obeyed (v. 64)" }
+HEART     = { kind = "bridge", kjv_word = "hearts", clue = "Each hearer laid these sayings up in this; the KJV makes it plural (v. 66)" }
+HAND      = { kind = "verse", clue = "Of the Lord, with him (v. 66)" }
+
+[[day]]
+date = 2026-12-11
+passage = """
+67 And his father Zacharias was filled with the Holy Ghost, and prophesied, saying,
+68 Blessed be the Lord God of Israel; for he hath visited and redeemed his people,
+69 And hath raised up an horn of salvation for us in the house of his servant David;
+70 As he spake by the mouth of his holy prophets, which have been since the world began:
+71 That we should be saved from our enemies, and from the hand of all that hate us;
+72 To perform the mercy promised to our fathers, and to remember his holy covenant;
+73 The oath which he sware to our father Abraham,
+74 That he would grant unto us, that we being delivered out of the hand of our enemies might serve him without fear,
+75 In holiness and righteousness before him, all the days of our life.
+76 And thou, child, shalt be called the prophet of the Highest: for thou shalt go before the face of the Lord to prepare his ways;
+77 To give knowledge of salvation unto his people by the remission of their sins,
+78 Through the tender mercy of our God; whereby the dayspring from on high hath visited us,
+79 To give light to them that sit in darkness and in the shadow of death, to guide our feet into the way of peace."""
+[day.clues]
+HORN      = { kind = "verse", clue = "A symbol of strength, raised up in the house of David (v. 69)" }
+MERCY     = { kind = "verse", clue = "Promised to the fathers in v. 72 and called tender in v. 78" }
+COVENANT  = { kind = "verse", clue = "His holy one, remembered (v. 72)" }
+OATH      = { kind = "verse", clue = "What God sware to Abraham (v. 73)" }
+ABRAHAM   = { kind = "verse", clue = "Our father, to whom God sware (v. 73); see Genesis 12 from Advent's second day" }
+FEAR      = { kind = "verse", clue = "Once delivered, we serve him without it (v. 74)" }
+DAWN      = { kind = "bridge", kjv_word = "dayspring", clue = "Today's word for the \"dayspring\" from on high that hath visited us (v. 78)" }
+PEACE     = { kind = "verse", clue = "The way our feet are guided into, the song's last word (v. 79)" }
+
+[[day]]
+date = 2026-12-12
+passage = """
+1 The beginning of the gospel of Jesus Christ, the Son of God;
+2 As it is written in the prophets, Behold, I send my messenger before thy face, which shall prepare thy way before thee.
+3 The voice of one crying in the wilderness, Prepare ye the way of the Lord, make his paths straight.
+4 John did baptize in the wilderness, and preach the baptism of repentance for the remission of sins.
+5 And there went out unto him all the land of Judaea, and they of Jerusalem, and were all baptized of him in the river of Jordan, confessing their sins.
+6 And John was clothed with camel’s hair, and with a girdle of a skin about his loins; and he did eat locusts and wild honey;
+7 And preached, saying, There cometh one mightier than I after me, the latchet of whose shoes I am not worthy to stoop down and unloose.
+8 I indeed have baptized you with water: but he shall baptize you with the Holy Ghost."""
+[day.clues]
+MESSENGER = { kind = "verse", clue = "Sent before thy face (v. 2), the same promise as Monday's Malachi" }
+CAMEL     = { kind = "verse", clue = "John was clothed with its hair (v. 6)" }
+HONEY     = { kind = "verse", clue = "Wild, the other half of John's diet (v. 6)" }
+MIGHTIER  = { kind = "verse", clue = "How John describes the one that cometh after him (v. 7)" }
+WORTHY    = { kind = "verse", clue = "What John says he is not, even to unloose a shoe's latchet (v. 7)" }
+WATER     = { kind = "verse", clue = "What John baptized with (v. 8)" }
+SPIRIT    = { kind = "bridge", kjv_word = "Holy Ghost", clue = "The KJV's \"Holy Ghost\": the coming one will baptize with the Holy ___ (v. 8)" }
+
+[[day]]
+date = 2026-12-13
+passage = """
+1 The wilderness and the solitary place shall be glad for them; and the desert shall rejoice, and blossom as the rose.
+2 It shall blossom abundantly, and rejoice even with joy and singing: the glory of Lebanon shall be given unto it, the excellency of Carmel and Sharon, they shall see the glory of the LORD, and the excellency of our God.
+3 Strengthen ye the weak hands, and confirm the feeble knees.
+4 Say to them that are of a fearful heart, Be strong, fear not: behold, your God will come with vengeance, even God with a recompence; he will come and save you.
+5 Then the eyes of the blind shall be opened, and the ears of the deaf shall be unstopped.
+6 Then shall the lame man leap as an hart, and the tongue of the dumb sing: for in the wilderness shall waters break out, and streams in the desert."""
+[day.clues]
+WILDERNESS = { kind = "verse", clue = "Glad in v. 1 and watered in v. 6: the poem's first and last landscape" }
+DESERT     = { kind = "verse", clue = "It shall rejoice and blossom as the rose (v. 1)" }
+ROSE       = { kind = "verse", clue = "The flower the desert blossoms as (v. 1)" }
+JOY        = { kind = "verse", clue = "The desert shall rejoice even with this, and singing (v. 2); this week's Advent theme" }
+CARMEL     = { kind = "verse", clue = "Its excellency, with Sharon's, is given to the desert (v. 2)" }
+KNEES      = { kind = "verse", clue = "Feeble ones to be confirmed (v. 3)" }
+FEARFUL    = { kind = "verse", clue = "The kind of heart to be told, Be strong (v. 4)" }
+DEER       = { kind = "bridge", kjv_word = "hart", clue = "A \"hart\" is a male one; the lame man shall leap like it (v. 6)" }
+STREAMS    = { kind = "verse", clue = "What breaks out in the desert (v. 6)" }
+
+[[day]]
+date = 2026-12-14
+question = """
+Gabriel's first word to Mary is Hail, and her first response is to be troubled. When has good news \
+from God unsettled you before it comforted you? What do you make of God choosing an unknown young \
+woman in an unknown town?"""
+passage = """
+26 And in the sixth month the angel Gabriel was sent from God unto a city of Galilee, named Nazareth,
+27 To a virgin espoused to a man whose name was Joseph, of the house of David; and the virgin’s name was Mary.
+28 And the angel came in unto her, and said, Hail, thou that art highly favoured, the Lord is with thee: blessed art thou among women.
+29 And when she saw him, she was troubled at his saying, and cast in her mind what manner of salutation this should be.
+30 And the angel said unto her, Fear not, Mary: for thou hast found favour with God.
+31 And, behold, thou shalt conceive in thy womb, and bring forth a son, and shalt call his name JESUS.
+32 He shall be great, and shall be called the Son of the Highest: and the Lord God shall give unto him the throne of his father David:
+33 And he shall reign over the house of Jacob for ever; and of his kingdom there shall be no end."""
+[day.clues]
+SIXTH     = { kind = "verse", clue = "The month, counting from Elisabeth's news, when Gabriel came (v. 26)" }
+GABRIEL   = { kind = "verse", clue = "Last seen with Zacharias in the temple, now sent to a city of Galilee (v. 26)" }
+GALILEE   = { kind = "verse", clue = "The region Nazareth was in, far from Jerusalem (v. 26)" }
+NAZARETH  = { kind = "verse", clue = "An obscure city, a long way from the temple of Tuesday's reading (v. 26)" }
+JOSEPH    = { kind = "verse", clue = "The man Mary was espoused to, of the house of David (v. 27)" }
+FAVOR     = { kind = "bridge", kjv_word = "favour", clue = "What Mary has found with God, the reason to fear not; the KJV spells it with a u (v. 30)" }
+JESUS     = { kind = "verse", clue = "The name she shall call him, printed in capitals in the KJV (v. 31)" }
+
+[[day]]
+date = 2026-12-15
+question = """
+Zacharias asked, Whereby shall I know this? and was silenced. Mary asked, How shall this be? and was \
+answered. What's the difference between their questions? Mary said yes before she knew how Joseph \
+or anyone else would react. What would it take for you to say "be it unto me according to thy word" \
+about something you can't yet see?"""
+passage = """
+34 Then said Mary unto the angel, How shall this be, seeing I know not a man?
+35 And the angel answered and said unto her, The Holy Ghost shall come upon thee, and the power of the Highest shall overshadow thee: therefore also that holy thing which shall be born of thee shall be called the Son of God.
+36 And, behold, thy cousin Elisabeth, she hath also conceived a son in her old age: and this is the sixth month with her, who was called barren.
+37 For with God nothing shall be impossible.
+38 And Mary said, Behold the handmaid of the Lord; be it unto me according to thy word. And the angel departed from her."""
+[day.clues]
+SPIRIT    = { kind = "bridge", kjv_word = "Holy Ghost", clue = "The \"Holy Ghost\" that shall come upon her: the Holy ___ in newer translations (v. 35)" }
+HOLY      = { kind = "verse", clue = "That ___ thing which shall be born of thee (v. 35)" }
+ELIZABETH = { kind = "bridge", kjv_word = "Elisabeth", clue = "The sign Mary didn't ask for: her cousin, six months along; spelled with an s here (v. 36)" }
+BARREN    = { kind = "verse", clue = "What Elisabeth used to be called (v. 36)" }
+SERVANT   = { kind = "bridge", kjv_word = "handmaid", clue = "What Mary calls herself, in plain English, when she says \"handmaid\" (v. 38)" }
+WORD      = { kind = "verse", clue = "Be it unto me according to thy ___ (v. 38)" }
+DEPARTED  = { kind = "verse", clue = "What the angel did once Mary said yes (v. 38)" }
+
+[[day]]
+date = 2026-12-16
+question = """
+Elisabeth, older and further along, could have felt overshadowed by her young cousin's news. \
+Instead she blessed her. Who could you celebrate this week without comparing yourself? Elisabeth \
+says Mary is blessed because she believed. What promise are you being asked to believe before you \
+see it?"""
+passage = """
+39 And Mary arose in those days, and went into the hill country with haste, into a city of Juda;
+40 And entered into the house of Zacharias, and saluted Elisabeth.
+41 And it came to pass, that, when Elisabeth heard the salutation of Mary, the babe leaped in her womb; and Elisabeth was filled with the Holy Ghost:
+42 And she spake out with a loud voice, and said, Blessed art thou among women, and blessed is the fruit of thy womb.
+43 And whence is this to me, that the mother of my Lord should come to me?
+44 For, lo, as soon as the voice of thy salutation sounded in mine ears, the babe leaped in my womb for joy.
+45 And blessed is she that believed: for there shall be a performance of those things which were told her from the Lord."""
+[day.clues]
+GREETED   = { kind = "bridge", kjv_word = "saluted", clue = "Mary \"saluted\" Elisabeth: in today's word, she ___ her (v. 40)" }
+LEAPED    = { kind = "verse", clue = "What the babe did at Mary's voice, told twice (vv. 41, 44)" }
+WOMB      = { kind = "verse", clue = "Where the babe leaped (v. 41); compare Luke 1:15 from Dec. 8" }
+BLESSED   = { kind = "verse", clue = "Elisabeth's word, used three times in vv. 42–45" }
+MOTHER    = { kind = "verse", clue = "Elisabeth calls Mary the ___ of my Lord (v. 43)" }
+BELIEVED  = { kind = "verse", clue = "Why Mary is blessed (v. 45), in the very house where Zacharias believed not" }
+
+[[day]]
 date = 2026-12-17
 passage = """
 46 And Mary said, My soul doth magnify the Lord,
