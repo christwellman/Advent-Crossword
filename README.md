@@ -33,6 +33,7 @@ All 27 readings are listed at the top of `content/advent.toml`. Some clues point
 Everything on the page can be freely shared:
 
 - **Scripture:** the World English Bible (WEB), which is in the public domain. It is copied exactly from Bible Gateway, and every reading links back there.
+- **King James Version (KJV):** readers can switch any day that has a KJV version (Dec 17–25 so far) with the WEB | KJV buttons under the reading. The choice is remembered, and `?t=KJV` in the link sets it. The KJV is public domain in the US. (In the UK it is under Crown copyright through letters patent.)
 - **Quotes:** only writers whose work was published in 1930 or earlier, so it is public domain in the US. Every quote was checked word for word against the source it links to:
   - Spurgeon's sermons and *Morning and Evening* (on CCEL)
   - Maclaren's *Expositions of Holy Scripture* (on Bible Hub)
@@ -51,6 +52,8 @@ There are three parts.
    - *It checks everything.* Every day in the reading plan must have a puzzle, and every puzzle must match the plan and the right weekly theme. Every answer must be letters only. The key word must be one of the words. Every quote needs its author, work, link and license. If something is wrong, the build stops and says which day and what to fix.
    - *It makes the crosswords.* It starts with the key word across the top, then fits in the other words one at a time wherever they cross best, keeping the grid small (9×9 on weekdays, 11×11 on Sundays). It tries a few different orders and keeps the grid with the most words. A word marked `must = true` always goes in, which keeps central words like BETHLEHEM from being left out. The same content always produces the same grid, so a reader's saved progress stays valid.
 
+   *It adds the KJV.* `content/kjv.toml` gives a day its KJV passage and KJV clues for the same answers. It can't add, drop or respell an answer, so the grid is exactly the WEB grid and a reader's letters stay put when they switch. Where the KJV says something another way ("manger" for TROUGH, "favour" for FAVOR), the clue is a *bridge* clue that names the KJV word, and the build checks that word is in the passage. See `docs/kjv-translation-spec.md`.
+
    The output is one file, `site/puzzles.json`.
 3. **The web page: `site/index.html`.** One self-contained page reads `puzzles.json` and shows the right day. It works out the season's dates and week names from that file, so they live in one place. It needs no server code or accounts. It handles typing, arrow keys, checking answers, revealing, saving progress and printing. The design is bold and modern in deep green and cranberry red, and it works on phones.
 
@@ -59,6 +62,7 @@ There are three parts.
 ## Working on it
 
 - **Add or edit a day:** edit `content/advent.toml`. Instructions and a clue style guide are at the top of the file.
+- **Add a day's KJV:** add a `[[day]]` to `content/kjv.toml` (instructions at the top). `python3 build.py --check` lists any answer in the grid that still needs a KJV clue.
 - **Check your edits:** `python3 build.py --check`
 - **Preview:** `python3 build.py && python3 -m http.server -d site`, then open `http://localhost:8000/?date=2026-12-05`. Adding `?date=` shows any day as if it were today.
 - **Tests:** `python3 -m pytest -q`

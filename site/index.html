@@ -50,9 +50,14 @@
   .passage sup { font-family: var(--sans); font-weight: 800; color: var(--cranberry); font-size: .65em; margin-right: .15em; }
   .source { margin: .75rem 0 0; color: var(--muted); font-size: .95rem; }
   .source a { color: var(--holly); font-weight: 600; }
+  .tr { display: inline-flex; margin-left: .6rem; vertical-align: middle; border: 2px solid var(--pine); }
+  .tr button { font: 700 .8rem var(--sans); letter-spacing: .04em; padding: .2rem .6rem; border: 0; background: var(--snow); color: var(--pine); cursor: pointer; }
+  .tr button[aria-pressed="true"] { background: var(--pine); color: var(--snow); }
+  .tr button:disabled { color: var(--muted); cursor: not-allowed; }
 
   .layout { display: grid; grid-template-columns: minmax(0, 30rem) minmax(0, 1fr); gap: 2.5rem; align-items: start; }
   @media (max-width: 780px) { .layout { grid-template-columns: 1fr; gap: 1.75rem; } }
+  @media (max-width: 640px) { .tr { display: flex; width: max-content; margin: .5rem 0 0; } }
 
   .current { min-height: 3.2rem; border-left: 4px solid var(--cranberry); background: var(--frost); padding: .6rem .9rem; margin-bottom: .9rem; font-size: 1rem; line-height: 1.35; }
   .current b { color: var(--cranberry); }
@@ -86,6 +91,7 @@
   .clues li.done { color: var(--muted); }
   .clues li.done .clue-text { text-decoration: line-through; text-decoration-color: rgb(30 107 71 / .5); }
   .clues .reflect { font-style: italic; }
+  .clues .tag { font: 800 .7rem var(--sans); letter-spacing: .04em; color: var(--holly); border: 1px solid currentColor; padding: 0 .25rem; margin-right: .3rem; white-space: nowrap; }
   .clues small { color: var(--muted); }
   .star { color: var(--cranberry); }
 
@@ -157,13 +163,26 @@ const nice = iso => new Date(iso + 'T00:00').toLocaleDateString(undefined, { wee
 const esc = s => s.replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
 const ordinal = ['First', 'Second', 'Third', 'Fourth'];
 const app = document.getElementById('app'), cal = document.querySelector('.cal');
-let available = [], P, inputs, at, dir, active, saveKey;
+let available = [], B, P, inputs, at, dir, active, saveKey, TRANSLATIONS = ['WEB'];
+// Translation: ?t=KJV wins, then the reader's last choice. Every translation shares one grid per day,
+// so switching keeps the letters already typed (progress is saved by date and square).
+const NAMES = { WEB: 'World English Bible', KJV: 'King James Version' };
+let T = (params.get('t') || localStorage.getItem('advent:translation') || 'WEB').toUpperCase();
+
+// The puzzle as shown in translation T, or the WEB if this day has no T version yet.
+function view(b) {
+  const v = (b.versions || {})[T];
+  if (!v) return b;
+  return { ...b, translation: v.translation, passage: v.passage, question: v.question,
+           entries: b.entries.map((e, i) => ({ ...e, ...v.clues[i] })) };
+}
 
 fetch('puzzles.json').then(r => r.json()).then(all => {
   SEASON_START = all[0].date;
   SEASON_DAYS = all.length;
   WEEKS = [...new Set(all.map(p => p.theme))].map(t => t[0].toUpperCase() + t.slice(1));
   available = all.filter(p => p.date <= today);
+  TRANSLATIONS = ['WEB', ...new Set(all.flatMap(p => Object.keys(p.versions || {})))];
   if (!available.length) {
     app.innerHTML = `<p class="notice">Advent begins ${nice(SEASON_START)}. The first puzzle opens that morning.</p>`;
     renderCal();
@@ -193,7 +212,8 @@ function renderCal() {
 
 function show() {
   const want = location.hash.slice(1);
-  P = available.find(p => p.date === want) || available.at(-1);
+  B = available.find(p => p.date === want) || available.at(-1);
+  P = view(B);
   renderCal();
   render();
 }
@@ -211,8 +231,12 @@ function render() {
   const week = Math.floor((new Date(P.date + 'T00:00') - new Date(SEASON_START + 'T00:00')) / 864e5 / 7);
   const gateway = `https://www.biblegateway.com/passage/?search=${encodeURIComponent(P.reference.replace(/–/g, '-'))}&version=${encodeURIComponent(P.translation)}`;
   const across = P.entries.filter(e => e.dir === 'across'), down = P.entries.filter(e => e.dir === 'down');
+  const trButtons = TRANSLATIONS.length < 2 ? '' : `<span class="tr" role="group" aria-label="Translation">${TRANSLATIONS.map(t => {
+    const has = t === 'WEB' || (B.versions || {})[t];
+    return `<button data-t="${t}" aria-pressed="${t === P.translation}" title="${NAMES[t] || t}${has ? '' : ' (not ready for this day yet)'}" ${has ? '' : 'disabled'}>${t}</button>`;
+  }).join('')}</span>`;
   const clue = e => `<li id="c-${e.num}-${e.dir}"><button data-e="${P.entries.indexOf(e)}"><b>${e.num}</b>
-      <span>${e.key ? '<span class="star" title="Key word of the day">★</span> ' : ''}<span class="clue-text ${e.kind === 'reflection' ? 'reflect' : ''}">${esc(e.clue)}</span>
+      <span>${e.key ? '<span class="star" title="Key word of the day">★</span> ' : ''}${e.kind === 'bridge' ? `<span class="tag" title="Today's word for something the ${esc(P.translation)} says another way">${esc(P.translation)}→</span>` : ''}<span class="clue-text ${e.kind === 'reflection' ? 'reflect' : ''}">${esc(e.clue)}</span>
       <small>(${e.answer.length})</small></span></button></li>`;
   app.innerHTML = `
     <h2 class="day">${nice(P.date)}</h2>
@@ -220,7 +244,7 @@ function render() {
     <section class="reading" aria-label="Today's reading">
       <p class="print-only"><b>Answer key</b></p>
       <p class="passage">${passageHTML(P.passage)}</p>
-      <p class="source">${esc(P.reference)}, ${esc(P.translation)}. <a href="${gateway}" target="_blank" rel="noopener">Read it on Bible Gateway</a></p>
+      <p class="source">${esc(P.reference)}, ${esc(P.translation)}. <a href="${gateway}" target="_blank" rel="noopener">Read it on Bible Gateway</a>${trButtons}</p>
     </section>
     <figure class="father">
       <blockquote>${esc(P.quote.text)}</blockquote>
@@ -243,7 +267,7 @@ function render() {
     <section class="discuss"><h2>Talk about it</h2>
       <p class="kw-line">Key word: <span class="kw hidden">${esc(P.key_word)}</span></p>
       <p class="question">${esc(P.question)}</p></section>
-    <footer class="credits">Scripture from the World English Bible (public domain). Quotation from
+    <footer class="credits">Scripture from the ${esc(NAMES[P.translation] || P.translation)} (public domain in the US). Quotation from
       ${esc(P.quote.source)} (${esc(P.quote.license)}). Clues and questions are our own, shared under
       <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</footer>`;
 
@@ -282,6 +306,12 @@ function render() {
     focusCell(t.r, t.c);
   });
   app.querySelectorAll('[data-act]').forEach(b => b.onclick = () => tools[b.dataset.act]());
+  app.querySelectorAll('.tr button').forEach(b => b.onclick = () => {
+    T = b.dataset.t;
+    localStorage.setItem('advent:translation', T);
+    P = view(B);
+    render();
+  });
   dir = 'across'; active = null;
   checkWin();
 }

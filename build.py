@@ -1,4 +1,4 @@
-"""Build Advent puzzles: content/advent.toml -> site/puzzles.json.
+"""Build Advent puzzles: content/advent.toml (+ optional content/kjv.toml) -> site/puzzles.json.
 
 Usage: python3 build.py           # validate + write
        python3 build.py --check   # validate only (dry run)
@@ -13,6 +13,7 @@ from pathlib import Path
 THEME_ORDER = ["hope", "peace", "joy", "love"]  # one per Advent week
 THEMES = set(THEME_ORDER)
 KINDS = {"verse", "reflection"}
+ALT_KINDS = KINDS | {"bridge"}  # bridge: answer is today's word for `kjv_word`, which is in the passage
 MIN_WORDS, MAX_WORDS = 6, 10
 ACROSS, DOWN = (0, 1), (1, 0)
 ROOT = Path(__file__).parent
@@ -154,8 +155,69 @@ def _plan(content, errors):
     return plan
 
 
-def build(content):
-    """content: parsed TOML dict. Returns (puzzles, warnings); raises ContentError listing every problem."""
+def _verse_numbers(passage):
+    return {int(m) for m in re.findall(r"^\s*(\d+) ", passage, re.M)}
+
+
+def _cited(clue):
+    """Verse numbers a clue points at: 'v. 5', 'vv. 4–5', 'vv. 20, 22'."""
+    out = set()
+    for group in re.findall(r"\bvv?\. ([\d,–\- ]+)", clue):
+        for a, b in re.findall(r"(\d+)(?:\s*[–-]\s*(\d+))?", group):
+            out.update(range(int(a), int(b or a) + 1))
+    return out
+
+
+def _has(text, phrase):
+    return re.search(rf"\b{re.escape(phrase)}\b", text, re.I) is not None
+
+
+def _alt_version(day, label, answers, entries, errors, warnings):
+    """Check one day of the KJV overlay against the grid already built from the WEB answers.
+    The overlay can't add, drop or respell an answer, so the grid never changes."""
+    label = f"kjv {label}"
+    passage = str(day.get("passage", "")).strip()
+    if not passage:
+        errors.append(f"{label}: missing passage")
+    verses = _verse_numbers(passage)
+    clues = day.get("clues", {})
+    for a in sorted(set(clues) - answers):
+        errors.append(f"{label}: {a} isn't one of this day's answers (the KJV can't change the grid)")
+    question = str(day.get("question", "")).strip()
+    if "Yahweh" in question:
+        warnings.append(f"{label}: question says Yahweh; the KJV says the LORD")
+    out = []
+    for e in entries:
+        a, c = e["answer"], clues.get(e["answer"])
+        if c is None:
+            errors.append(f"{label}: {a} is in the grid but has no KJV clue")
+            continue
+        clue, kind = str(c.get("clue", "")).strip(), c.get("kind")
+        if not clue:
+            errors.append(f"{label}: {a} has no clue")
+        if kind not in ALT_KINDS:
+            errors.append(f"{label}: {a} kind must be one of {sorted(ALT_KINDS)}")
+        if kind == "verse" and not _has(passage, a):
+            errors.append(f"{label}: verse answer {a} isn't in the KJV passage (use kind = 'bridge')")
+        if kind == "bridge":
+            word = str(c.get("kjv_word", "")).strip()
+            if not word:
+                errors.append(f"{label}: bridge clue for {a} needs kjv_word")
+            elif not _has(passage, word):
+                errors.append(f"{label}: kjv_word {word!r} for {a} isn't in the KJV passage")
+        stray = sorted(_cited(clue) - verses) if verses else []
+        if stray:
+            errors.append(f"{label}: {a} clue cites v. {', '.join(map(str, stray))}, which isn't in the reading")
+        if "Yahweh" in clue:
+            warnings.append(f"{label}: {a} clue says Yahweh; the KJV says the LORD")
+        out.append({"clue": clue, "kind": kind})
+    return {"translation": "KJV", "passage": passage,
+            "question": question or None, "clues": out}
+
+
+def build(content, kjv=None):
+    """content: parsed TOML dict; kjv: optional parsed content/kjv.toml.
+    Returns (puzzles, warnings); raises ContentError listing every problem."""
     errors, warnings, puzzles, dates = [], [], [], set()
     plan = _plan(content, errors)
     start = min(plan, default=None)
@@ -213,7 +275,26 @@ def build(content):
             "question": day["question"].strip(), "size": size, "rows": rows, "cols": cols,
             "grid": grid, "entries": entries,
             "quote": {k: day["quote"][k].strip() for k in ("text", "author", "work", "source", "url", "license")},
+            "versions": {},
         })
+    by_date = {p["date"]: p for p in puzzles}
+    answers_by_date = {d.get("date"): {str(w.get("answer", "")).upper() for w in d.get("words", [])}
+                       for d in content.get("day", [])}
+    seen_alt = set()
+    for n, day in enumerate((kjv or {}).get("day", []), 1):
+        d = day.get("date")
+        label = f"day {n} ({d or '?'})"
+        if not isinstance(d, datetime.date) or d.isoformat() not in by_date:
+            errors.append(f"kjv {label}: date has no puzzle")
+            continue
+        if d in seen_alt:
+            errors.append(f"kjv {label}: duplicate date")
+            continue
+        seen_alt.add(d)
+        p = by_date[d.isoformat()]
+        v = _alt_version(day, label, answers_by_date[d], p["entries"], errors, warnings)
+        v["question"] = v["question"] or p["question"]
+        p["versions"]["KJV"] = v
     for d in sorted(set(plan) - dates):
         errors.append(f"plan: no [[day]] for {d} (that morning would have no puzzle)")
     if errors:
@@ -223,18 +304,25 @@ def build(content):
 
 def main(argv):
     path = ROOT / "content" / "advent.toml"
+    kjv_path = ROOT / "content" / "kjv.toml"
+    loaded = []
+    for f in (path, kjv_path):
+        try:
+            loaded.append(tomllib.loads(f.read_text()) if f.exists() or f == path else None)
+        except (tomllib.TOMLDecodeError, OSError) as e:
+            print(f"FAILED:\n{f.relative_to(ROOT)}: {e}", file=sys.stderr)
+            return 1
+    content, kjv = loaded
     try:
-        puzzles, warnings = build(tomllib.loads(path.read_text()))
-    except (tomllib.TOMLDecodeError, OSError) as e:
-        print(f"FAILED:\n{path.relative_to(ROOT)}: {e}", file=sys.stderr)
-        return 1
+        puzzles, warnings = build(content, kjv)
     except ContentError as e:
         print(f"FAILED:\n{e}", file=sys.stderr)
         return 1
     for w in warnings:
         print(f"warning: {w}", file=sys.stderr)
     for p in puzzles:
-        print(f"{p['date']}  {p['rows']}x{p['cols']}  {len(p['entries'])} words  key={p['key_word']}")
+        extra = "  +" + ",".join(p["versions"]) if p["versions"] else ""
+        print(f"{p['date']}  {p['rows']}x{p['cols']}  {len(p['entries'])} words  key={p['key_word']}{extra}")
     if "--check" not in argv:
         (ROOT / "site" / "puzzles.json").write_text(json.dumps(puzzles, indent=1))
         print(f"wrote site/puzzles.json ({len(puzzles)} days)")

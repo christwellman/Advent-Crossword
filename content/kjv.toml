@@ -1,0 +1,189 @@
+# King James Version (KJV) for the Advent puzzles. Public domain in the US.
+# This file sits on top of advent.toml. It can't add, drop or respell an answer, so each day's grid
+# is exactly the WEB grid, and a reader can switch translations without losing their progress.
+#
+# One [[day]] per date that has a KJV version. Dates left out simply have no KJV toggle yet.
+#   passage   KJV text, copied exactly (check it against Bible Gateway, version=KJV)
+#   question  optional; leave it out to reuse the WEB question when it doesn't quote the WEB
+#   [day.clues]  one entry for every answer that appears in that day's grid
+#                (python3 build.py --check names any that are missing)
+#
+# Clue kinds:
+#   verse       the answer is in the KJV passage, same as in advent.toml
+#   reflection  a thinking clue; the answer need not be in the passage
+#   bridge      the answer is today's word for something the KJV says another way
+#               (rod -> SHOOT, favour -> FAVOR, sore afraid -> TERRIFIED). Set kjv_word to the
+#               KJV's word or phrase; the build checks it is in the passage. Keep a bridge clue a
+#               study clue: send the solver to the spot in the text, not to a dictionary.
+# Same style guide as advent.toml: cite the verse, and don't quote WEB wording.
+
+[[day]]
+date = 2026-12-17
+passage = """
+46 And Mary said, My soul doth magnify the Lord,
+47 And my spirit hath rejoiced in God my Saviour.
+48 For he hath regarded the low estate of his handmaiden: for, behold, from henceforth all generations shall call me blessed.
+49 For he that is mighty hath done to me great things; and holy is his name.
+50 And his mercy is on them that fear him from generation to generation.
+51 He hath shewed strength with his arm; he hath scattered the proud in the imagination of their hearts.
+52 He hath put down the mighty from their seats, and exalted them of low degree.
+53 He hath filled the hungry with good things; and the rich he hath sent empty away.
+54 He hath holpen his servant Israel, in remembrance of his mercy;
+55 As he spake to our fathers, to Abraham, and to his seed for ever."""
+[day.clues]
+MAGNIFIES = { kind = "bridge", kjv_word = "doth magnify", clue = "Mary's first verb: her soul \"doth magnify\" the Lord, or as we'd say, it ___ him (v. 46)" }
+SAVIOR    = { kind = "bridge", kjv_word = "Saviour", clue = "What Mary calls God, without the KJV's extra u (v. 47)" }
+MIGHTY    = { kind = "verse", clue = "God is this in v. 49, and those put down from their seats are this in v. 52" }
+ARM       = { kind = "verse", clue = "What he hath shewed strength with (v. 51)" }
+THRONES   = { kind = "bridge", kjv_word = "seats", clue = "The \"seats\" the mighty are put down from, by a grander name (v. 52)" }
+LOWLY     = { kind = "bridge", kjv_word = "low degree", clue = "\"Them of low degree,\" in one word: exalted as the mighty fall (v. 52)" }
+HUNGRY    = { kind = "verse", clue = "Filled with good things, while the rich go empty away (v. 53)" }
+
+[[day]]
+date = 2026-12-18
+passage = """
+18 Now the birth of Jesus Christ was on this wise: When as his mother Mary was espoused to Joseph, before they came together, she was found with child of the Holy Ghost.
+19 Then Joseph her husband, being a just man, and not willing to make her a publick example, was minded to put her away privily.
+20 But while he thought on these things, behold, the angel of the Lord appeared unto him in a dream, saying, Joseph, thou son of David, fear not to take unto thee Mary thy wife: for that which is conceived in her is of the Holy Ghost.
+21 And she shall bring forth a son, and thou shalt call his name JESUS: for he shall save his people from their sins."""
+[day.clues]
+PREGNANT  = { kind = "bridge", kjv_word = "with child", clue = "\"Found with child,\" in one modern word (v. 18)" }
+RIGHTEOUS = { kind = "bridge", kjv_word = "just man", clue = "Matthew calls Joseph \"a just man\": upright, or in a longer word, this (v. 19)" }
+DREAM     = { kind = "verse", clue = "Where the angel met Joseph while he thought on these things (v. 20)" }
+DAVID     = { kind = "verse", clue = "The king the angel names as Joseph's forefather (v. 20)" }
+WIFE      = { kind = "verse", clue = "What the angel calls Mary when he tells Joseph to fear not (v. 20)" }
+JESUS     = { kind = "verse", clue = "The name the KJV prints in capital letters (v. 21)" }
+SAVE      = { kind = "verse", clue = "Why he is given that name: he shall do this for his people (v. 21)" }
+SINS      = { kind = "verse", clue = "What he will save his people from (v. 21)" }
+
+[[day]]
+date = 2026-12-19
+passage = """
+22 Now all this was done, that it might be fulfilled which was spoken of the Lord by the prophet, saying,
+23 Behold, a virgin shall be with child, and shall bring forth a son, and they shall call his name Emmanuel, which being interpreted is, God with us.
+24 Then Joseph being raised from sleep did as the angel of the Lord had bidden him, and took unto him his wife:
+25 And knew her not till she had brought forth her firstborn son: and he called his name JESUS."""
+[day.clues]
+FULFILLED = { kind = "verse", clue = "Matthew's word for prophecy coming true, used here for the first time (v. 22)" }
+VIRGIN    = { kind = "verse", clue = "Who shall be with child and bring forth a son (v. 23)" }
+IMMANUEL  = { kind = "bridge", kjv_word = "Emmanuel", clue = "Matthew writes \"Emmanuel\"; Isaiah 7:14, from Dec. 2, spells it this way (v. 23)" }
+SLEEP     = { kind = "verse", clue = "What Joseph was raised from (v. 24)" }
+WIFE      = { kind = "verse", clue = "Joseph took Mary unto him as this, as the angel had bidden (v. 24)" }
+NAMED     = { kind = "bridge", kjv_word = "called his name", clue = "\"He called his name JESUS\": in one word, Joseph ___ him (v. 25)" }
+JESUS     = { kind = "verse", clue = "The name Joseph gave, just as the angel told him in yesterday's reading (v. 25)" }
+
+[[day]]
+date = 2026-12-20
+passage = """
+7 Beloved, let us love one another: for love is of God; and every one that loveth is born of God, and knoweth God.
+8 He that loveth not knoweth not God; for God is love.
+9 In this was manifested the love of God toward us, because that God sent his only begotten Son into the world, that we might live through him.
+10 Herein is love, not that we loved God, but that he loved us, and sent his Son to be the propitiation for our sins.
+11 Beloved, if God so loved us, we ought also to love one another.
+12 No man hath seen God at any time. If we love one another, God dwelleth in us, and his love is perfected in us."""
+[day.clues]
+LOVE      = { kind = "verse", clue = "This week's Advent theme; in v. 8, not just something God does but what he is" }
+BELOVED   = { kind = "verse", clue = "How John addresses his readers, opening vv. 7 and 11" }
+KNOWS     = { kind = "bridge", kjv_word = "knoweth", clue = "Every one that loveth \"knoweth\" God; in today's English, he ___ God (v. 7)" }
+REVEALED  = { kind = "bridge", kjv_word = "manifested", clue = "God's love was \"manifested\" by sending his Son: made plain, or ___ (v. 9)" }
+WORLD     = { kind = "verse", clue = "Where God sent his only begotten Son (v. 9)" }
+SACRIFICE = { kind = "bridge", kjv_word = "propitiation", clue = "The \"propitiation\" for our sins, in plainer words: the atoning ___ (v. 10)" }
+ANOTHER   = { kind = "verse", clue = "Whom we ought also to love, if God so loved us (v. 11)" }
+SEEN      = { kind = "verse", clue = "What no man hath done with God at any time (v. 12)" }
+REMAINS   = { kind = "bridge", kjv_word = "dwelleth", clue = "God \"dwelleth\" in us when we love one another: he stays, or ___ (v. 12)" }
+
+[[day]]
+date = 2026-12-21
+passage = """
+1 And it came to pass in those days, that there went out a decree from Caesar Augustus, that all the world should be taxed.
+2 (And this taxing was first made when Cyrenius was governor of Syria.)
+3 And all went to be taxed, every one into his own city.
+4 And Joseph also went up from Galilee, out of the city of Nazareth, into Judaea, unto the city of David, which is called Bethlehem; (because he was of the house and lineage of David:)
+5 To be taxed with Mary his espoused wife, being great with child.
+6 And so it was, that, while they were there, the days were accomplished that she should be delivered.
+7 And she brought forth her firstborn son, and wrapped him in swaddling clothes, and laid him in a manger; because there was no room for them in the inn."""
+[day.clues]
+ROOM      = { kind = "verse", clue = "What there was none of for them in the inn (v. 7)" }
+CITY      = { kind = "verse", clue = "Every one went into his own to be taxed (v. 3)" }
+NAZARETH  = { kind = "verse", clue = "The city Joseph went up out of (v. 4)" }
+BETHLEHEM = { kind = "verse", clue = "The city of David, just as Micah foretold on Dec. 4 (v. 4)" }
+CLOTH     = { kind = "bridge", kjv_word = "swaddling clothes", clue = "\"Swaddling clothes\" were long strips of this, wound around a newborn (v. 7)" }
+TROUGH    = { kind = "bridge", kjv_word = "manger", clue = "A \"manger\" is an animals' feeding ___: the newborn's first bed (v. 7)" }
+INN       = { kind = "verse", clue = "Where there was no room for them (v. 7)" }
+
+[[day]]
+date = 2026-12-22
+passage = """
+8 And there were in the same country shepherds abiding in the field, keeping watch over their flock by night.
+9 And, lo, the angel of the Lord came upon them, and the glory of the Lord shone round about them: and they were sore afraid.
+10 And the angel said unto them, Fear not: for, behold, I bring you good tidings of great joy, which shall be to all people.
+11 For unto you is born this day in the city of David a Saviour, which is Christ the Lord.
+12 And this shall be a sign unto you; Ye shall find the babe wrapped in swaddling clothes, lying in a manger.
+13 And suddenly there was with the angel a multitude of the heavenly host praising God, and saying,
+14 Glory to God in the highest, and on earth peace, good will toward men."""
+[day.clues]
+SHEPHERDS = { kind = "verse", clue = "The first to hear: night-shift workers abiding in the field (v. 8)" }
+FIELD     = { kind = "verse", clue = "Where the shepherds were abiding (v. 8)" }
+WATCH     = { kind = "verse", clue = "What they were keeping by night (v. 8)" }
+FLOCK     = { kind = "verse", clue = "What they were watching over (v. 8)" }
+TERRIFIED = { kind = "bridge", kjv_word = "sore afraid", clue = "\"Sore afraid,\" in one modern word (v. 9)" }
+NEWS      = { kind = "bridge", kjv_word = "tidings", clue = "Good \"tidings\" of great joy: what we'd call good ___ (v. 10)" }
+GLORY     = { kind = "verse", clue = "It shone round about the shepherds in v. 9 and is given to God in the highest in v. 14" }
+
+[[day]]
+date = 2026-12-23
+passage = """
+15 And it came to pass, as the angels were gone away from them into heaven, the shepherds said one to another, Let us now go even unto Bethlehem, and see this thing which is come to pass, which the Lord hath made known unto us.
+16 And they came with haste, and found Mary, and Joseph, and the babe lying in a manger.
+17 And when they had seen it, they made known abroad the saying which was told them concerning this child.
+18 And all they that heard it wondered at those things which were told them by the shepherds.
+19 But Mary kept all these things, and pondered them in her heart.
+20 And the shepherds returned, glorifying and praising God for all the things that they had heard and seen, as it was told unto them."""
+[day.clues]
+SKY       = { kind = "bridge", kjv_word = "into heaven", clue = "The angels went \"into heaven\"; to shepherds looking up, into the night ___ (v. 15)" }
+HASTE     = { kind = "verse", clue = "How the shepherds came, as Mary went to Elisabeth (v. 16)" }
+FOUND     = { kind = "verse", clue = "What they did with Mary, Joseph and the babe, just as told (v. 16)" }
+MARY      = { kind = "verse", clue = "Named first of the parents when the shepherds arrive (v. 16)" }
+JOSEPH    = { kind = "verse", clue = "Named second (v. 16)" }
+KEPT      = { kind = "verse", clue = "What Mary did with all these things (v. 19)" }
+PONDERING = { kind = "bridge", kjv_word = "pondered", clue = "What Mary was doing when she \"pondered them in her heart\": turning it all over, still ___ (v. 19)" }
+HEART     = { kind = "verse", clue = "Where she pondered them (v. 19)" }
+
+[[day]]
+date = 2026-12-24
+question = """
+Advent began with a people walking in darkness who saw a great light. John says that light shineth \
+in darkness, "and the darkness comprehended it not": it could neither grasp it nor put it out. \
+Looking back over these four weeks, which promise has stayed with you? How will you welcome the \
+Word made flesh tomorrow?"""
+passage = """
+1 In the beginning was the Word, and the Word was with God, and the Word was God.
+2 The same was in the beginning with God.
+3 All things were made by him; and without him was not any thing made that was made.
+4 In him was life; and the life was the light of men.
+5 And the light shineth in darkness; and the darkness comprehended it not.
+14 And the Word was made flesh, and dwelt among us, (and we beheld his glory, the glory as of the only begotten of the Father,) full of grace and truth."""
+[day.clues]
+WORD      = { kind = "verse", clue = "With God and was God (v. 1), and was made flesh (v. 14)" }
+LIGHT     = { kind = "verse", clue = "The life was the ___ of men (v. 4); compare Isaiah 9:2 from day 1" }
+DARKNESS  = { kind = "verse", clue = "What the light shineth in, and which comprehended it not (v. 5)" }
+LIVED     = { kind = "bridge", kjv_word = "dwelt", clue = "The Word \"dwelt\" among us; plainly, he ___ there, or literally pitched his tent (v. 14)" }
+GLORY     = { kind = "verse", clue = "What we beheld, as of the only begotten of the Father (v. 14)" }
+GRACE     = { kind = "verse", clue = "The first of two things he was full of (v. 14)" }
+TRUTH     = { kind = "verse", clue = "The second of two things he was full of (v. 14)" }
+
+[[day]]
+date = 2026-12-25
+passage = """
+4 But when the fulness of the time was come, God sent forth his Son, made of a woman, made under the law,
+5 To redeem them that were under the law, that we might receive the adoption of sons.
+6 And because ye are sons, God hath sent forth the Spirit of his Son into your hearts, crying, Abba, Father.
+7 Wherefore thou art no more a servant, but a son; and if a son, then an heir of God through Christ."""
+[day.clues]
+FULLNESS  = { kind = "bridge", kjv_word = "fulness", clue = "\"The fulness of the time,\" in today's spelling: what the waiting had reached (v. 4). Advent is over" }
+TIME      = { kind = "verse", clue = "It had come to its fulness when God sent forth his Son (v. 4)" }
+ADOPTION  = { kind = "verse", clue = "What we receive, as sons brought into a family (v. 5)" }
+CHILDREN  = { kind = "bridge", kjv_word = "sons", clue = "Paul says \"sons\"; sons and daughters together, we are God's ___ (vv. 5–6)" }
+SPIRIT    = { kind = "verse", clue = "Sent forth second, after the Son, crying, Abba, Father (v. 6)" }
+HEARTS    = { kind = "verse", clue = "Where the Spirit of his Son is sent (v. 6)" }
+HEIR      = { kind = "verse", clue = "If a son, then this, of God through Christ (v. 7)" }

@@ -1,6 +1,6 @@
 # Spec: add the KJV alongside the WEB
 
-Status: proposal, not built. Written Dec 16, 2026.
+Status: built Dec 16, 2026. KJV content is done for Dec 17–25. Nov 29 – Dec 16 still need theirs; until then their KJV button is greyed out.
 
 ## The question
 
@@ -85,15 +85,13 @@ Example rewrites for the 9 key words:
   - Clues that cite a verse (`v. 5`) point at a verse that is in the reading. This catches clues that still point to where the WEB had the word.
   - Warn on "Yahweh" in a KJV clue or question (the KJV says "the LORD").
   - The overlay can't list an answer the day doesn't have. That's an error, because it would mean someone tried to change the grid.
-- Output: each puzzle gets a `texts` map, and each entry gets a `clues` map. The grid, numbering and answers stay exactly as they are now.
+- Output: the WEB fields stay where they were (so nothing else had to change), and each puzzle gets a `versions` map. `clues` lines up with `entries` by position. The grid, numbering and answers stay exactly as they are now.
 
 ```json
-{ "date": "2026-12-01", "grid": [...], "entries": [
-    { "num": 1, "dir": "across", "answer": "SHOOT", "key": true,
-      "clues": { "WEB": { "clue": "...", "kind": "verse" },
-                 "KJV": { "clue": "...", "kind": "bridge" } } } ],
-  "texts": { "WEB": { "passage": "...", "question": "..." },
-             "KJV": { "passage": "...", "question": "..." } } }
+{ "date": "2026-12-23", "passage": "(WEB)", "question": "(WEB)", "grid": [...],
+  "entries": [ { "num": 1, "dir": "down", "answer": "KEPT", "clue": "(WEB)", "kind": "verse", ... } ],
+  "versions": { "KJV": { "translation": "KJV", "passage": "...", "question": "...",
+                         "clues": [ { "clue": "...", "kind": "verse" } ] } } }
 ```
 
 ### 4. Page (`site/index.html`)
